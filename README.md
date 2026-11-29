@@ -272,6 +272,10 @@ repositorio del informe desde el 13 de noviembre de 2026, sin commits de merge.
         - [5.2.3.6. Services Documentation Evidence for Sprint Review](#5236-services-documentation-evidence-for-sprint-review)
         - [5.2.3.7. Software Deployment Evidence for Sprint Review](#5237-software-deployment-evidence-for-sprint-review)
         - [5.2.3.8. Team Collaboration Insights during Sprint](#5238-team-collaboration-insights-during-sprint)
+    - [5.2.4. Sprint 4](#524-sprint-4)
+        - [5.2.4.1. Sprint Planning 4](#5241-sprint-planning-4)
+        - [5.2.4.2. Aspect Leaders and Collaborators](#5242-aspect-leaders-and-collaborators)
+        - [5.2.4.3. Sprint Backlog 4](#5243-sprint-backlog-4)
 - [5.3. Validation Interviews](#53-validation-interviews)
     - [5.3.1. Diseño de Entrevistas](#531-diseño-de-entrevistas)
     - [5.3.2. Registro de Entrevistas](#532-registro-de-entrevistas)
@@ -5497,6 +5501,158 @@ asignarles tareas de código con commits propios.
 <img src="assets/chapter-5/sprint-3-platform-contributors.png" alt="Analítico de contribuidores del repositorio hostera-platform en GitHub" style="display:block; width:75%; height:auto; margin:0 auto;"/>
 
 *Figura 5.X. Contribuidores de `hostera-platform` en GitHub (rama `main`).*
+
+
+
+### 5.2.4. Sprint 4
+
+#### 5.2.4.1. Sprint Planning 4
+
+El Sprint 4 se planificó para cerrar el ciclo de vida del producto en TB2: llevar los RESTful
+Web Services de la primera versión, con rutas planas por recurso, a una API organizada por
+establecimiento y protegida por organización, completar el ciclo de la estadía (confirmación,
+check-in, pagos y check-out) y agregar las operaciones que en el Sprint 3 quedaron solo en la
+aplicación: el panel operativo, las transferencias de inventario y los mensajes al huésped. El
+alcance responde a la observación del profesor en TB1 y AV2: mostrar cómo trabajan juntos las
+reservas, las habitaciones, el inventario y los accesos en un recorrido completo.
+
+| Campo | Resumen |
+| --- | --- |
+| Sprint # | Sprint 4 |
+| Sprint Planning Background | Planificación de la versión final de Hostera: API por establecimiento con alcance por organización, ciclo completo de la estadía, panel operativo, transferencias de stock y mensajes al huésped en la RESTful API; conexión de la Frontend Web Application a esas operaciones; Landing Page final, informe final y videos finales. |
+| Date | **[completar: fecha de la reunión]** |
+| Time | **[completar]** |
+| Location | **[completar: por ejemplo, reunión virtual en Google Meet]** |
+| Prepared By | Santana Luna, José Antonio (`JhosBY2005`) |
+| Attendees (to planning meeting) | **[completar: integrantes que asistieron]** |
+| Sprint 3 Review Summary | El Sprint 3 cerró con la primera versión de los RESTful Web Services desplegada en Render (`v0.3.2`), la Frontend Web Application `v0.6.0` conectada a ella, la Landing Page `v0.6.2` con los videos About-the-Product y About-the-Team, y las entrevistas de validación. Las 13 historias comprometidas (65 story points) terminaron. La API respondía con rutas planas por recurso y cualquier usuario autenticado podía leer los datos de todos los establecimientos. |
+| Sprint 3 Retrospective Summary | Funcionó repartir la API por bounded context sobre una misma estructura base, con pruebas y releases por contexto. Como oportunidad de mejora, la API no separaba los datos por organización, el ciclo de la estadía seguía repartido en operaciones CRUD sueltas y no hubo una prueba manual de punta a punta. En el Sprint 4 la API se reorganiza por establecimiento, cada operación del ciclo de la estadía tiene su propio endpoint y el recorrido completo se prueba y se documenta. |
+| Sprint 4 Goal | Nuestro enfoque está en que el responsable de operaciones de un hotel independiente o de una cadena pequeña complete en la aplicación publicada el recorrido de una estadía, desde la reserva hasta el check-out con su pago y sus tarjetas llave, y vea su efecto en el panel del establecimiento. Creemos que esto le permite confiar en Hostera para la operación diaria sin ver datos de otras organizaciones. Esto se confirmará cuando una persona inicie sesión, cree y confirme una reserva, haga el check-in con una tarjeta, registre el pago y haga el check-out, y otra organización no pueda ver esos datos. |
+| Sprint 4 Goal Metric | El objetivo se considera cumplido cuando ese recorrido pasa en la API desplegada, la prueba manual registrada en `docs/api-manual-test.md` no deja errores abiertos y las pruebas automatizadas de la API pasan. |
+| Sprint 4 Velocity | 65 story points: la velocity del Sprint 3, medida con las 13 historias que se terminaron. |
+| Sum of Story Points | 70 story points comprometidos para el Sprint 4. |
+
+En el Sprint 3 se comprometieron 65 story points y se terminaron 65, por lo que esa es la
+velocity del equipo. En el Sprint 4 se comprometen 70 story points, un poco más que la
+velocity, porque la estructura base de la API ya existe y el trabajo del sprint la amplía en
+lugar de construirla desde cero.
+
+Las historias incluidas en el Sprint 4 son las siguientes. Los story points corresponden a
+la estimación registrada en el Product Backlog.
+
+| Story ID | Título | Bounded Context | Story Points | Responsable |
+| --- | --- | --- | :---: | --- |
+| TS003 | Enforce property-scoped authorization | IAM | 8 | Flores Rios, Juan Diego |
+| TS010 | Retrieve room availability through the API | Rooms | 5 | Flores Rios, Juan Diego |
+| TS007 | Transition booking status through the API | Bookings | 5 | Flores Rios, Juan Diego |
+| TS009 | Complete check-in and check-out through the API | Bookings | 8 | Flores Rios, Juan Diego |
+| US029 | Encode or replace an RFID key card | Access Control | 8 | Flores Rios, Juan Diego |
+| US015 | Manage the booking lifecycle | Bookings | 5 | Flores Rios, Juan Diego |
+| US017 | Complete guest check-in | Bookings | 8 | Flores Rios, Juan Diego |
+| US018 | Complete guest check-out | Bookings | 5 | Flores Rios, Juan Diego |
+| US011 | Monitor operations across properties | Overview | 8 | Flores Rios, Juan Diego |
+| TS004 | Retrieve the operational dashboard through the API | Overview | 5 | Santana Luna, José Antonio |
+| US026 | Adjust inventory stock | Inventory | 5 | Santana Luna, José Antonio |
+| **Total** | **11 historias** | **Cinco bounded contexts** | **70** | |
+
+La mayor parte de las historias del sprint corresponde a Juan Diego Flores porque él
+reorganizó la API por establecimiento y adaptó a ella la Frontend Web Application, ya que
+ambos cambios tocan los mismos contratos. José Santana tomó las historias de las operaciones
+nuevas de la API (panel operativo e inventario), el contexto de mensajes al huésped, la
+documentación de la API y su prueba manual.
+
+
+
+#### 5.2.4.2. Aspect Leaders and Collaborators
+
+En el Sprint 4 cada aspecto corresponde a una parte de la RESTful API, a la integración del
+frontend o a un producto del sprint. La matriz se obtuvo del historial de commits de
+`hostera-platform`, `hostera-frontend`, `landing-page-main` y del informe desde el 15 de
+noviembre de 2026. El líder de cada aspecto es quien concentra sus commits o tiene asignada su
+tarea principal, y un colaborador es quien también hizo commits o tareas en él.
+
+En la matriz Leadership-and-Collaboration (LACX), `L` representa al líder del aspecto,
+`C` a un colaborador y `N/A` indica que el integrante no participó en ese aspecto.
+
+| Team Member | GitHub Username | API by Property and Organization Scope | Stay Lifecycle and Payments | Access Control | Overview | Inventory Transfers | Guest Messages | API Documentation and Testing | Frontend Integration | Landing Page | Project Report |
+| --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Cuba Vega, Darnell Yadir | `darnell1910` | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | **[completar]** | **[completar]** |
+| Flores Rios, Juan Diego | `YopoFlores` | L | L | L | C | N/A | N/A | C | L | N/A | **[completar]** |
+| Leon Naupari, Jorge Mateo | `mateool10` | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | **[completar]** |
+| Rudas Chavarria, Jose Gabriel | `josegabriel1604` | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | **[completar]** |
+| Santana Luna, José Antonio | `JhosBY2005` | C | N/A | N/A | L | L | L | L | N/A | N/A | L |
+
+Juan Diego Flores lideró la reorganización de la RESTful API por establecimiento: los
+perfiles de usuario y el alcance por organización, las rutas de Rooms con el calendario de
+disponibilidad, el ciclo de la reserva con check-in, check-out y pagos idempotentes, y la
+emisión, revocación y reemplazo de credenciales RFID. También adaptó la Frontend Web
+Application a esas rutas y corrigió los dos errores que encontró la prueba manual. José
+Santana lideró el panel operativo, las transferencias de inventario y los mensajes al
+huésped en la API, la documentación de la API y su prueba manual, y el informe del sprint.
+
+
+
+#### 5.2.4.3. Sprint Backlog 4
+
+El Sprint Backlog 4 descompone las 11 historias del Sprint Planning 4 (sección 5.2.4.1) en
+tareas de cuatro a ocho horas, y agrega las tareas del sprint que no tienen una historia en el
+Product Backlog. El responsable de cada tarea es el integrante que hizo los commits que la
+implementan, según el historial de `hostera-platform`, `hostera-frontend`, `landing-page-main`
+y el informe, revisado el 29/11/2026 a las 12:00. Las horas son una estimación.
+
+<table>
+  <thead>
+    <tr>
+      <th>Sprint #</th>
+      <td colspan="7">Sprint 4</td>
+    </tr>
+    <tr>
+      <th colspan="2">User Story</th>
+      <th colspan="6">Work-Item / Task</th>
+    </tr>
+    <tr>
+      <th>Story Id</th>
+      <th>Story Title</th>
+      <th>Task Id</th>
+      <th>Task Title</th>
+      <th>Task Description</th>
+      <th>Estimation (Hours)</th>
+      <th>Assigned To</th>
+      <th>Status<br>(To-do / In-Process / To-Review / Done)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>TS003</td><td>Enforce property-scoped authorization</td><td>TS003.1</td><td>Add user profiles</td><td>Full name, role and organization of each user; sign-in and sign-up at /api/v1/authentication return the profile with the token.</td><td>6</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>TS003</td><td>Enforce property-scoped authorization</td><td>TS003.2</td><td>Limit requests to the organization</td><td>Interceptor and scope resolvers per context; resources of another organization answer 404.</td><td>8</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>TS003</td><td>Enforce property-scoped authorization</td><td>TS003.3</td><td>Answer 401 without a token</td><td>AuthenticationRequired problem detail with WWW-Authenticate, and JSON on the health check.</td><td>4</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>TS010</td><td>Retrieve room availability through the API</td><td>TS010.1</td><td>Move the rooms routes under the property</td><td>Rooms, room types, rate plans, daily rates and status periods under /api/v1/properties/{propertyId}.</td><td>6</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>TS010</td><td>Retrieve room availability through the API</td><td>TS010.2</td><td>Build the availability calendar</td><td>Seven days per room from the bookings and the status periods, and status over a range of days.</td><td>8</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>TS007</td><td>Transition booking status through the API</td><td>TS007.1</td><td>Add booking transitions</td><td>POST /bookings/{id}/transitions to confirm, cancel, mark a no-show or restore, with ETag and If-Match.</td><td>8</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>TS009</td><td>Complete check-in and check-out through the API</td><td>TS009.1</td><td>Check in a booking</td><td>Identity verification and issue of the key cards of the stay through the access control facade.</td><td>8</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>TS009</td><td>Complete check-in and check-out through the API</td><td>TS009.2</td><td>Check out and take safe payments</td><td>Check-out with the balance paid; payments never exceed the balance and repeat safely with Idempotency-Key.</td><td>8</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>US029</td><td>Encode or replace an RFID key card</td><td>US029.1</td><td>Encode, revoke and replace credentials in the API</td><td>Guest key cards and staff credentials under the property, never edited, with their history.</td><td>8</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>US029</td><td>Encode or replace an RFID key card</td><td>US029.2</td><td>Encode, revoke and replace credentials in the frontend</td><td>Access control views connected to the new credential operations of the platform.</td><td>6</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>US015</td><td>Manage the booking lifecycle</td><td>US015.1</td><td>Run the booking transitions from the frontend</td><td>Confirm, cancel, no-show and restore with the allowed statuses that the API returns.</td><td>6</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>US017</td><td>Complete guest check-in</td><td>US017.1</td><td>Check in from the frontend</td><td>Identity document, key cards and arrival payment against the check-in operation of the API.</td><td>6</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>US018</td><td>Complete guest check-out</td><td>US018.1</td><td>Check out from the frontend</td><td>Room condition and departure note against the check-out operation of the API.</td><td>4</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>US011</td><td>Monitor operations across properties</td><td>US011.1</td><td>Read the portfolio through the property routes</td><td>Overview of the frontend reading rooms and bookings through the property routes.</td><td>4</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>US011</td><td>Monitor operations across properties</td><td>US011.2</td><td>Show the overview endpoint in the frontend</td><td>Revenue per room, occupancy, arrivals and rooms by status from GET /properties/{propertyId}/overview.</td><td>6</td><td>Juan Diego Flores</td><td>In-Process</td></tr>
+    <tr><td>TS004</td><td>Retrieve the operational dashboard through the API</td><td>TS004.1</td><td>Add the overview context</td><td>Read-only context that computes revenue per room, occupancy per day, arrivals and rooms by status in America/Lima.</td><td>8</td><td>José Santana</td><td>Done</td></tr>
+    <tr><td>TS004</td><td>Retrieve the operational dashboard through the API</td><td>TS004.2</td><td>Test the overview</td><td>Unit tests of the domain service, the query service and the controller.</td><td>4</td><td>José Santana</td><td>Done</td></tr>
+    <tr><td>US026</td><td>Adjust inventory stock</td><td>US026.1</td><td>Record the opening quantity</td><td>A new item starts with its opening stock at the primary location as an opening-stock adjustment.</td><td>4</td><td>José Santana</td><td>Done</td></tr>
+    <tr><td>US026</td><td>Adjust inventory stock</td><td>US026.2</td><td>Transfer stock between storage locations</td><td>POST and GET /properties/{propertyId}/stock-transfers with one adjustment out and one in; never negative stock.</td><td>8</td><td>José Santana</td><td>Done</td></tr>
+    <tr><td>US026</td><td>Adjust inventory stock</td><td>US026.3</td><td>Transfer stock from the frontend</td><td>Inventory view connected to the stock transfers of the API.</td><td>6</td><td>Juan Diego Flores</td><td>In-Process</td></tr>
+    <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.1</td><td>Record guest messages</td><td>Communications context with confirmation and arrival reminder templates in English and Spanish, recorded without sending emails.</td><td>8</td><td>José Santana</td><td>Done</td></tr>
+    <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.2</td><td>Move the demo seed to the current day</td><td>Demonstration dates relative to the day the API starts.</td><td>4</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.3</td><td>Document the API</td><td>README and CHANGELOG with the endpoints per context, demo accounts, organization scope, headers and errors.</td><td>5</td><td>José Santana</td><td>Done</td></tr>
+    <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.4</td><td>Test the API manually</td><td>Booking flow, errors in two languages and organization scope in docs/api-manual-test.md, with the retest of the fixes.</td><td>6</td><td>José Santana</td><td>Done</td></tr>
+    <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.5</td><td>Release and deploy the final versions</td><td>Releases of the API and the frontend to main and deployment on Render and GitHub Pages.</td><td>6</td><td><b>[completar]</b></td><td>To-do</td></tr>
+    <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.6</td><td>Publish the final Landing Page</td><td>Responsive layout, product screenshots and the call to action toward the deployed application.</td><td>6</td><td><b>[completar]</b></td><td>To-do</td></tr>
+    <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.7</td><td>Write the final report</td><td>Sprint 4, collaboration insights, student outcome, conclusions and version control of TB2.</td><td>8</td><td>José Santana</td><td>In-Process</td></tr>
+  </tbody>
+</table>
+
+**[Actualizar al cerrar el sprint: estados de US011.2, US026.3 y S4.5 a S4.7, y el total de horas por integrante.]**
 
 
 
