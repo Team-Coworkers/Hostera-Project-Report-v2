@@ -311,7 +311,7 @@ secciones trabajó cada integrante.
         - [Especificación de la solución](#especificación-de-la-solución)
         - [Diseño del producto](#diseño-del-producto)
         - [Implementación y despliegue](#implementación-y-despliegue)
-        - [Estado de las hipótesis al cierre de AV2](#estado-de-las-hipótesis-al-cierre-de-av2)
+        - [Estado de las hipótesis al cierre de TB2](#estado-de-las-hipótesis-al-cierre-de-tb2)
         - [Recomendaciones para el roadmap](#recomendaciones-para-el-roadmap)
     - [Video About-the-Team](#video-about-the-team)
 
