@@ -5607,13 +5607,13 @@ tarea principal, y un colaborador es quien también hizo commits o tareas en él
 En la matriz Leadership-and-Collaboration (LACX), `L` representa al líder del aspecto,
 `C` a un colaborador y `N/A` indica que el integrante no participó en ese aspecto.
 
-| Team Member | GitHub Username | API by Property and Organization Scope | Stay Lifecycle and Payments | Access Control | Overview | Inventory Transfers | Guest Messages | API Documentation and Testing | Frontend Integration | Landing Page | Project Report |
-| --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Cuba Vega, Darnell Yadir | `darnell1910` | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | **[completar]** | **[completar]** |
-| Flores Rios, Juan Diego | `YopoFlores` | L | L | L | C | N/A | N/A | C | L | N/A | **[completar]** |
-| Leon Naupari, Jorge Mateo | `mateool10` | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | **[completar]** |
-| Rudas Chavarria, Jose Gabriel | `josegabriel1604` | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | **[completar]** |
-| Santana Luna, José Antonio | `JhosBY2005` | C | N/A | N/A | L | L | L | L | N/A | N/A | L |
+| Team Member | GitHub Username | API by Property, Stay and Access Control | Overview | Inventory and Guest Messages | API Documentation and Testing | Frontend Integration | Landing Page | Project Report |
+| --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Cuba Vega, Darnell Yadir | `darnell1910` | N/A | N/A | N/A | N/A | N/A | **[completar]** | **[completar]** |
+| Flores Rios, Juan Diego | `YopoFlores` | L | C | N/A | C | L | N/A | **[completar]** |
+| Leon Naupari, Jorge Mateo | `mateool10` | N/A | N/A | N/A | N/A | N/A | N/A | **[completar]** |
+| Rudas Chavarria, Jose Gabriel | `josegabriel1604` | N/A | N/A | N/A | N/A | N/A | N/A | **[completar]** |
+| Santana Luna, José Antonio | `JhosBY2005` | C | L | L | L | N/A | N/A | L |
 
 Juan Diego Flores lideró la reorganización de la RESTful API por establecimiento: los
 perfiles de usuario y el alcance por organización, las rutas de Rooms con el calendario de
@@ -5822,79 +5822,79 @@ La tabla de endpoints se obtuvo del documento OpenAPI (`/v3/api-docs`) de la API
 cuelgan de `/api/v1/properties/{propertyId}`, y un recurso individual se lee o se cambia por su
 propio identificador. Todas exigen el token JWT, salvo las de autenticación y `/health`.
 
-| Contexto | Verbo | Ruta | Parámetros | Respuesta exitosa | Requiere token |
-| --- | --- | --- | --- | --- | :---: |
-| Access events | POST | `/api/v1/access-events` | cuerpo `RecordAccessEvent` | 201 | Sí |
-| Access events | GET | `/api/v1/access-events/{accessEventId}` | `accessEventId` (ruta) | 200 | Sí |
-| Authentication | POST | `/api/v1/authentication/sign-in` | cuerpo `SignInRequest` | 200 | No |
-| Authentication | POST | `/api/v1/authentication/sign-up` | cuerpo `SignUpRequest` | 201 | No |
-| Bookings | GET | `/api/v1/bookings/{bookingId}` | `bookingId` (ruta) | 200 | Sí |
-| Bookings | PUT | `/api/v1/bookings/{bookingId}` | `bookingId` (ruta), `If-Match` (cabecera), cuerpo `UpdateBooking` | 200 | Sí |
-| Bookings | POST | `/api/v1/bookings/{bookingId}/check-in` | `bookingId` (ruta), `If-Match` (cabecera), cuerpo `CheckInBooking` | 200 | Sí |
-| Bookings | POST | `/api/v1/bookings/{bookingId}/check-out` | `bookingId` (ruta), `If-Match` (cabecera), cuerpo `CheckOutBooking` | 200 | Sí |
-| Guest messages | GET | `/api/v1/bookings/{bookingId}/messages` | `bookingId` (ruta) | 200 | Sí |
-| Guest messages | POST | `/api/v1/bookings/{bookingId}/messages` | `bookingId` (ruta), cuerpo `RecordGuestMessageRequest` | 201 | Sí |
-| Payments | GET | `/api/v1/bookings/{bookingId}/payments` | `bookingId` (ruta) | 200 | Sí |
-| Payments | POST | `/api/v1/bookings/{bookingId}/payments` | `bookingId` (ruta), `Idempotency-Key` (cabecera), `If-Match` (cabecera), cuerpo `RecordPayment` | 200, 201 | Sí |
-| Bookings | POST | `/api/v1/bookings/{bookingId}/transitions` | `bookingId` (ruta), `If-Match` (cabecera), cuerpo `TransitionBooking` | 200 | Sí |
-| Inventory Items | GET | `/api/v1/inventory-items` | `propertyId` (query), `category` (query) | 200 | Sí |
-| Inventory Items | POST | `/api/v1/inventory-items` | cuerpo `SaveInventoryItemRequest` | 201 | Sí |
-| Inventory Items | GET | `/api/v1/inventory-items/{inventoryItemId}` | `inventoryItemId` (ruta) | 200 | Sí |
-| Inventory Items | PUT | `/api/v1/inventory-items/{inventoryItemId}` | `inventoryItemId` (ruta), cuerpo `SaveInventoryItemRequest` | 200 | Sí |
-| Inventory Items | DELETE | `/api/v1/inventory-items/{inventoryItemId}` | `inventoryItemId` (ruta) | 200 | Sí |
-| Properties | GET | `/api/v1/properties` | `organizationId` (query) | 200 | Sí |
-| Properties | POST | `/api/v1/properties` | cuerpo `SavePropertyRequest` | 201 | Sí |
-| Properties | GET | `/api/v1/properties/{propertyId}` | `propertyId` (ruta) | 200 | Sí |
-| Properties | PUT | `/api/v1/properties/{propertyId}` | `propertyId` (ruta), cuerpo `SavePropertyRequest` | 200 | Sí |
-| Properties | DELETE | `/api/v1/properties/{propertyId}` | `propertyId` (ruta) | 200 | Sí |
-| Access events | GET | `/api/v1/properties/{propertyId}/access-events` | `propertyId` (ruta), `from` (query), `to` (query), `result` (query), `holderName` (query), `credentialId` (query), `cardId` (query), `accessPoint` (query), `roomId` (query), `page` (query), `pageSize` (query) | 200 | Sí |
-| Bookings | GET | `/api/v1/properties/{propertyId}/bookings` | `propertyId` (ruta), `status` (query), `roomId` (query), `from` (query), `to` (query), `search` (query), `page` (query), `pageSize` (query) | 200 | Sí |
-| Bookings | POST | `/api/v1/properties/{propertyId}/bookings` | `propertyId` (ruta), cuerpo `CreateBooking` | 201 | Sí |
-| Rate plans | GET | `/api/v1/properties/{propertyId}/daily-rates` | `propertyId` (ruta), `startDate` (query), `endDate` (query) | 200 | Sí |
-| Overview | GET | `/api/v1/properties/{propertyId}/overview` | `propertyId` (ruta), `from` (query), `to` (query) | 200 | Sí |
-| Payments | GET | `/api/v1/properties/{propertyId}/payments` | `propertyId` (ruta) | 200 | Sí |
-| Rate plans | GET | `/api/v1/properties/{propertyId}/rate-plans` | `propertyId` (ruta) | 200 | Sí |
-| Rate plans | POST | `/api/v1/properties/{propertyId}/rate-plans` | `propertyId` (ruta), cuerpo `CreateRatePlan` | 201 | Sí |
-| RFID credentials | GET | `/api/v1/properties/{propertyId}/rfid-credentials` | `propertyId` (ruta) | 200 | Sí |
-| RFID credentials | POST | `/api/v1/properties/{propertyId}/rfid-credentials/encode/guest-key-cards` | `propertyId` (ruta), cuerpo `IssueGuestKeyCards` | 201 | Sí |
-| RFID credentials | POST | `/api/v1/properties/{propertyId}/rfid-credentials/encode/staff-credential` | `propertyId` (ruta), cuerpo `IssueStaffCredential` | 201 | Sí |
-| Rooms | GET | `/api/v1/properties/{propertyId}/room-availability` | `propertyId` (ruta), `startDate` (query), `status` (query) | 200 | Sí |
-| Room types | GET | `/api/v1/properties/{propertyId}/room-types` | `propertyId` (ruta) | 200 | Sí |
-| Room types | POST | `/api/v1/properties/{propertyId}/room-types` | `propertyId` (ruta), cuerpo `CreateRoomType` | 201 | Sí |
-| Rooms | GET | `/api/v1/properties/{propertyId}/rooms` | `propertyId` (ruta) | 200 | Sí |
-| Rooms | POST | `/api/v1/properties/{propertyId}/rooms` | `propertyId` (ruta), cuerpo `CreateRoom` | 201 | Sí |
-| Staff members | GET | `/api/v1/properties/{propertyId}/staff-members` | `propertyId` (ruta) | 200 | Sí |
-| Rooms | GET | `/api/v1/properties/{propertyId}/status-periods` | `propertyId` (ruta), `from` (query), `to` (query) | 200 | Sí |
-| Stock transfers | GET | `/api/v1/properties/{propertyId}/stock-transfers` | `propertyId` (ruta), `inventoryItemId` (query) | 200 | Sí |
-| Stock transfers | POST | `/api/v1/properties/{propertyId}/stock-transfers` | `propertyId` (ruta), cuerpo `TransferStockRequest` | 201 | Sí |
-| Rate plans | GET | `/api/v1/rate-plans/{ratePlanId}` | `ratePlanId` (ruta) | 200 | Sí |
-| Rate plans | PUT | `/api/v1/rate-plans/{ratePlanId}` | `ratePlanId` (ruta), cuerpo `UpdateRatePlan` | 200 | Sí |
-| Rate plans | PUT | `/api/v1/rate-plans/{ratePlanId}/daily-rates` | `ratePlanId` (ruta), cuerpo `SetDailyRates` | 200 | Sí |
-| RFID credentials | GET | `/api/v1/rfid-credentials/{credentialId}` | `credentialId` (ruta) | 200 | Sí |
-| RFID credentials | POST | `/api/v1/rfid-credentials/{credentialId}/replace` | `credentialId` (ruta), cuerpo `ReplaceCredential` | 201 | Sí |
-| RFID credentials | POST | `/api/v1/rfid-credentials/{credentialId}/revoke` | `credentialId` (ruta), cuerpo `RevokeCredential` | 200 | Sí |
-| Roles | GET | `/api/v1/roles` | — | 200 | Sí |
-| Room types | GET | `/api/v1/room-types/{roomTypeId}` | `roomTypeId` (ruta) | 200 | Sí |
-| Room types | PUT | `/api/v1/room-types/{roomTypeId}` | `roomTypeId` (ruta), cuerpo `UpdateRoomType` | 200 | Sí |
-| Room types | DELETE | `/api/v1/room-types/{roomTypeId}` | `roomTypeId` (ruta) | 204 | Sí |
-| Rooms | GET | `/api/v1/rooms/{roomId}` | `roomId` (ruta) | 200 | Sí |
-| Rooms | PUT | `/api/v1/rooms/{roomId}` | `roomId` (ruta), cuerpo `UpdateRoom` | 200 | Sí |
-| Rooms | PUT | `/api/v1/rooms/{roomId}/status` | `roomId` (ruta), cuerpo `SetRoomStatus` | 200 | Sí |
-| Staff Members | GET | `/api/v1/staff-members` | `propertyId` (query) | 200 | Sí |
-| Staff Members | POST | `/api/v1/staff-members` | cuerpo `SaveStaffMemberRequest` | 201 | Sí |
-| Staff Members | GET | `/api/v1/staff-members/{staffMemberId}` | `staffMemberId` (ruta) | 200 | Sí |
-| Staff Members | PUT | `/api/v1/staff-members/{staffMemberId}` | `staffMemberId` (ruta), cuerpo `SaveStaffMemberRequest` | 200 | Sí |
-| Staff Members | DELETE | `/api/v1/staff-members/{staffMemberId}` | `staffMemberId` (ruta) | 200 | Sí |
-| Storage Locations | GET | `/api/v1/storage-locations` | `propertyId` (query), `type` (query) | 200 | Sí |
-| Storage Locations | POST | `/api/v1/storage-locations` | cuerpo `SaveStorageLocationRequest` | 201 | Sí |
-| Storage Locations | GET | `/api/v1/storage-locations/{storageLocationId}` | `storageLocationId` (ruta) | 200 | Sí |
-| Storage Locations | PUT | `/api/v1/storage-locations/{storageLocationId}` | `storageLocationId` (ruta), cuerpo `SaveStorageLocationRequest` | 200 | Sí |
-| Storage Locations | DELETE | `/api/v1/storage-locations/{storageLocationId}` | `storageLocationId` (ruta) | 200 | Sí |
-| Authentication | POST | `/api/v1/tokens` | cuerpo `SignInRequest` | 200 | No |
-| Users | GET | `/api/v1/users` | — | 200 | Sí |
-| Users | POST | `/api/v1/users` | cuerpo `SignUpRequest` | 200 | No |
-| Users | GET | `/api/v1/users/{userId}` | `userId` (ruta) | 200 | Sí |
-| Health | GET | `/health` | — | 200 | No |
+| Verbo | Ruta | Parámetros | Respuesta exitosa | Requiere token |
+| --- | --- | --- | --- | :---: |
+| POST | `/api/v1/access-events` | cuerpo `RecordAccessEvent` | 201 | Sí |
+| GET | `/api/v1/access-events/{accessEventId}` | `accessEventId` (ruta) | 200 | Sí |
+| POST | `/api/v1/authentication/sign-in` | cuerpo `SignInRequest` | 200 | No |
+| POST | `/api/v1/authentication/sign-up` | cuerpo `SignUpRequest` | 201 | No |
+| GET | `/api/v1/bookings/{bookingId}` | `bookingId` (ruta) | 200 | Sí |
+| PUT | `/api/v1/bookings/{bookingId}` | `bookingId` (ruta), `If-Match` (cabecera), cuerpo `UpdateBooking` | 200 | Sí |
+| POST | `/api/v1/bookings/{bookingId}/check-in` | `bookingId` (ruta), `If-Match` (cabecera), cuerpo `CheckInBooking` | 200 | Sí |
+| POST | `/api/v1/bookings/{bookingId}/check-out` | `bookingId` (ruta), `If-Match` (cabecera), cuerpo `CheckOutBooking` | 200 | Sí |
+| GET | `/api/v1/bookings/{bookingId}/messages` | `bookingId` (ruta) | 200 | Sí |
+| POST | `/api/v1/bookings/{bookingId}/messages` | `bookingId` (ruta), cuerpo `RecordGuestMessageRequest` | 201 | Sí |
+| GET | `/api/v1/bookings/{bookingId}/payments` | `bookingId` (ruta) | 200 | Sí |
+| POST | `/api/v1/bookings/{bookingId}/payments` | `bookingId` (ruta), `Idempotency-Key` (cabecera), `If-Match` (cabecera), cuerpo `RecordPayment` | 200, 201 | Sí |
+| POST | `/api/v1/bookings/{bookingId}/transitions` | `bookingId` (ruta), `If-Match` (cabecera), cuerpo `TransitionBooking` | 200 | Sí |
+| GET | `/api/v1/inventory-items` | `propertyId` (query), `category` (query) | 200 | Sí |
+| POST | `/api/v1/inventory-items` | cuerpo `SaveInventoryItemRequest` | 201 | Sí |
+| GET | `/api/v1/inventory-items/{inventoryItemId}` | `inventoryItemId` (ruta) | 200 | Sí |
+| PUT | `/api/v1/inventory-items/{inventoryItemId}` | `inventoryItemId` (ruta), cuerpo `SaveInventoryItemRequest` | 200 | Sí |
+| DELETE | `/api/v1/inventory-items/{inventoryItemId}` | `inventoryItemId` (ruta) | 200 | Sí |
+| GET | `/api/v1/properties` | `organizationId` (query) | 200 | Sí |
+| POST | `/api/v1/properties` | cuerpo `SavePropertyRequest` | 201 | Sí |
+| GET | `/api/v1/properties/{propertyId}` | `propertyId` (ruta) | 200 | Sí |
+| PUT | `/api/v1/properties/{propertyId}` | `propertyId` (ruta), cuerpo `SavePropertyRequest` | 200 | Sí |
+| DELETE | `/api/v1/properties/{propertyId}` | `propertyId` (ruta) | 200 | Sí |
+| GET | `/api/v1/properties/{propertyId}/access-events` | `propertyId` (ruta), `from` (query), `to` (query), `result` (query), `holderName` (query), `credentialId` (query), `cardId` (query), `accessPoint` (query), `roomId` (query), `page` (query), `pageSize` (query) | 200 | Sí |
+| GET | `/api/v1/properties/{propertyId}/bookings` | `propertyId` (ruta), `status` (query), `roomId` (query), `from` (query), `to` (query), `search` (query), `page` (query), `pageSize` (query) | 200 | Sí |
+| POST | `/api/v1/properties/{propertyId}/bookings` | `propertyId` (ruta), cuerpo `CreateBooking` | 201 | Sí |
+| GET | `/api/v1/properties/{propertyId}/daily-rates` | `propertyId` (ruta), `startDate` (query), `endDate` (query) | 200 | Sí |
+| GET | `/api/v1/properties/{propertyId}/overview` | `propertyId` (ruta), `from` (query), `to` (query) | 200 | Sí |
+| GET | `/api/v1/properties/{propertyId}/payments` | `propertyId` (ruta) | 200 | Sí |
+| GET | `/api/v1/properties/{propertyId}/rate-plans` | `propertyId` (ruta) | 200 | Sí |
+| POST | `/api/v1/properties/{propertyId}/rate-plans` | `propertyId` (ruta), cuerpo `CreateRatePlan` | 201 | Sí |
+| GET | `/api/v1/properties/{propertyId}/rfid-credentials` | `propertyId` (ruta) | 200 | Sí |
+| POST | `/api/v1/properties/{propertyId}/rfid-credentials/encode/guest-key-cards` | `propertyId` (ruta), cuerpo `IssueGuestKeyCards` | 201 | Sí |
+| POST | `/api/v1/properties/{propertyId}/rfid-credentials/encode/staff-credential` | `propertyId` (ruta), cuerpo `IssueStaffCredential` | 201 | Sí |
+| GET | `/api/v1/properties/{propertyId}/room-availability` | `propertyId` (ruta), `startDate` (query), `status` (query) | 200 | Sí |
+| GET | `/api/v1/properties/{propertyId}/room-types` | `propertyId` (ruta) | 200 | Sí |
+| POST | `/api/v1/properties/{propertyId}/room-types` | `propertyId` (ruta), cuerpo `CreateRoomType` | 201 | Sí |
+| GET | `/api/v1/properties/{propertyId}/rooms` | `propertyId` (ruta) | 200 | Sí |
+| POST | `/api/v1/properties/{propertyId}/rooms` | `propertyId` (ruta), cuerpo `CreateRoom` | 201 | Sí |
+| GET | `/api/v1/properties/{propertyId}/staff-members` | `propertyId` (ruta) | 200 | Sí |
+| GET | `/api/v1/properties/{propertyId}/status-periods` | `propertyId` (ruta), `from` (query), `to` (query) | 200 | Sí |
+| GET | `/api/v1/properties/{propertyId}/stock-transfers` | `propertyId` (ruta), `inventoryItemId` (query) | 200 | Sí |
+| POST | `/api/v1/properties/{propertyId}/stock-transfers` | `propertyId` (ruta), cuerpo `TransferStockRequest` | 201 | Sí |
+| GET | `/api/v1/rate-plans/{ratePlanId}` | `ratePlanId` (ruta) | 200 | Sí |
+| PUT | `/api/v1/rate-plans/{ratePlanId}` | `ratePlanId` (ruta), cuerpo `UpdateRatePlan` | 200 | Sí |
+| PUT | `/api/v1/rate-plans/{ratePlanId}/daily-rates` | `ratePlanId` (ruta), cuerpo `SetDailyRates` | 200 | Sí |
+| GET | `/api/v1/rfid-credentials/{credentialId}` | `credentialId` (ruta) | 200 | Sí |
+| POST | `/api/v1/rfid-credentials/{credentialId}/replace` | `credentialId` (ruta), cuerpo `ReplaceCredential` | 201 | Sí |
+| POST | `/api/v1/rfid-credentials/{credentialId}/revoke` | `credentialId` (ruta), cuerpo `RevokeCredential` | 200 | Sí |
+| GET | `/api/v1/roles` | — | 200 | Sí |
+| GET | `/api/v1/room-types/{roomTypeId}` | `roomTypeId` (ruta) | 200 | Sí |
+| PUT | `/api/v1/room-types/{roomTypeId}` | `roomTypeId` (ruta), cuerpo `UpdateRoomType` | 200 | Sí |
+| DELETE | `/api/v1/room-types/{roomTypeId}` | `roomTypeId` (ruta) | 204 | Sí |
+| GET | `/api/v1/rooms/{roomId}` | `roomId` (ruta) | 200 | Sí |
+| PUT | `/api/v1/rooms/{roomId}` | `roomId` (ruta), cuerpo `UpdateRoom` | 200 | Sí |
+| PUT | `/api/v1/rooms/{roomId}/status` | `roomId` (ruta), cuerpo `SetRoomStatus` | 200 | Sí |
+| GET | `/api/v1/staff-members` | `propertyId` (query) | 200 | Sí |
+| POST | `/api/v1/staff-members` | cuerpo `SaveStaffMemberRequest` | 201 | Sí |
+| GET | `/api/v1/staff-members/{staffMemberId}` | `staffMemberId` (ruta) | 200 | Sí |
+| PUT | `/api/v1/staff-members/{staffMemberId}` | `staffMemberId` (ruta), cuerpo `SaveStaffMemberRequest` | 200 | Sí |
+| DELETE | `/api/v1/staff-members/{staffMemberId}` | `staffMemberId` (ruta) | 200 | Sí |
+| GET | `/api/v1/storage-locations` | `propertyId` (query), `type` (query) | 200 | Sí |
+| POST | `/api/v1/storage-locations` | cuerpo `SaveStorageLocationRequest` | 201 | Sí |
+| GET | `/api/v1/storage-locations/{storageLocationId}` | `storageLocationId` (ruta) | 200 | Sí |
+| PUT | `/api/v1/storage-locations/{storageLocationId}` | `storageLocationId` (ruta), cuerpo `SaveStorageLocationRequest` | 200 | Sí |
+| DELETE | `/api/v1/storage-locations/{storageLocationId}` | `storageLocationId` (ruta) | 200 | Sí |
+| POST | `/api/v1/tokens` | cuerpo `SignInRequest` | 200 | No |
+| GET | `/api/v1/users` | — | 200 | Sí |
+| POST | `/api/v1/users` | cuerpo `SignUpRequest` | 200 | No |
+| GET | `/api/v1/users/{userId}` | `userId` (ruta) | 200 | Sí |
+| GET | `/health` | — | 200 | No |
 
 
 
