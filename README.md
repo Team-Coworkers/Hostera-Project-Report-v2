@@ -5680,7 +5680,7 @@ y el informe, revisado el 29/11/2026 a las 12:00. Las horas son una estimación.
     <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.3</td><td>Document the API</td><td>README and CHANGELOG with the endpoints per context, demo accounts, organization scope, headers and errors.</td><td>5</td><td>José Santana</td><td>Done</td></tr>
     <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.4</td><td>Test the API manually</td><td>Booking flow, errors in two languages and organization scope in docs/api-manual-test.md, with the retest of the fixes.</td><td>6</td><td>José Santana</td><td>Done</td></tr>
     <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.5</td><td>Release and deploy the final versions</td><td>Releases of the API and the frontend to main and deployment on Render and GitHub Pages.</td><td>6</td><td>Juan Diego Flores</td><td>Done</td></tr>
-    <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.6</td><td>Publish the final Landing Page</td><td>Responsive layout, product screenshots and the call to action toward the deployed application.</td><td>6</td><td>Darnell Cuba</td><td>To-do</td></tr>
+    <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.6</td><td>Publish the final Landing Page</td><td>Responsive layout, product screenshots and the call to action toward the deployed application.</td><td>6</td><td>Darnell Cuba</td><td>Done</td></tr>
     <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.7</td><td>Write the final report</td><td>Sprint 4, collaboration insights, student outcome, conclusions and version control of TB2.</td><td>8</td><td>José Santana</td><td>In-Process</td></tr>
   </tbody>
 </table>
@@ -5689,10 +5689,12 @@ Al cierre del sprint, el frontend usa las transferencias de stock de la API (`US
 releases quedaron publicadas (`S4.5`). `US011.2` pasa al siguiente sprint: el panel del
 frontend sigue calculando los ingresos, la ocupación y las llegadas a partir de las reservas y
 habitaciones de cada establecimiento, y conectarlo al endpoint `overview` de la API no cambia
-lo que ve el usuario. La estimación del sprint suma 112 horas de Juan Diego Flores, 51 de
-José Santana y 6 de Darnell Cuba.
+lo que ve el usuario. La Landing Page final quedó publicada en GitHub Pages con la release
+`v0.7.0` (`S4.6`): seis capturas nuevas de la aplicación `v0.7.1` y todos sus enlaces hacia la
+aplicación publicada en GitHub Pages, revisada en celular. La estimación del sprint suma 112
+horas de Juan Diego Flores, 51 de José Santana y 6 de Darnell Cuba.
 
-**[Actualizar al cierre: estados de S4.6 y S4.7, y las horas de Darnell Cuba, Jorge Mateo Leon y Jose Gabriel Rudas.]**
+**[Actualizar al cierre: estado de S4.7 y las horas de Jorge Mateo Leon y Jose Gabriel Rudas.]**
 
 
 
