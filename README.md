@@ -5903,8 +5903,12 @@ propio identificador. Todas exigen el token JWT, salvo las de autenticación y `
 Al cierre de esta versión del informe, los cambios del Sprint 4 están integrados en la rama
 `develop` de `hostera-platform` y `hostera-frontend`, con sus pruebas automatizadas en verde
 (139 pruebas en la API), pero todavía no tienen release en `main`. El despliegue de la API en Render
-se hace automáticamente desde `main`. La consulta a `https://hostera-platform-api.onrender.com/health`
-del 29/11/2026 no respondió en 90 segundos.
+se hace automáticamente desde `main`: el servicio `hostera-platform-api` de Render sigue en línea con la
+release `v0.3.2` del 14/11/2026 (deploy `dep-dbscune7bikc73evben0`, estado *live*). Como usa el plan
+gratuito, Render lo detiene cuando no recibe tráfico y lo vuelve a iniciar con la primera petición:
+el 29/11/2026 el arranque tomó 163,8 segundos según su log, por lo que la primera llamada puede
+tardar unos tres minutos. Las releases de la API y del frontend del Sprint 4 deben publicarse juntas,
+porque la Frontend Web Application `v0.6.0` en línea todavía usa las rutas planas de la API `v0.3.2`.
 
 **[Completar al desplegar: releases de la API y del frontend con su tag, deploy en Render y en GitHub Pages, y capturas del servicio en línea.]**
 
