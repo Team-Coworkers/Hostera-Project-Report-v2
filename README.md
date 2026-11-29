@@ -311,7 +311,7 @@ secciones trabajó cada integrante.
         - [Especificación de la solución](#especificación-de-la-solución)
         - [Diseño del producto](#diseño-del-producto)
         - [Implementación y despliegue](#implementación-y-despliegue)
-        - [Estado de las hipótesis al cierre de AV2](#estado-de-las-hipótesis-al-cierre-de-av2)
+        - [Estado de las hipótesis al cierre de TB2](#estado-de-las-hipótesis-al-cierre-de-tb2)
         - [Recomendaciones para el roadmap](#recomendaciones-para-el-roadmap)
     - [Video About-the-Team](#video-about-the-team)
 
@@ -5289,9 +5289,19 @@ generar la tabla.
 
 #### 5.2.3.5. Execution Evidence for Sprint Review
 
-<!-- AV2 · Responsable: Juan Diego Flores (YopoFlores) -->
+En el Sprint 3 la Frontend Web Application `v0.6.0` se ejecutó contra la RESTful API `v0.3.2`
+desplegada en Render, sin los datos de demostración del Sprint 2. La evidencia de esa ejecución
+está repartida en tres secciones de este capítulo:
 
-*Sección en elaboración para AV2.*
+- La documentación de Swagger publicada con la API respondió en línea con todos sus endpoints
+  (sección 5.2.3.6).
+- La API y su base de datos PostgreSQL quedaron en ejecución en Render (sección 5.2.3.7).
+- En las sesiones de validación (sección 5.3.2), usuarios de los segmentos objetivo usaron la
+  aplicación publicada: crearon su cuenta, iniciaron sesión y registraron operaciones sobre la API.
+
+Esas sesiones también mostraron los problemas de la ejecución que se corrigieron después: cuando la
+API de Render estaba dormida, el inicio de sesión se quedaba cargando sin mensaje (sección 5.3.3).
+El Sprint 4 agregó una ejecución completa de la estadía contra la API (sección 5.2.4.5).
 
 
 
@@ -5597,13 +5607,13 @@ tarea principal, y un colaborador es quien también hizo commits o tareas en él
 En la matriz Leadership-and-Collaboration (LACX), `L` representa al líder del aspecto,
 `C` a un colaborador y `N/A` indica que el integrante no participó en ese aspecto.
 
-| Team Member | GitHub Username | API by Property and Organization Scope | Stay Lifecycle and Payments | Access Control | Overview | Inventory Transfers | Guest Messages | API Documentation and Testing | Frontend Integration | Landing Page | Project Report |
-| --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Cuba Vega, Darnell Yadir | `darnell1910` | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | **[completar]** | **[completar]** |
-| Flores Rios, Juan Diego | `YopoFlores` | L | L | L | C | N/A | N/A | C | L | N/A | **[completar]** |
-| Leon Naupari, Jorge Mateo | `mateool10` | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | **[completar]** |
-| Rudas Chavarria, Jose Gabriel | `josegabriel1604` | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | **[completar]** |
-| Santana Luna, José Antonio | `JhosBY2005` | C | N/A | N/A | L | L | L | L | N/A | N/A | L |
+| Team Member | GitHub Username | API by Property, Stay and Access Control | Overview | Inventory and Guest Messages | API Documentation and Testing | Frontend Integration | Landing Page | Project Report |
+| --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Cuba Vega, Darnell Yadir | `darnell1910` | N/A | N/A | N/A | N/A | N/A | **[completar]** | **[completar]** |
+| Flores Rios, Juan Diego | `YopoFlores` | L | C | N/A | C | L | N/A | **[completar]** |
+| Leon Naupari, Jorge Mateo | `mateool10` | N/A | N/A | N/A | N/A | N/A | N/A | **[completar]** |
+| Rudas Chavarria, Jose Gabriel | `josegabriel1604` | N/A | N/A | N/A | N/A | N/A | N/A | **[completar]** |
+| Santana Luna, José Antonio | `JhosBY2005` | C | L | L | L | N/A | N/A | L |
 
 Juan Diego Flores lideró la reorganización de la RESTful API por establecimiento: los
 perfiles de usuario y el alcance por organización, las rutas de Rooms con el calendario de
@@ -5812,79 +5822,79 @@ La tabla de endpoints se obtuvo del documento OpenAPI (`/v3/api-docs`) de la API
 cuelgan de `/api/v1/properties/{propertyId}`, y un recurso individual se lee o se cambia por su
 propio identificador. Todas exigen el token JWT, salvo las de autenticación y `/health`.
 
-| Contexto | Verbo | Ruta | Parámetros | Respuesta exitosa | Requiere token |
-| --- | --- | --- | --- | --- | :---: |
-| Access events | POST | `/api/v1/access-events` | cuerpo `RecordAccessEvent` | 201 | Sí |
-| Access events | GET | `/api/v1/access-events/{accessEventId}` | `accessEventId` (ruta) | 200 | Sí |
-| Authentication | POST | `/api/v1/authentication/sign-in` | cuerpo `SignInRequest` | 200 | No |
-| Authentication | POST | `/api/v1/authentication/sign-up` | cuerpo `SignUpRequest` | 201 | No |
-| Bookings | GET | `/api/v1/bookings/{bookingId}` | `bookingId` (ruta) | 200 | Sí |
-| Bookings | PUT | `/api/v1/bookings/{bookingId}` | `bookingId` (ruta), `If-Match` (cabecera), cuerpo `UpdateBooking` | 200 | Sí |
-| Bookings | POST | `/api/v1/bookings/{bookingId}/check-in` | `bookingId` (ruta), `If-Match` (cabecera), cuerpo `CheckInBooking` | 200 | Sí |
-| Bookings | POST | `/api/v1/bookings/{bookingId}/check-out` | `bookingId` (ruta), `If-Match` (cabecera), cuerpo `CheckOutBooking` | 200 | Sí |
-| Guest messages | GET | `/api/v1/bookings/{bookingId}/messages` | `bookingId` (ruta) | 200 | Sí |
-| Guest messages | POST | `/api/v1/bookings/{bookingId}/messages` | `bookingId` (ruta), cuerpo `RecordGuestMessageRequest` | 201 | Sí |
-| Payments | GET | `/api/v1/bookings/{bookingId}/payments` | `bookingId` (ruta) | 200 | Sí |
-| Payments | POST | `/api/v1/bookings/{bookingId}/payments` | `bookingId` (ruta), `Idempotency-Key` (cabecera), `If-Match` (cabecera), cuerpo `RecordPayment` | 200, 201 | Sí |
-| Bookings | POST | `/api/v1/bookings/{bookingId}/transitions` | `bookingId` (ruta), `If-Match` (cabecera), cuerpo `TransitionBooking` | 200 | Sí |
-| Inventory Items | GET | `/api/v1/inventory-items` | `propertyId` (query), `category` (query) | 200 | Sí |
-| Inventory Items | POST | `/api/v1/inventory-items` | cuerpo `SaveInventoryItemRequest` | 201 | Sí |
-| Inventory Items | GET | `/api/v1/inventory-items/{inventoryItemId}` | `inventoryItemId` (ruta) | 200 | Sí |
-| Inventory Items | PUT | `/api/v1/inventory-items/{inventoryItemId}` | `inventoryItemId` (ruta), cuerpo `SaveInventoryItemRequest` | 200 | Sí |
-| Inventory Items | DELETE | `/api/v1/inventory-items/{inventoryItemId}` | `inventoryItemId` (ruta) | 200 | Sí |
-| Properties | GET | `/api/v1/properties` | `organizationId` (query) | 200 | Sí |
-| Properties | POST | `/api/v1/properties` | cuerpo `SavePropertyRequest` | 201 | Sí |
-| Properties | GET | `/api/v1/properties/{propertyId}` | `propertyId` (ruta) | 200 | Sí |
-| Properties | PUT | `/api/v1/properties/{propertyId}` | `propertyId` (ruta), cuerpo `SavePropertyRequest` | 200 | Sí |
-| Properties | DELETE | `/api/v1/properties/{propertyId}` | `propertyId` (ruta) | 200 | Sí |
-| Access events | GET | `/api/v1/properties/{propertyId}/access-events` | `propertyId` (ruta), `from` (query), `to` (query), `result` (query), `holderName` (query), `credentialId` (query), `cardId` (query), `accessPoint` (query), `roomId` (query), `page` (query), `pageSize` (query) | 200 | Sí |
-| Bookings | GET | `/api/v1/properties/{propertyId}/bookings` | `propertyId` (ruta), `status` (query), `roomId` (query), `from` (query), `to` (query), `search` (query), `page` (query), `pageSize` (query) | 200 | Sí |
-| Bookings | POST | `/api/v1/properties/{propertyId}/bookings` | `propertyId` (ruta), cuerpo `CreateBooking` | 201 | Sí |
-| Rate plans | GET | `/api/v1/properties/{propertyId}/daily-rates` | `propertyId` (ruta), `startDate` (query), `endDate` (query) | 200 | Sí |
-| Overview | GET | `/api/v1/properties/{propertyId}/overview` | `propertyId` (ruta), `from` (query), `to` (query) | 200 | Sí |
-| Payments | GET | `/api/v1/properties/{propertyId}/payments` | `propertyId` (ruta) | 200 | Sí |
-| Rate plans | GET | `/api/v1/properties/{propertyId}/rate-plans` | `propertyId` (ruta) | 200 | Sí |
-| Rate plans | POST | `/api/v1/properties/{propertyId}/rate-plans` | `propertyId` (ruta), cuerpo `CreateRatePlan` | 201 | Sí |
-| RFID credentials | GET | `/api/v1/properties/{propertyId}/rfid-credentials` | `propertyId` (ruta) | 200 | Sí |
-| RFID credentials | POST | `/api/v1/properties/{propertyId}/rfid-credentials/encode/guest-key-cards` | `propertyId` (ruta), cuerpo `IssueGuestKeyCards` | 201 | Sí |
-| RFID credentials | POST | `/api/v1/properties/{propertyId}/rfid-credentials/encode/staff-credential` | `propertyId` (ruta), cuerpo `IssueStaffCredential` | 201 | Sí |
-| Rooms | GET | `/api/v1/properties/{propertyId}/room-availability` | `propertyId` (ruta), `startDate` (query), `status` (query) | 200 | Sí |
-| Room types | GET | `/api/v1/properties/{propertyId}/room-types` | `propertyId` (ruta) | 200 | Sí |
-| Room types | POST | `/api/v1/properties/{propertyId}/room-types` | `propertyId` (ruta), cuerpo `CreateRoomType` | 201 | Sí |
-| Rooms | GET | `/api/v1/properties/{propertyId}/rooms` | `propertyId` (ruta) | 200 | Sí |
-| Rooms | POST | `/api/v1/properties/{propertyId}/rooms` | `propertyId` (ruta), cuerpo `CreateRoom` | 201 | Sí |
-| Staff members | GET | `/api/v1/properties/{propertyId}/staff-members` | `propertyId` (ruta) | 200 | Sí |
-| Rooms | GET | `/api/v1/properties/{propertyId}/status-periods` | `propertyId` (ruta), `from` (query), `to` (query) | 200 | Sí |
-| Stock transfers | GET | `/api/v1/properties/{propertyId}/stock-transfers` | `propertyId` (ruta), `inventoryItemId` (query) | 200 | Sí |
-| Stock transfers | POST | `/api/v1/properties/{propertyId}/stock-transfers` | `propertyId` (ruta), cuerpo `TransferStockRequest` | 201 | Sí |
-| Rate plans | GET | `/api/v1/rate-plans/{ratePlanId}` | `ratePlanId` (ruta) | 200 | Sí |
-| Rate plans | PUT | `/api/v1/rate-plans/{ratePlanId}` | `ratePlanId` (ruta), cuerpo `UpdateRatePlan` | 200 | Sí |
-| Rate plans | PUT | `/api/v1/rate-plans/{ratePlanId}/daily-rates` | `ratePlanId` (ruta), cuerpo `SetDailyRates` | 200 | Sí |
-| RFID credentials | GET | `/api/v1/rfid-credentials/{credentialId}` | `credentialId` (ruta) | 200 | Sí |
-| RFID credentials | POST | `/api/v1/rfid-credentials/{credentialId}/replace` | `credentialId` (ruta), cuerpo `ReplaceCredential` | 201 | Sí |
-| RFID credentials | POST | `/api/v1/rfid-credentials/{credentialId}/revoke` | `credentialId` (ruta), cuerpo `RevokeCredential` | 200 | Sí |
-| Roles | GET | `/api/v1/roles` | — | 200 | Sí |
-| Room types | GET | `/api/v1/room-types/{roomTypeId}` | `roomTypeId` (ruta) | 200 | Sí |
-| Room types | PUT | `/api/v1/room-types/{roomTypeId}` | `roomTypeId` (ruta), cuerpo `UpdateRoomType` | 200 | Sí |
-| Room types | DELETE | `/api/v1/room-types/{roomTypeId}` | `roomTypeId` (ruta) | 204 | Sí |
-| Rooms | GET | `/api/v1/rooms/{roomId}` | `roomId` (ruta) | 200 | Sí |
-| Rooms | PUT | `/api/v1/rooms/{roomId}` | `roomId` (ruta), cuerpo `UpdateRoom` | 200 | Sí |
-| Rooms | PUT | `/api/v1/rooms/{roomId}/status` | `roomId` (ruta), cuerpo `SetRoomStatus` | 200 | Sí |
-| Staff Members | GET | `/api/v1/staff-members` | `propertyId` (query) | 200 | Sí |
-| Staff Members | POST | `/api/v1/staff-members` | cuerpo `SaveStaffMemberRequest` | 201 | Sí |
-| Staff Members | GET | `/api/v1/staff-members/{staffMemberId}` | `staffMemberId` (ruta) | 200 | Sí |
-| Staff Members | PUT | `/api/v1/staff-members/{staffMemberId}` | `staffMemberId` (ruta), cuerpo `SaveStaffMemberRequest` | 200 | Sí |
-| Staff Members | DELETE | `/api/v1/staff-members/{staffMemberId}` | `staffMemberId` (ruta) | 200 | Sí |
-| Storage Locations | GET | `/api/v1/storage-locations` | `propertyId` (query), `type` (query) | 200 | Sí |
-| Storage Locations | POST | `/api/v1/storage-locations` | cuerpo `SaveStorageLocationRequest` | 201 | Sí |
-| Storage Locations | GET | `/api/v1/storage-locations/{storageLocationId}` | `storageLocationId` (ruta) | 200 | Sí |
-| Storage Locations | PUT | `/api/v1/storage-locations/{storageLocationId}` | `storageLocationId` (ruta), cuerpo `SaveStorageLocationRequest` | 200 | Sí |
-| Storage Locations | DELETE | `/api/v1/storage-locations/{storageLocationId}` | `storageLocationId` (ruta) | 200 | Sí |
-| Authentication | POST | `/api/v1/tokens` | cuerpo `SignInRequest` | 200 | No |
-| Users | GET | `/api/v1/users` | — | 200 | Sí |
-| Users | POST | `/api/v1/users` | cuerpo `SignUpRequest` | 200 | No |
-| Users | GET | `/api/v1/users/{userId}` | `userId` (ruta) | 200 | Sí |
-| Health | GET | `/health` | — | 200 | No |
+| Verbo | Ruta | Parámetros | Respuesta exitosa | Requiere token |
+| --- | --- | --- | --- | :---: |
+| POST | `/api/v1/access-events` | cuerpo `RecordAccessEvent` | 201 | Sí |
+| GET | `/api/v1/access-events/{accessEventId}` | `accessEventId` (ruta) | 200 | Sí |
+| POST | `/api/v1/authentication/sign-in` | cuerpo `SignInRequest` | 200 | No |
+| POST | `/api/v1/authentication/sign-up` | cuerpo `SignUpRequest` | 201 | No |
+| GET | `/api/v1/bookings/{bookingId}` | `bookingId` (ruta) | 200 | Sí |
+| PUT | `/api/v1/bookings/{bookingId}` | `bookingId` (ruta), `If-Match` (cabecera), cuerpo `UpdateBooking` | 200 | Sí |
+| POST | `/api/v1/bookings/{bookingId}/check-in` | `bookingId` (ruta), `If-Match` (cabecera), cuerpo `CheckInBooking` | 200 | Sí |
+| POST | `/api/v1/bookings/{bookingId}/check-out` | `bookingId` (ruta), `If-Match` (cabecera), cuerpo `CheckOutBooking` | 200 | Sí |
+| GET | `/api/v1/bookings/{bookingId}/messages` | `bookingId` (ruta) | 200 | Sí |
+| POST | `/api/v1/bookings/{bookingId}/messages` | `bookingId` (ruta), cuerpo `RecordGuestMessageRequest` | 201 | Sí |
+| GET | `/api/v1/bookings/{bookingId}/payments` | `bookingId` (ruta) | 200 | Sí |
+| POST | `/api/v1/bookings/{bookingId}/payments` | `bookingId` (ruta), `Idempotency-Key` (cabecera), `If-Match` (cabecera), cuerpo `RecordPayment` | 200, 201 | Sí |
+| POST | `/api/v1/bookings/{bookingId}/transitions` | `bookingId` (ruta), `If-Match` (cabecera), cuerpo `TransitionBooking` | 200 | Sí |
+| GET | `/api/v1/inventory-items` | `propertyId` (query), `category` (query) | 200 | Sí |
+| POST | `/api/v1/inventory-items` | cuerpo `SaveInventoryItemRequest` | 201 | Sí |
+| GET | `/api/v1/inventory-items/{inventoryItemId}` | `inventoryItemId` (ruta) | 200 | Sí |
+| PUT | `/api/v1/inventory-items/{inventoryItemId}` | `inventoryItemId` (ruta), cuerpo `SaveInventoryItemRequest` | 200 | Sí |
+| DELETE | `/api/v1/inventory-items/{inventoryItemId}` | `inventoryItemId` (ruta) | 200 | Sí |
+| GET | `/api/v1/properties` | `organizationId` (query) | 200 | Sí |
+| POST | `/api/v1/properties` | cuerpo `SavePropertyRequest` | 201 | Sí |
+| GET | `/api/v1/properties/{propertyId}` | `propertyId` (ruta) | 200 | Sí |
+| PUT | `/api/v1/properties/{propertyId}` | `propertyId` (ruta), cuerpo `SavePropertyRequest` | 200 | Sí |
+| DELETE | `/api/v1/properties/{propertyId}` | `propertyId` (ruta) | 200 | Sí |
+| GET | `/api/v1/properties/{propertyId}/access-events` | `propertyId` (ruta), `from` (query), `to` (query), `result` (query), `holderName` (query), `credentialId` (query), `cardId` (query), `accessPoint` (query), `roomId` (query), `page` (query), `pageSize` (query) | 200 | Sí |
+| GET | `/api/v1/properties/{propertyId}/bookings` | `propertyId` (ruta), `status` (query), `roomId` (query), `from` (query), `to` (query), `search` (query), `page` (query), `pageSize` (query) | 200 | Sí |
+| POST | `/api/v1/properties/{propertyId}/bookings` | `propertyId` (ruta), cuerpo `CreateBooking` | 201 | Sí |
+| GET | `/api/v1/properties/{propertyId}/daily-rates` | `propertyId` (ruta), `startDate` (query), `endDate` (query) | 200 | Sí |
+| GET | `/api/v1/properties/{propertyId}/overview` | `propertyId` (ruta), `from` (query), `to` (query) | 200 | Sí |
+| GET | `/api/v1/properties/{propertyId}/payments` | `propertyId` (ruta) | 200 | Sí |
+| GET | `/api/v1/properties/{propertyId}/rate-plans` | `propertyId` (ruta) | 200 | Sí |
+| POST | `/api/v1/properties/{propertyId}/rate-plans` | `propertyId` (ruta), cuerpo `CreateRatePlan` | 201 | Sí |
+| GET | `/api/v1/properties/{propertyId}/rfid-credentials` | `propertyId` (ruta) | 200 | Sí |
+| POST | `/api/v1/properties/{propertyId}/rfid-credentials/encode/guest-key-cards` | `propertyId` (ruta), cuerpo `IssueGuestKeyCards` | 201 | Sí |
+| POST | `/api/v1/properties/{propertyId}/rfid-credentials/encode/staff-credential` | `propertyId` (ruta), cuerpo `IssueStaffCredential` | 201 | Sí |
+| GET | `/api/v1/properties/{propertyId}/room-availability` | `propertyId` (ruta), `startDate` (query), `status` (query) | 200 | Sí |
+| GET | `/api/v1/properties/{propertyId}/room-types` | `propertyId` (ruta) | 200 | Sí |
+| POST | `/api/v1/properties/{propertyId}/room-types` | `propertyId` (ruta), cuerpo `CreateRoomType` | 201 | Sí |
+| GET | `/api/v1/properties/{propertyId}/rooms` | `propertyId` (ruta) | 200 | Sí |
+| POST | `/api/v1/properties/{propertyId}/rooms` | `propertyId` (ruta), cuerpo `CreateRoom` | 201 | Sí |
+| GET | `/api/v1/properties/{propertyId}/staff-members` | `propertyId` (ruta) | 200 | Sí |
+| GET | `/api/v1/properties/{propertyId}/status-periods` | `propertyId` (ruta), `from` (query), `to` (query) | 200 | Sí |
+| GET | `/api/v1/properties/{propertyId}/stock-transfers` | `propertyId` (ruta), `inventoryItemId` (query) | 200 | Sí |
+| POST | `/api/v1/properties/{propertyId}/stock-transfers` | `propertyId` (ruta), cuerpo `TransferStockRequest` | 201 | Sí |
+| GET | `/api/v1/rate-plans/{ratePlanId}` | `ratePlanId` (ruta) | 200 | Sí |
+| PUT | `/api/v1/rate-plans/{ratePlanId}` | `ratePlanId` (ruta), cuerpo `UpdateRatePlan` | 200 | Sí |
+| PUT | `/api/v1/rate-plans/{ratePlanId}/daily-rates` | `ratePlanId` (ruta), cuerpo `SetDailyRates` | 200 | Sí |
+| GET | `/api/v1/rfid-credentials/{credentialId}` | `credentialId` (ruta) | 200 | Sí |
+| POST | `/api/v1/rfid-credentials/{credentialId}/replace` | `credentialId` (ruta), cuerpo `ReplaceCredential` | 201 | Sí |
+| POST | `/api/v1/rfid-credentials/{credentialId}/revoke` | `credentialId` (ruta), cuerpo `RevokeCredential` | 200 | Sí |
+| GET | `/api/v1/roles` | — | 200 | Sí |
+| GET | `/api/v1/room-types/{roomTypeId}` | `roomTypeId` (ruta) | 200 | Sí |
+| PUT | `/api/v1/room-types/{roomTypeId}` | `roomTypeId` (ruta), cuerpo `UpdateRoomType` | 200 | Sí |
+| DELETE | `/api/v1/room-types/{roomTypeId}` | `roomTypeId` (ruta) | 204 | Sí |
+| GET | `/api/v1/rooms/{roomId}` | `roomId` (ruta) | 200 | Sí |
+| PUT | `/api/v1/rooms/{roomId}` | `roomId` (ruta), cuerpo `UpdateRoom` | 200 | Sí |
+| PUT | `/api/v1/rooms/{roomId}/status` | `roomId` (ruta), cuerpo `SetRoomStatus` | 200 | Sí |
+| GET | `/api/v1/staff-members` | `propertyId` (query) | 200 | Sí |
+| POST | `/api/v1/staff-members` | cuerpo `SaveStaffMemberRequest` | 201 | Sí |
+| GET | `/api/v1/staff-members/{staffMemberId}` | `staffMemberId` (ruta) | 200 | Sí |
+| PUT | `/api/v1/staff-members/{staffMemberId}` | `staffMemberId` (ruta), cuerpo `SaveStaffMemberRequest` | 200 | Sí |
+| DELETE | `/api/v1/staff-members/{staffMemberId}` | `staffMemberId` (ruta) | 200 | Sí |
+| GET | `/api/v1/storage-locations` | `propertyId` (query), `type` (query) | 200 | Sí |
+| POST | `/api/v1/storage-locations` | cuerpo `SaveStorageLocationRequest` | 201 | Sí |
+| GET | `/api/v1/storage-locations/{storageLocationId}` | `storageLocationId` (ruta) | 200 | Sí |
+| PUT | `/api/v1/storage-locations/{storageLocationId}` | `storageLocationId` (ruta), cuerpo `SaveStorageLocationRequest` | 200 | Sí |
+| DELETE | `/api/v1/storage-locations/{storageLocationId}` | `storageLocationId` (ruta) | 200 | Sí |
+| POST | `/api/v1/tokens` | cuerpo `SignInRequest` | 200 | No |
+| GET | `/api/v1/users` | — | 200 | Sí |
+| POST | `/api/v1/users` | cuerpo `SignUpRequest` | 200 | No |
+| GET | `/api/v1/users/{userId}` | `userId` (ruta) | 200 | Sí |
+| GET | `/health` | — | 200 | No |
 
 
 
@@ -6113,7 +6123,7 @@ El video está incrustado en la sección de videos de la Landing Page desde la v
 
 ## Conclusiones y recomendaciones
 
-Esta sección recoge lo que dejó el proyecto desde su inicio hasta el cierre de AV2.
+Esta sección recoge lo que dejó el proyecto desde su inicio hasta su cierre en TB2.
 Se organiza por etapas del ciclo de vida del producto, desde la investigación con
 usuarios hasta el despliegue, e incluye lo que se corrigió en cada una.
 
@@ -6176,10 +6186,20 @@ Juan Diego Flores registran commits en la API. La Frontend Web Application `v0.6
 los datos de demostración y lee la API, y la Landing Page llegó a `v0.6.2` con los videos
 About-the-Team y About-the-Product.
 
-### Estado de las hipótesis al cierre de AV2
+En el Sprint 4 la RESTful API pasó de rutas planas por recurso a rutas por establecimiento, y
+cada usuario quedó limitado a los establecimientos de su organización. El ciclo de la estadía tiene
+ahora una operación para cada paso (confirmación, check-in con identidad y tarjetas llave, pago
+idempotente y check-out con saldo pagado), y la API agregó el panel operativo, las transferencias
+de stock entre almacenes y los mensajes al huésped. La prueba manual de punta a punta encontró dos
+errores: una petición sin token respondía 500 en lugar de 401, y `/health` fallaba con
+`Accept: application/json`. El equipo los corrigió y volvió a probar antes del cierre. El código del
+Sprint 4 se concentró en dos integrantes, Juan Diego Flores y José Santana (sección 5.2.4.8).
+
+### Estado de las hipótesis al cierre de TB2
 
 Ninguno de los resultados de negocio puede medirse todavía, porque Hostera aún no tiene
-clientes. La evidencia sigue viniendo de las entrevistas de needfinding. Desde AV2 se
+clientes. Desde TB2 la API ya calcula el panel de la propiedad (ingresos por habitación,
+ocupación, llegadas y habitaciones por estado), que es lo que la hipótesis 1 propone medir. La evidencia sigue viniendo de las entrevistas de needfinding. Desde AV2 se
 suma la de validación (sección 5.3.2): un supervisor de hotel usaría la aplicación si
 varios recepcionistas pudieran compartir la cuenta de la empresa.
 
@@ -6199,15 +6219,16 @@ varios recepcionistas pudieran compartir la cuenta de la empresa.
 |---:|---|---|
 | 1 | Registrar la tercera entrevista del segmento 1 con el mismo protocolo. | Cumplir el mínimo del enunciado y revisar las conclusiones de ese segmento. |
 | 2 | Permitir varios usuarios por cuenta de empresa, con un acceso propio para cada recepcionista, y mostrar un mensaje claro cuando la API tarda en responder o la cuenta no existe. | Atender lo observado en la validación (secciones 5.3.2 y 5.3.3). |
-| 3 | Conectar el registro y el inicio de sesión a los endpoints de IAM (`TS001` a `TS003`). | Proteger la información de cada propiedad antes de exponerla. |
-| 4 | Completar los reportes operativos (`US031`, `US032`). | Probar la hipótesis 4 con responsables de cadenas pequeñas. |
+| 3 | Enviar de verdad los mensajes al huésped que hoy solo se registran, y medir cuántas llegadas se confirman con el recordatorio. | Reducir las llegadas sin aviso que se resuelven por llamadas. |
+| 4 | Completar los reportes operativos y su exportación (`US031`, `US032`, `TS016`) sobre el panel del Sprint 4. | Probar la hipótesis 4 con responsables de cadenas pequeñas. |
 | 5 | Llevar la aplicación publicada a administradores de hotel y medir cuánto tardan en conocer el estado de su propiedad. | Probar la hipótesis 1, la de mayor riesgo. |
 | 6 | Mantener Git Flow, Conventional Commits, releases con notas y el workflow de pruebas. | Conservar la trazabilidad de cada cambio. |
 
-Al cierre de AV2, Hostera tiene una Landing Page, una Frontend Web Application y una
-RESTful API con PostgreSQL publicadas y conectadas entre sí, y la validación ya probó la
-aplicación con usuarios. Las hipótesis de negocio siguen sin medirse. La siguiente entrega
-debe atender los problemas de la sección 5.3.3 y medir con administradores de hotel lo que
+Al cierre de TB2, Hostera tiene una Landing Page, una Frontend Web Application y una RESTful API
+con PostgreSQL que cubren el ciclo completo de una estadía, separan los datos por organización y
+calculan el panel de cada establecimiento. La validación probó la aplicación con usuarios, y la
+prueba manual de la API dejó sus errores corregidos. Las hipótesis de negocio siguen sin medirse:
+el siguiente paso del producto es llevarlo a administradores de hotel y medir con el panel lo que
 hasta ahora solo se conoce por las entrevistas.
 
 ## Video About-the-Team
@@ -6332,6 +6353,8 @@ World Wide Web Consortium. (2024). _Web Content Accessibility Guidelines (WCAG) 
 
 - **AV1 – Sprint Review – Semana 4.** Exposición del informe y revisión del Sprint 1. [Enlace al video de exposición](https://1drv.ms/f/c/8d4ae682dbad6a14/IgCXbQYBxh5ZQLSHCeblDgTkAbiAPQvF9cBxkcFff5XFl_A?e=BxNv39).
 - **TB1 – Stage Review – Semana 7.** Exposición del informe y revisión del Sprint 2. [Enlace al video de exposición en Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202410105_upc_edu_pe/IQCf_A-bmHVzQLgC1gFw_3ZtASawXnM9W0O59ElEluO2WR8?e=IeJaVi).
+- **AV2 – Sprint Review – Semana 12.** Exposición del informe y revisión del Sprint 3. **[completar: enlace al video de exposición de AV2]**
+- **TB2 – Release Review – Semana 15.** Exposición del informe final y revisión del Sprint 4. **[completar: enlace al video de exposición en Microsoft Stream]**
 
 <div style="page-break-before: always;"></div>
 
