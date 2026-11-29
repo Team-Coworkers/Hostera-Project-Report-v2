@@ -5609,7 +5609,7 @@ En la matriz Leadership-and-Collaboration (LACX), `L` representa al líder del a
 
 | Team Member | GitHub Username | API by Property, Stay and Access Control | Overview | Inventory and Guest Messages | API Documentation and Testing | Frontend Integration | Landing Page | Project Report |
 | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Cuba Vega, Darnell Yadir | `darnell1910` | N/A | N/A | N/A | N/A | N/A | **[completar]** | **[completar]** |
+| Cuba Vega, Darnell Yadir | `darnell1910` | N/A | N/A | N/A | N/A | N/A | L | C |
 | Flores Rios, Juan Diego | `YopoFlores` | L | C | C | C | L | N/A | C |
 | Leon Naupari, Jorge Mateo | `mateool10` | N/A | N/A | N/A | N/A | N/A | N/A | **[completar]** |
 | Rudas Chavarria, Jose Gabriel | `josegabriel1604` | N/A | N/A | N/A | N/A | N/A | N/A | **[completar]** |
@@ -5706,7 +5706,7 @@ tabla se obtuvo del historial de cada repositorio con `git log --all --since="20
 escribir ningún commit a mano. La rama de cada commit es aquella en la que se escribió, según
 `git name-rev`; los merges y las releases figuran en `develop` o `main`.
 
-En total son 72 commits hasta el cierre del Sprint 4, el 29 de noviembre de 2026. En `hostera-platform`, cada
+En total son 81 commits hasta el cierre del Sprint 4, el 29 de noviembre de 2026. En `hostera-platform`, cada
 funcionalidad se escribió en su rama `feature/*`, `fix/*` o `docs/*` y se integró a `develop` con
 un merge sin fast-forward, después de pasar `mvn test`.
 
@@ -5783,6 +5783,15 @@ un merge sin fast-forward, después de pasar `mvn test`.
 | `hostera-frontend` | `release/0.7.1` | `50ef9a2` | chore(release): prepare 0.7.1 | — | 29/11/2026 16:37 |
 | `hostera-frontend` | `main` | `0489dbe` | merge(main): release 0.7.1 | — | 29/11/2026 16:37 |
 | `hostera-frontend` | `develop` | `68924d7` | merge(develop): back-merge release 0.7.1 | — | 29/11/2026 16:37 |
+| `landing-page-main` | `feature/final-app-screens` | `7092bbe` | chore(assets): replace the app screens with version 0.7.1 | — | 29/11/2026 17:11 |
+| `landing-page-main` | `develop` | `f7144db` | merge(develop): show the final screens of the web application | — | 29/11/2026 17:11 |
+| `landing-page-main` | `feature/final-app-screens` | `02e15ea` | feat(product): show six screens of the web application 0.7.1 | — | 29/11/2026 17:11 |
+| `landing-page-main` | `feature/github-pages-app-links` | `85a0b7d` | feat(links): open the web application published on GitHub Pages | — | 29/11/2026 17:11 |
+| `landing-page-main` | `develop` | `85483ba` | merge(develop): open the web application on GitHub Pages | — | 29/11/2026 17:11 |
+| `landing-page-main` | `feature/github-pages-app-links` | `3d01863` | docs(readme): point to the web application on GitHub Pages | — | 29/11/2026 17:11 |
+| `landing-page-main` | `release/0.7.0` | `5a0574b` | chore(release): prepare 0.7.0 | — | 29/11/2026 17:13 |
+| `landing-page-main` | `develop` | `280cad1` | merge(develop): back-merge release 0.7.0 | — | 29/11/2026 17:13 |
+| `landing-page-main` | `main` | `f4df3e0` | merge(main): release 0.7.0 | — | 29/11/2026 17:13 |
 | `Hostera-Project-Report-v2` | `feature/tb2-sprint-4` | `4d82b69` | docs(sprint-4): add the sprint planning, aspect leaders and sprint backlog | Sprint 4 covers the API organized by property with the organization scope, the stay lifecycle, the overview, the inventory transfers and the guest messages, taken from the commits of hostera-platform and... | 29/11/2026 11:52 |
 
 
@@ -5994,7 +6003,7 @@ merge, porque el analítico de contribuidores de GitHub solo cuenta la rama `mai
 | --- | :---: | :---: | :---: | --- |
 | Flores Rios, Juan Diego (`YopoFlores`) | 9 | 18 | 0 | API por establecimiento con alcance por organización, ciclo de la estadía, pagos idempotentes y credenciales RFID; demo con fechas del día y releases `v0.4.0` de la API y `v0.7.0` y `v0.7.1` del frontend; adaptación de la Frontend Web Application a la nueva API, con las transferencias de inventario y los mensajes al huésped. |
 | Santana Luna, José Antonio (`JhosBY2005`) | 8 | 0 | 0 | Panel operativo, transferencias de inventario y mensajes al huésped en la API, con sus pruebas; documentación y prueba manual de la API; informe del sprint. |
-| Cuba Vega, Darnell Yadir (`darnell1910`) | 0 | 0 | 0 | **[completar]** |
+| Cuba Vega, Darnell Yadir (`darnell1910`) | 0 | 0 | 5 | Versión final de la Landing Page (`v0.7.0`), con seis capturas de la Frontend Web Application `v0.7.1` y los enlaces hacia la aplicación publicada. |
 | Leon Naupari, Jorge Mateo (`mateool10`) | 0 | 0 | 0 | **[completar]** |
 | Rudas Chavarria, Jose Gabriel (`josegabriel1604`) | 0 | 0 | 0 | **[completar]** |
 
@@ -6003,7 +6012,10 @@ reorganización de la API y del frontend, y José Santana las operaciones nuevas
 documentación y su prueba manual. Los cambios de los dos se integraron en `develop` por ramas
 separadas, sin conflictos, porque cada uno tocó bounded contexts distintos y José Santana agregó
 sus operaciones sobre las rutas por establecimiento que dejó Juan Diego Flores.
-**[Actualizar al cierre: commits de la Landing Page y del informe, y aporte de Darnell Cuba, Jorge Mateo Leon y Jose Gabriel Rudas.]**
+Al cierre del sprint, Darnell Cuba publicó la versión final de la Landing Page con las
+pantallas de la aplicación `v0.7.1` y los enlaces hacia la aplicación publicada.
+
+**[Actualizar al cierre: aporte de Jorge Mateo Leon y Jose Gabriel Rudas.]**
 
 
 
