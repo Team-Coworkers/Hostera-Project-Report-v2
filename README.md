@@ -47,6 +47,7 @@
 
 | Versión |   Fecha    | Autor(es)                                                                                         | Descripción de cambios                                                                                                                                                                  |
 | :-----: | :--------: | :------------------------------------------------------------------------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|  0.9.0  | 29/11/2026 | José Antonio Santana Luna (`JhosBY2005`) **[agregar a los demás autores de TB2]** | Versión de TB2. Se agregó el Sprint 4 completo (sección 5.2.4): la planificación con su objetivo y su métrica, los aspect leaders, el Sprint Backlog 4 con tareas de cuatro a ocho horas y las evidencias de desarrollo, ejecución, documentación de servicios, despliegue y colaboración, tomadas del historial de los cuatro repositorios, de una ejecución de 24 pasos contra la API y de su documento OpenAPI. Se agregaron la sección TB2 de Project Report Collaboration Insights, la entrada TB2 del Student Outcome y este registro. |
 |  0.8.0  | 14/11/2026 | José Antonio Santana Luna (`JhosBY2005`), Darnell Yadir Cuba Vega (`darnell1910`), Juan Diego Flores Rios (`YopoFlores`) | Versión de AV2. Se agregó el Sprint 3 completo con la primera versión de la RESTful API de Hostera: Sprint Planning 3, Aspect Leaders and Collaborators, Sprint Backlog 3 alineado con el board de YouTrack, evidencia de desarrollo con los commits reales de `hostera-platform`, `hostera-frontend`, `landing-page-main` y del informe, documentación de los endpoints con Swagger, evidencia del despliegue de la API en Render y de la Frontend Web Application `v0.6.0`, y Team Collaboration Insights del sprint. Se corrigieron el Sprint Planning 2 (fecha, asistentes y puntos comprometidos frente a terminados) y el Sprint Backlog 2 (tareas de cuatro a ocho horas). Se agregaron los agregados, value objects e invariantes de cada bounded context, el modelo C4 alineado con el stack implementado, la matriz de trazabilidad, la matriz de capacidades, costo y beneficio verificable frente a los competidores, el diseño de las entrevistas de validación y las referencias de AV2, el video About-the-Team en las conclusiones, los Collaboration Insights del informe y el Student Outcome AV2 de José Santana, Darnell Cuba y Juan Diego Flores. `README.md` volvió a ser el archivo principal del informe. |
 |  0.7.0  | 08/10/2026 | José Antonio Santana Luna (`JhosBY2005`) | Versión de TB1. Se corrigieron los artefactos de AV1: las entrevistas se reorganizaron por segmento con sus datos completos y las seis entrevistas verificables, y su análisis se rehízo sobre ellas; el 5W2H y el Lean UX se reescribieron con la plantilla para una iniciativa nueva, hipótesis medibles y un canvas posterior a las personas; se reforzó la diferenciación frente a competidores, el Big Picture EventStorming pasó a tres etapas, se completó el Impact Mapping y el Product Backlog dejó la autenticación al final. Se rehízo el modelo C4 para Angular, Spring Boot y MySQL, los diagramas de clases en convenciones Java y un diagrama de base de datos por bounded context. Se completó la configuración del entorno, del control de código y del despliegue, se sincronizó la Landing Page `v0.5.0` y se agregó el Sprint 2 con la Frontend Web Application `v0.4.0`. Se actualizaron las conclusiones, la bibliografía en APA, el Student Outcome y este registro, y `README.md` volvió a ser el archivo principal del informe. |
 |  0.6.0  | 19/09/2026 | José Antonio Santana Luna (`JhosBy2005`) | Se alineó el informe con la conformación vigente del equipo: se retiraron los integrantes que ya no participan y se redistribuyeron sus aspectos entre los cinco integrantes actuales. La redistribución se equilibró por story points, dejando la carga entre 18 y 24 puntos por integrante sobre un total de 106. Se actualizaron el Registro de Versiones, el Student Outcome, la matriz de liderazgo y colaboración, el Sprint Backlog y las contribuciones del Sprint 1. |
@@ -158,6 +159,23 @@ repositorio del informe desde el 13 de noviembre de 2026, sin commits de merge.
 <img src="assets/project-report-collaboration-insights/av2-commits-by-member.svg" alt="Commits por integrante en el repositorio del informe durante AV2" style="width:85%; height:auto; display:block; margin:0 auto;"/>
 
 *Evidencia 5. Commits por integrante en el repositorio del Project Report durante AV2.*
+
+## TB2
+
+Durante TB2 el informe se trabajó en ramas `feature/tb2-*` que se integraron en `develop` con merges
+`--no-ff` y mensajes Conventional Commits. El trabajo de TB2 empezó con el Sprint 4, cuyo código
+está en `hostera-platform` y `hostera-frontend` (sección 5.2.4). La siguiente tabla resume qué
+secciones trabajó cada integrante.
+
+| Integrante | Aportes al informe en TB2 |
+| --- | --- |
+| Darnell Cuba (`darnell1910`) | **[completar]** |
+| Juan Diego Flores (`YopoFlores`) | **[completar]** |
+| Jorge Mateo Leon (`mateool10`) | **[completar]** |
+| Jose Gabriel Rudas (`josegabriel1604`) | **[completar]** |
+| José Santana (`JhosBY2005`) | Sprint 4 completo (planificación, aspect leaders, sprint backlog y evidencias de desarrollo, ejecución, documentación, despliegue y colaboración), sección TB2 de Collaboration Insights y Student Outcome, y registro de la versión 0.9.0. |
+
+**[Al cerrar TB2: agregar el gráfico de commits por integrante en el informe desde el 15/11/2026, como la Evidencia 5 de AV2.]**
 
 <div style="page-break-before: always;"></div>
 
@@ -272,6 +290,15 @@ repositorio del informe desde el 13 de noviembre de 2026, sin commits de merge.
         - [5.2.3.6. Services Documentation Evidence for Sprint Review](#5236-services-documentation-evidence-for-sprint-review)
         - [5.2.3.7. Software Deployment Evidence for Sprint Review](#5237-software-deployment-evidence-for-sprint-review)
         - [5.2.3.8. Team Collaboration Insights during Sprint](#5238-team-collaboration-insights-during-sprint)
+    - [5.2.4. Sprint 4](#524-sprint-4)
+        - [5.2.4.1. Sprint Planning 4](#5241-sprint-planning-4)
+        - [5.2.4.2. Aspect Leaders and Collaborators](#5242-aspect-leaders-and-collaborators)
+        - [5.2.4.3. Sprint Backlog 4](#5243-sprint-backlog-4)
+        - [5.2.4.4. Development Evidence for Sprint Review](#5244-development-evidence-for-sprint-review)
+        - [5.2.4.5. Execution Evidence for Sprint Review](#5245-execution-evidence-for-sprint-review)
+        - [5.2.4.6. Services Documentation Evidence for Sprint Review](#5246-services-documentation-evidence-for-sprint-review)
+        - [5.2.4.7. Software Deployment Evidence for Sprint Review](#5247-software-deployment-evidence-for-sprint-review)
+        - [5.2.4.8. Team Collaboration Insights during Sprint](#5248-team-collaboration-insights-during-sprint)
 - [5.3. Validation Interviews](#53-validation-interviews)
     - [5.3.1. Diseño de Entrevistas](#531-diseño-de-entrevistas)
     - [5.3.2. Registro de Entrevistas](#532-registro-de-entrevistas)
@@ -301,8 +328,8 @@ repositorio del informe desde el 13 de noviembre de 2026, sin commits de merge.
 
 | Criterio específico                                                                             | Acciones realizadas                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Conclusiones                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Trabaja en equipo para proporcionar liderazgo en forma conjunta                                 | **AV1**<br>**Cuba Vega, Darnell Yadir**<br>Lideré US002, definiendo la navegación primaria y secundaria, la página de términos y el menú móvil de la Landing Page, y colaboré en la integración del Sprint 1 mediante Git Flow. Además, documenté el backlog, la matriz de liderazgo y colaboración, la evidencia de ejecución y despliegue, las convenciones de código, el prototipo web, los diagramas de clases y el Design-Level EventStorming.<br>**Flores Rios, Juan Diego**<br>Lideré US004 y US006, definiendo el camino de la cadena hotelera pequeña, el plan Professional, el camino del grupo hotelero, el plan Enterprise y las acciones de cierre de la Landing Page, y participé en la integración mediante Git Flow. También colaboré en el análisis de impactos y en el diseño de los artefactos del producto.<br>**Leon Naupari, Jorge Mateo**<br>Preparé el Sprint Planning 1 y lideré US001, definiendo la propuesta de valor, la vista previa del panel y el relato de la operación fragmentada, además de participar en la integración mediante Git Flow. También contribuí en la definición de segmentos, User Stories, Product Backlog y diseño de la Landing Page.<br>**Rudas Chavarria, Jose Gabriel**<br>Lideré US003 y US007, definiendo el camino del hotel independiente, el plan Free, el contenido de producto y equipo, y la sección de soporte, y participé en la integración mediante Git Flow. También contribuí al análisis competitivo y a la definición del problema, assumptions e hipótesis de Lean UX.<br>**Santana Luna, José Antonio**<br>Lideré US005 y US008, definiendo los beneficios de operaciones conectadas, el flujo operativo y las variantes de idioma de la Landing Page. También participé en la documentación colaborativa de entrevistas, arquitectura y gestión del proyecto.<br><br>**TB1**<br>**Cuba Vega, Darnell Yadir**<br>Lideré la actualización de las entrevistas después de AV1: incorporé la entrevista a Domínguez en el primer segmento, enlacé la grabación de Roy Ríos y lo moví al segundo segmento, y reescribí el análisis del primer segmento. También trasladé el informe al repositorio de Team Coworkers con la nueva conformación del equipo.<br>**Flores Rios, Juan Diego**<br>Adapté al stack del curso las convenciones de nomenclatura del informe, alineándolas con Angular y Spring Boot, y referencié las guías tecnológicas que exige el enunciado. También incorporé los diagramas de diseño del producto.<br>**Leon Naupari, Jorge Mateo**<br>Lideré el port de la Frontend Web Application a Angular: configuré el workspace con Angular Material y ngx-translate e implementé los seis bounded contexts, con 52 commits en `hostera-frontend`. En el informe reemplacé la guía de servicios por Spring Boot y agregué los flujos y mock-ups de la aplicación.<br>**Rudas Chavarria, Jose Gabriel**<br>Documenté el port a Angular en los ADR, el diagrama de clases y la trazabilidad de user stories del repositorio del frontend. En el informe alineé la arquitectura de servicios con Spring Boot y especifiqué las prácticas de Angular y TypeScript.<br>**Santana Luna, José Antonio**<br>Lideré el despliegue de la Frontend Web Application en GitHub Pages con su API de demostración, las vistas de registro e inicio de sesión, el servicio externo de feriados, las pruebas unitarias y las versiones `v0.4.0` y `v0.5.0` de la Landing Page. En el informe redacté las correcciones de TB1 y el Sprint 2.<br><br>**AV2**<br>**Cuba Vega, Darnell Yadir**<br>Lideré la implementación de los bounded contexts Bookings y Access Control de la RESTful API, siguiendo el patrón del contexto Organizations que definió José, para que todos los bounded contexts de la API se construyeran de la misma forma. Coordiné con Juan Diego la integración con Rooms: usé su RoomsContextFacade para que el check-in deje la habitación ocupada, el check-out la deje pendiente de limpieza y no se emitan tarjetas para habitaciones bloqueadas. Integré mis ramas a develop antes del plazo acordado y avisé a José para que publicara las releases. También lideré la versión 0.6.0 de la Landing Page.<br>**Flores Rios, Juan Diego**<br>Lideré los bounded contexts Rooms e Inventory de los RESTful Web Services: implementé room types, rooms, rate plans, daily rates, status periods, inventory items y storage locations sobre la estructura que dejó el Team Leader, con sus reglas de negocio, su documentación OpenAPI y sus pruebas. Dejé una fachada del contexto Rooms para que Bookings y Access Control cambien el estado de la habitación en el check-in y el check-out. También conecté la Frontend Web Application a la API desplegada y publiqué su versión 0.6.0.<br>**Leon Naupari, Jorge Mateo**<br>**Rudas Chavarria, Jose Gabriel**<br>**Santana Luna, José Antonio**<br>Lideré la primera versión de los RESTful Web Services: creé el repositorio `hostera-platform` sobre la estructura del proyecto de referencia del curso, implementé el contexto IAM con registro e inicio de sesión con JWT y el contexto Organizations, y desplegué la API con su base de datos PostgreSQL en Render. En la Frontend Web Application conecté el registro y el inicio de sesión a la API. | **AV1**<br>**Cuba Vega, Darnell Yadir**<br>Mi conclusión es que mi participación combinó liderazgo funcional y documentación técnica, ayudando a mantener alineadas las responsabilidades del equipo y la evolución del producto.<br>**Flores Rios, Juan Diego**<br>Mi conclusión es que mi trabajo conectó la estrategia del producto con una experiencia clara para cadenas pequeñas y grupos hoteleros.<br>**Leon Naupari, Jorge Mateo**<br>Mi conclusión es que mi liderazgo combinó coordinación y ejecución técnica, facilitando que el equipo avanzara de forma integrada desde el análisis hasta la implementación.<br>**Rudas Chavarria, Jose Gabriel**<br>Mi conclusión es que mi trabajo conectó el análisis del usuario con una experiencia concreta para hoteles independientes y con el contenido que sustenta la propuesta.<br>**Santana Luna, José Antonio**<br>Mi conclusión es que mi trabajo conectó los beneficios operativos con un flujo comprensible y una base técnica para continuar el producto.<br><br>**TB1**<br>**Cuba Vega, Darnell Yadir**<br>Mi conclusión es que corregir las entrevistas con sus grabaciones y su segmento correcto dio al equipo una base verificable para el resto del análisis.<br>**Flores Rios, Juan Diego**<br>Mi conclusión es que alinear las convenciones con el stack del curso evita que el diseño y el código usen nombres distintos para lo mismo.<br>**Leon Naupari, Jorge Mateo**<br>Mi conclusión es que portar la aplicación por bounded context permitió avanzar cada contexto de forma independiente sin perder la estructura del dominio.<br>**Rudas Chavarria, Jose Gabriel**<br>Mi conclusión es que documentar las decisiones del port deja al equipo un registro claro para continuar con los Web Services.<br>**Santana Luna, José Antonio**<br>Mi conclusión es que publicar la aplicación con datos, pruebas y releases hace verificable lo que el equipo construyó en el sprint.<br><br>**AV2**<br>**Cuba Vega, Darnell Yadir**<br>Mi conclusión es que liderar en conjunto significa respetar los acuerdos del equipo y conectar mi trabajo con el de los demás, para que el producto funcione como un todo y no como partes separadas.<br>**Flores Rios, Juan Diego**<br>Mi conclusión es que definir primero el contrato entre contextos, es decir, las mismas rutas y campos que ya usaba el frontend y una fachada para los demás, permitió que cada integrante avanzara en su parte sin esperar a los demás.<br>**Leon Naupari, Jorge Mateo**<br>**Rudas Chavarria, Jose Gabriel**<br>**Santana Luna, José Antonio**<br>Mi conclusión es que dejar listos temprano la base del backend y su despliegue permitió que cada integrante implementara su bounded context sobre la misma estructura. |
-| Crea un entorno colaborativo e inclusivo, establece metas, planifica tareas y cumple objetivos. | **AV1**<br>**Cuba Vega, Darnell Yadir**<br>Definí y organicé las tareas del Sprint 1 para US002, descomponiendo la navegación primaria y secundaria, la página de términos y el menú móvil. También elaboré evidencias de desarrollo, ejecución y despliegue, y documenté arquitectura, convenciones y prototipos para contribuir al cumplimiento de las ocho User Stories y la publicación de la Landing Page.<br>**Flores Rios, Juan Diego**<br>Definí y organicé las tareas del Sprint 1 para US004 y US006, descomponiendo el camino de la cadena pequeña, la comparación de planes y las acciones de cierre. Además documenté User Stories y servicios de inventario, elaboré mockups de alta fidelidad y contribuí al Impact Mapping y a los sistemas de búsqueda y organización.<br>**Leon Naupari, Jorge Mateo**<br>Definí el objetivo y la métrica del sprint, organicé el backlog y las tareas de US001, y contribuí al cumplimiento de 8/8 User Stories y al despliegue en GitHub Pages. Además, documenté estándares, estructura del informe y evidencias del proceso.<br>**Rudas Chavarria, Jose Gabriel**<br>Definí las tareas y artefactos de US003 y US007; elaboré wireframes y wireflows, documenté User Stories y servicios de habitaciones, y aporté al diseño de la solución.<br>**Santana Luna, José Antonio**<br>Definí las tareas y artefactos de US005 y US008; documenté entrevistas y su análisis, servicios de RFID y reporting, diagramas de arquitectura y la configuración de los repositorios.<br><br>**TB1**<br>**Cuba Vega, Darnell Yadir**<br>Registré en el changelog cada corrección de las entrevistas y actualicé la evidencia de colaboración de AV1, para que el equipo pudiera seguir qué cambió y por qué.<br>**Flores Rios, Juan Diego**<br>Propuse una organización del repositorio del informe con una descripción del proyecto y las instrucciones para generar el PDF.<br>**Leon Naupari, Jorge Mateo**<br>Planifiqué el port en ramas separadas por contexto (configuración, overview, bookings, rooms, inventory y access control) e integré cada una en `develop` mediante pull requests.<br>**Rudas Chavarria, Jose Gabriel**<br>Preparé la guía del repositorio y del PDF del informe, y agregué la evidencia de implementación y colaboración.<br>**Santana Luna, José Antonio**<br>Planifiqué el Sprint 2 en el informe con su objetivo, métrica y backlog, publiqué las releases con sus notas y agregué el workflow que ejecuta las pruebas en cada push.<br><br>**AV2**<br>**Cuba Vega, Darnell Yadir**<br>Planifiqué mi trabajo del Sprint 3 en tareas de cuatro a ocho horas y lo entregué en commits pequeños con Conventional Commits desde mi cuenta. Antes de cada push ejecuté las pruebas: dejé 77 pruebas pasando al integrar Bookings y Access Control, y 149 al integrar Rooms, con el CI en verde. Documenté con OpenAPI cada endpoint para que el equipo del frontend pudiera usarlos sin depender de mí. En la Landing Page dejé los IDs de los videos en un solo archivo, para que José y Juan Diego puedan publicarlos sin tocar el código.<br>**Flores Rios, Juan Diego**<br>Cumplí las metas del Sprint 3 que tenía asignadas dentro de los horarios acordados: integré Rooms e Inventory a develop antes de la hora de corte del backend y publiqué el frontend antes de la demo. Trabajé cada entrega en su propia rama, con commits por capa y las pruebas en verde antes de cada merge, para no bloquear a mis compañeros. Además diseñé el guion de las entrevistas de validación del equipo.<br>**Leon Naupari, Jorge Mateo**<br>**Rudas Chavarria, Jose Gabriel**<br>**Santana Luna, José Antonio**<br>Planifiqué el Sprint 3 con su objetivo, su métrica y las historias de cada integrante, preparé en el informe el esqueleto de las secciones de AV2 con su responsable para que los tres escribiéramos en paralelo sin conflictos, y agregué el workflow que ejecuta las pruebas de la API en cada push. | **AV1**<br>**Cuba Vega, Darnell Yadir**<br>Mi conclusión es que la planificación y la documentación que realicé hicieron trazable el trabajo del sprint y ayudaron a convertir el backlog en una entrega publicada.<br>**Flores Rios, Juan Diego**<br>Mi conclusión es que los artefactos de impacto, diseño e inventario facilitaron una visión trazable de las necesidades y funcionalidades.<br>**Leon Naupari, Jorge Mateo**<br>Mi conclusión es que mi trabajo ayudó a convertir objetivos y tareas compartidas en artefactos trazables y una entrega funcional.<br>**Rudas Chavarria, Jose Gabriel**<br>Mi conclusión es que los artefactos que elaboré hicieron más clara y trazable la transición desde las necesidades hasta la implementación.<br>**Santana Luna, José Antonio**<br>Mi conclusión es que la documentación de investigación, arquitectura y configuración hizo más trazable la evolución del proyecto.<br><br>**TB1**<br>**Cuba Vega, Darnell Yadir**<br>Mi conclusión es que dejar registrado cada cambio facilita revisar el trabajo de otros y corregirlo a tiempo.<br>**Flores Rios, Juan Diego**<br>Mi conclusión es que una guía de repositorio clara reduce los errores al generar los entregables.<br>**Leon Naupari, Jorge Mateo**<br>Mi conclusión es que integrar por contexto y con pull requests hizo revisable un cambio grande.<br>**Rudas Chavarria, Jose Gabriel**<br>Mi conclusión es que la guía del PDF permite que cualquier integrante genere el entregable con el mismo resultado.<br>**Santana Luna, José Antonio**<br>Mi conclusión es que planificar con métricas y automatizar las pruebas da al equipo una forma objetiva de saber si cumplió el sprint.<br><br>**AV2**<br>**Cuba Vega, Darnell Yadir**<br>Mi conclusión es que un entorno colaborativo se construye con metas claras, plazos cumplidos y trabajo que los demás pueden entender y retomar fácilmente.<br>**Flores Rios, Juan Diego**<br>Mi conclusión es que cumplir las horas de integración acordadas y avisar al equipo en cada entrega es lo que hace posible trabajar en paralelo sin detener a los demás.<br>**Leon Naupari, Jorge Mateo**<br>**Rudas Chavarria, Jose Gabriel**<br>**Santana Luna, José Antonio**<br>Mi conclusión es que repartir el trabajo por bounded context y por sección del informe, con horas de integración acordadas, permite avanzar en paralelo y revisar cada parte por separado. |
+| Trabaja en equipo para proporcionar liderazgo en forma conjunta                                 | **AV1**<br>**Cuba Vega, Darnell Yadir**<br>Lideré US002, definiendo la navegación primaria y secundaria, la página de términos y el menú móvil de la Landing Page, y colaboré en la integración del Sprint 1 mediante Git Flow. Además, documenté el backlog, la matriz de liderazgo y colaboración, la evidencia de ejecución y despliegue, las convenciones de código, el prototipo web, los diagramas de clases y el Design-Level EventStorming.<br>**Flores Rios, Juan Diego**<br>Lideré US004 y US006, definiendo el camino de la cadena hotelera pequeña, el plan Professional, el camino del grupo hotelero, el plan Enterprise y las acciones de cierre de la Landing Page, y participé en la integración mediante Git Flow. También colaboré en el análisis de impactos y en el diseño de los artefactos del producto.<br>**Leon Naupari, Jorge Mateo**<br>Preparé el Sprint Planning 1 y lideré US001, definiendo la propuesta de valor, la vista previa del panel y el relato de la operación fragmentada, además de participar en la integración mediante Git Flow. También contribuí en la definición de segmentos, User Stories, Product Backlog y diseño de la Landing Page.<br>**Rudas Chavarria, Jose Gabriel**<br>Lideré US003 y US007, definiendo el camino del hotel independiente, el plan Free, el contenido de producto y equipo, y la sección de soporte, y participé en la integración mediante Git Flow. También contribuí al análisis competitivo y a la definición del problema, assumptions e hipótesis de Lean UX.<br>**Santana Luna, José Antonio**<br>Lideré US005 y US008, definiendo los beneficios de operaciones conectadas, el flujo operativo y las variantes de idioma de la Landing Page. También participé en la documentación colaborativa de entrevistas, arquitectura y gestión del proyecto.<br><br>**TB1**<br>**Cuba Vega, Darnell Yadir**<br>Lideré la actualización de las entrevistas después de AV1: incorporé la entrevista a Domínguez en el primer segmento, enlacé la grabación de Roy Ríos y lo moví al segundo segmento, y reescribí el análisis del primer segmento. También trasladé el informe al repositorio de Team Coworkers con la nueva conformación del equipo.<br>**Flores Rios, Juan Diego**<br>Adapté al stack del curso las convenciones de nomenclatura del informe, alineándolas con Angular y Spring Boot, y referencié las guías tecnológicas que exige el enunciado. También incorporé los diagramas de diseño del producto.<br>**Leon Naupari, Jorge Mateo**<br>Lideré el port de la Frontend Web Application a Angular: configuré el workspace con Angular Material y ngx-translate e implementé los seis bounded contexts, con 52 commits en `hostera-frontend`. En el informe reemplacé la guía de servicios por Spring Boot y agregué los flujos y mock-ups de la aplicación.<br>**Rudas Chavarria, Jose Gabriel**<br>Documenté el port a Angular en los ADR, el diagrama de clases y la trazabilidad de user stories del repositorio del frontend. En el informe alineé la arquitectura de servicios con Spring Boot y especifiqué las prácticas de Angular y TypeScript.<br>**Santana Luna, José Antonio**<br>Lideré el despliegue de la Frontend Web Application en GitHub Pages con su API de demostración, las vistas de registro e inicio de sesión, el servicio externo de feriados, las pruebas unitarias y las versiones `v0.4.0` y `v0.5.0` de la Landing Page. En el informe redacté las correcciones de TB1 y el Sprint 2.<br><br>**AV2**<br>**Cuba Vega, Darnell Yadir**<br>Lideré la implementación de los bounded contexts Bookings y Access Control de la RESTful API, siguiendo el patrón del contexto Organizations que definió José, para que todos los bounded contexts de la API se construyeran de la misma forma. Coordiné con Juan Diego la integración con Rooms: usé su RoomsContextFacade para que el check-in deje la habitación ocupada, el check-out la deje pendiente de limpieza y no se emitan tarjetas para habitaciones bloqueadas. Integré mis ramas a develop antes del plazo acordado y avisé a José para que publicara las releases. También lideré la versión 0.6.0 de la Landing Page.<br>**Flores Rios, Juan Diego**<br>Lideré los bounded contexts Rooms e Inventory de los RESTful Web Services: implementé room types, rooms, rate plans, daily rates, status periods, inventory items y storage locations sobre la estructura que dejó el Team Leader, con sus reglas de negocio, su documentación OpenAPI y sus pruebas. Dejé una fachada del contexto Rooms para que Bookings y Access Control cambien el estado de la habitación en el check-in y el check-out. También conecté la Frontend Web Application a la API desplegada y publiqué su versión 0.6.0.<br>**Leon Naupari, Jorge Mateo**<br>**Rudas Chavarria, Jose Gabriel**<br>**Santana Luna, José Antonio**<br>Lideré la primera versión de los RESTful Web Services: creé el repositorio `hostera-platform` sobre la estructura del proyecto de referencia del curso, implementé el contexto IAM con registro e inicio de sesión con JWT y el contexto Organizations, y desplegué la API con su base de datos PostgreSQL en Render. En la Frontend Web Application conecté el registro y el inicio de sesión a la API.<br><br>**TB2**<br>**Cuba Vega, Darnell Yadir**<br>**[completar]**<br>**Flores Rios, Juan Diego**<br>**[completar]**<br>**Leon Naupari, Jorge Mateo**<br>**[completar]**<br>**Rudas Chavarria, Jose Gabriel**<br>**[completar]**<br>**Santana Luna, José Antonio**<br>Lideré en la RESTful API el panel operativo, las transferencias de stock y los mensajes al huésped, construidos sobre las rutas por establecimiento que dejó Juan Diego, cada uno en su propia rama, con sus pruebas y sin tocar los archivos que él estaba cambiando. Documenté la API y la probé de punta a punta; le reporté los dos errores que encontré y verifiqué su corrección. | **AV1**<br>**Cuba Vega, Darnell Yadir**<br>Mi conclusión es que mi participación combinó liderazgo funcional y documentación técnica, ayudando a mantener alineadas las responsabilidades del equipo y la evolución del producto.<br>**Flores Rios, Juan Diego**<br>Mi conclusión es que mi trabajo conectó la estrategia del producto con una experiencia clara para cadenas pequeñas y grupos hoteleros.<br>**Leon Naupari, Jorge Mateo**<br>Mi conclusión es que mi liderazgo combinó coordinación y ejecución técnica, facilitando que el equipo avanzara de forma integrada desde el análisis hasta la implementación.<br>**Rudas Chavarria, Jose Gabriel**<br>Mi conclusión es que mi trabajo conectó el análisis del usuario con una experiencia concreta para hoteles independientes y con el contenido que sustenta la propuesta.<br>**Santana Luna, José Antonio**<br>Mi conclusión es que mi trabajo conectó los beneficios operativos con un flujo comprensible y una base técnica para continuar el producto.<br><br>**TB1**<br>**Cuba Vega, Darnell Yadir**<br>Mi conclusión es que corregir las entrevistas con sus grabaciones y su segmento correcto dio al equipo una base verificable para el resto del análisis.<br>**Flores Rios, Juan Diego**<br>Mi conclusión es que alinear las convenciones con el stack del curso evita que el diseño y el código usen nombres distintos para lo mismo.<br>**Leon Naupari, Jorge Mateo**<br>Mi conclusión es que portar la aplicación por bounded context permitió avanzar cada contexto de forma independiente sin perder la estructura del dominio.<br>**Rudas Chavarria, Jose Gabriel**<br>Mi conclusión es que documentar las decisiones del port deja al equipo un registro claro para continuar con los Web Services.<br>**Santana Luna, José Antonio**<br>Mi conclusión es que publicar la aplicación con datos, pruebas y releases hace verificable lo que el equipo construyó en el sprint.<br><br>**AV2**<br>**Cuba Vega, Darnell Yadir**<br>Mi conclusión es que liderar en conjunto significa respetar los acuerdos del equipo y conectar mi trabajo con el de los demás, para que el producto funcione como un todo y no como partes separadas.<br>**Flores Rios, Juan Diego**<br>Mi conclusión es que definir primero el contrato entre contextos, es decir, las mismas rutas y campos que ya usaba el frontend y una fachada para los demás, permitió que cada integrante avanzara en su parte sin esperar a los demás.<br>**Leon Naupari, Jorge Mateo**<br>**Rudas Chavarria, Jose Gabriel**<br>**Santana Luna, José Antonio**<br>Mi conclusión es que dejar listos temprano la base del backend y su despliegue permitió que cada integrante implementara su bounded context sobre la misma estructura.<br><br>**TB2**<br>**Cuba Vega, Darnell Yadir**<br>**[completar]**<br>**Flores Rios, Juan Diego**<br>**[completar]**<br>**Leon Naupari, Jorge Mateo**<br>**[completar]**<br>**Rudas Chavarria, Jose Gabriel**<br>**[completar]**<br>**Santana Luna, José Antonio**<br>Mi conclusión es que liderar en conjunto también significa probar y documentar el trabajo de los compañeros, para que el equipo corrija a tiempo y confíe en lo que entrega. |
+| Crea un entorno colaborativo e inclusivo, establece metas, planifica tareas y cumple objetivos. | **AV1**<br>**Cuba Vega, Darnell Yadir**<br>Definí y organicé las tareas del Sprint 1 para US002, descomponiendo la navegación primaria y secundaria, la página de términos y el menú móvil. También elaboré evidencias de desarrollo, ejecución y despliegue, y documenté arquitectura, convenciones y prototipos para contribuir al cumplimiento de las ocho User Stories y la publicación de la Landing Page.<br>**Flores Rios, Juan Diego**<br>Definí y organicé las tareas del Sprint 1 para US004 y US006, descomponiendo el camino de la cadena pequeña, la comparación de planes y las acciones de cierre. Además documenté User Stories y servicios de inventario, elaboré mockups de alta fidelidad y contribuí al Impact Mapping y a los sistemas de búsqueda y organización.<br>**Leon Naupari, Jorge Mateo**<br>Definí el objetivo y la métrica del sprint, organicé el backlog y las tareas de US001, y contribuí al cumplimiento de 8/8 User Stories y al despliegue en GitHub Pages. Además, documenté estándares, estructura del informe y evidencias del proceso.<br>**Rudas Chavarria, Jose Gabriel**<br>Definí las tareas y artefactos de US003 y US007; elaboré wireframes y wireflows, documenté User Stories y servicios de habitaciones, y aporté al diseño de la solución.<br>**Santana Luna, José Antonio**<br>Definí las tareas y artefactos de US005 y US008; documenté entrevistas y su análisis, servicios de RFID y reporting, diagramas de arquitectura y la configuración de los repositorios.<br><br>**TB1**<br>**Cuba Vega, Darnell Yadir**<br>Registré en el changelog cada corrección de las entrevistas y actualicé la evidencia de colaboración de AV1, para que el equipo pudiera seguir qué cambió y por qué.<br>**Flores Rios, Juan Diego**<br>Propuse una organización del repositorio del informe con una descripción del proyecto y las instrucciones para generar el PDF.<br>**Leon Naupari, Jorge Mateo**<br>Planifiqué el port en ramas separadas por contexto (configuración, overview, bookings, rooms, inventory y access control) e integré cada una en `develop` mediante pull requests.<br>**Rudas Chavarria, Jose Gabriel**<br>Preparé la guía del repositorio y del PDF del informe, y agregué la evidencia de implementación y colaboración.<br>**Santana Luna, José Antonio**<br>Planifiqué el Sprint 2 en el informe con su objetivo, métrica y backlog, publiqué las releases con sus notas y agregué el workflow que ejecuta las pruebas en cada push.<br><br>**AV2**<br>**Cuba Vega, Darnell Yadir**<br>Planifiqué mi trabajo del Sprint 3 en tareas de cuatro a ocho horas y lo entregué en commits pequeños con Conventional Commits desde mi cuenta. Antes de cada push ejecuté las pruebas: dejé 77 pruebas pasando al integrar Bookings y Access Control, y 149 al integrar Rooms, con el CI en verde. Documenté con OpenAPI cada endpoint para que el equipo del frontend pudiera usarlos sin depender de mí. En la Landing Page dejé los IDs de los videos en un solo archivo, para que José y Juan Diego puedan publicarlos sin tocar el código.<br>**Flores Rios, Juan Diego**<br>Cumplí las metas del Sprint 3 que tenía asignadas dentro de los horarios acordados: integré Rooms e Inventory a develop antes de la hora de corte del backend y publiqué el frontend antes de la demo. Trabajé cada entrega en su propia rama, con commits por capa y las pruebas en verde antes de cada merge, para no bloquear a mis compañeros. Además diseñé el guion de las entrevistas de validación del equipo.<br>**Leon Naupari, Jorge Mateo**<br>**Rudas Chavarria, Jose Gabriel**<br>**Santana Luna, José Antonio**<br>Planifiqué el Sprint 3 con su objetivo, su métrica y las historias de cada integrante, preparé en el informe el esqueleto de las secciones de AV2 con su responsable para que los tres escribiéramos en paralelo sin conflictos, y agregué el workflow que ejecuta las pruebas de la API en cada push.<br><br>**TB2**<br>**Cuba Vega, Darnell Yadir**<br>**[completar]**<br>**Flores Rios, Juan Diego**<br>**[completar]**<br>**Leon Naupari, Jorge Mateo**<br>**[completar]**<br>**Rudas Chavarria, Jose Gabriel**<br>**[completar]**<br>**Santana Luna, José Antonio**<br>Planifiqué el Sprint 4 con su objetivo y su métrica a partir de lo que el equipo construyó, descompuse sus historias en tareas de cuatro a ocho horas con su responsable real y armé el plan del TB2 con lo que faltaba y quién lo hacía. | **AV1**<br>**Cuba Vega, Darnell Yadir**<br>Mi conclusión es que la planificación y la documentación que realicé hicieron trazable el trabajo del sprint y ayudaron a convertir el backlog en una entrega publicada.<br>**Flores Rios, Juan Diego**<br>Mi conclusión es que los artefactos de impacto, diseño e inventario facilitaron una visión trazable de las necesidades y funcionalidades.<br>**Leon Naupari, Jorge Mateo**<br>Mi conclusión es que mi trabajo ayudó a convertir objetivos y tareas compartidas en artefactos trazables y una entrega funcional.<br>**Rudas Chavarria, Jose Gabriel**<br>Mi conclusión es que los artefactos que elaboré hicieron más clara y trazable la transición desde las necesidades hasta la implementación.<br>**Santana Luna, José Antonio**<br>Mi conclusión es que la documentación de investigación, arquitectura y configuración hizo más trazable la evolución del proyecto.<br><br>**TB1**<br>**Cuba Vega, Darnell Yadir**<br>Mi conclusión es que dejar registrado cada cambio facilita revisar el trabajo de otros y corregirlo a tiempo.<br>**Flores Rios, Juan Diego**<br>Mi conclusión es que una guía de repositorio clara reduce los errores al generar los entregables.<br>**Leon Naupari, Jorge Mateo**<br>Mi conclusión es que integrar por contexto y con pull requests hizo revisable un cambio grande.<br>**Rudas Chavarria, Jose Gabriel**<br>Mi conclusión es que la guía del PDF permite que cualquier integrante genere el entregable con el mismo resultado.<br>**Santana Luna, José Antonio**<br>Mi conclusión es que planificar con métricas y automatizar las pruebas da al equipo una forma objetiva de saber si cumplió el sprint.<br><br>**AV2**<br>**Cuba Vega, Darnell Yadir**<br>Mi conclusión es que un entorno colaborativo se construye con metas claras, plazos cumplidos y trabajo que los demás pueden entender y retomar fácilmente.<br>**Flores Rios, Juan Diego**<br>Mi conclusión es que cumplir las horas de integración acordadas y avisar al equipo en cada entrega es lo que hace posible trabajar en paralelo sin detener a los demás.<br>**Leon Naupari, Jorge Mateo**<br>**Rudas Chavarria, Jose Gabriel**<br>**Santana Luna, José Antonio**<br>Mi conclusión es que repartir el trabajo por bounded context y por sección del informe, con horas de integración acordadas, permite avanzar en paralelo y revisar cada parte por separado.<br><br>**TB2**<br>**Cuba Vega, Darnell Yadir**<br>**[completar]**<br>**Flores Rios, Juan Diego**<br>**[completar]**<br>**Leon Naupari, Jorge Mateo**<br>**[completar]**<br>**Rudas Chavarria, Jose Gabriel**<br>**[completar]**<br>**Santana Luna, José Antonio**<br>Mi conclusión es que planificar desde el historial real del equipo hace visibles las tareas pendientes y permite repartirlas antes del plazo. |
 
 # Capítulo I: Introducción
 
@@ -5497,6 +5524,407 @@ asignarles tareas de código con commits propios.
 <img src="assets/chapter-5/sprint-3-platform-contributors.png" alt="Analítico de contribuidores del repositorio hostera-platform en GitHub" style="display:block; width:75%; height:auto; margin:0 auto;"/>
 
 *Figura 5.X. Contribuidores de `hostera-platform` en GitHub (rama `main`).*
+
+
+
+### 5.2.4. Sprint 4
+
+#### 5.2.4.1. Sprint Planning 4
+
+El Sprint 4 se planificó para cerrar el ciclo de vida del producto en TB2: llevar los RESTful
+Web Services de la primera versión, con rutas planas por recurso, a una API organizada por
+establecimiento y protegida por organización, completar el ciclo de la estadía (confirmación,
+check-in, pagos y check-out) y agregar las operaciones que en el Sprint 3 quedaron solo en la
+aplicación: el panel operativo, las transferencias de inventario y los mensajes al huésped. El
+alcance responde a la observación del profesor en TB1 y AV2: mostrar cómo trabajan juntos las
+reservas, las habitaciones, el inventario y los accesos en un recorrido completo.
+
+| Campo | Resumen |
+| --- | --- |
+| Sprint # | Sprint 4 |
+| Sprint Planning Background | Planificación de la versión final de Hostera: API por establecimiento con alcance por organización, ciclo completo de la estadía, panel operativo, transferencias de stock y mensajes al huésped en la RESTful API; conexión de la Frontend Web Application a esas operaciones; Landing Page final, informe final y videos finales. |
+| Date | **[completar: fecha de la reunión]** |
+| Time | **[completar]** |
+| Location | **[completar: por ejemplo, reunión virtual en Google Meet]** |
+| Prepared By | Santana Luna, José Antonio (`JhosBY2005`) |
+| Attendees (to planning meeting) | **[completar: integrantes que asistieron]** |
+| Sprint 3 Review Summary | El Sprint 3 cerró con la primera versión de los RESTful Web Services desplegada en Render (`v0.3.2`), la Frontend Web Application `v0.6.0` conectada a ella, la Landing Page `v0.6.2` con los videos About-the-Product y About-the-Team, y las entrevistas de validación. Las 13 historias comprometidas (65 story points) terminaron. La API respondía con rutas planas por recurso y cualquier usuario autenticado podía leer los datos de todos los establecimientos. |
+| Sprint 3 Retrospective Summary | Funcionó repartir la API por bounded context sobre una misma estructura base, con pruebas y releases por contexto. Como oportunidad de mejora, la API no separaba los datos por organización, el ciclo de la estadía seguía repartido en operaciones CRUD sueltas y no hubo una prueba manual de punta a punta. En el Sprint 4 la API se reorganiza por establecimiento, cada operación del ciclo de la estadía tiene su propio endpoint y el recorrido completo se prueba y se documenta. |
+| Sprint 4 Goal | Nuestro enfoque está en que el responsable de operaciones de un hotel independiente o de una cadena pequeña complete en la aplicación publicada el recorrido de una estadía, desde la reserva hasta el check-out con su pago y sus tarjetas llave, y vea su efecto en el panel del establecimiento. Creemos que esto le permite confiar en Hostera para la operación diaria sin ver datos de otras organizaciones. Esto se confirmará cuando una persona inicie sesión, cree y confirme una reserva, haga el check-in con una tarjeta, registre el pago y haga el check-out, y otra organización no pueda ver esos datos. |
+| Sprint 4 Goal Metric | El objetivo se considera cumplido cuando ese recorrido pasa en la API desplegada, la prueba manual registrada en `docs/api-manual-test.md` no deja errores abiertos y las pruebas automatizadas de la API pasan. |
+| Sprint 4 Velocity | 65 story points: la velocity del Sprint 3, medida con las 13 historias que se terminaron. |
+| Sum of Story Points | 70 story points comprometidos para el Sprint 4. |
+
+En el Sprint 3 se comprometieron 65 story points y se terminaron 65, por lo que esa es la
+velocity del equipo. En el Sprint 4 se comprometen 70 story points, un poco más que la
+velocity, porque la estructura base de la API ya existe y el trabajo del sprint la amplía en
+lugar de construirla desde cero.
+
+Las historias incluidas en el Sprint 4 son las siguientes. Los story points corresponden a
+la estimación registrada en el Product Backlog.
+
+| Story ID | Título | Bounded Context | Story Points | Responsable |
+| --- | --- | --- | :---: | --- |
+| TS003 | Enforce property-scoped authorization | IAM | 8 | Flores Rios, Juan Diego |
+| TS010 | Retrieve room availability through the API | Rooms | 5 | Flores Rios, Juan Diego |
+| TS007 | Transition booking status through the API | Bookings | 5 | Flores Rios, Juan Diego |
+| TS009 | Complete check-in and check-out through the API | Bookings | 8 | Flores Rios, Juan Diego |
+| US029 | Encode or replace an RFID key card | Access Control | 8 | Flores Rios, Juan Diego |
+| US015 | Manage the booking lifecycle | Bookings | 5 | Flores Rios, Juan Diego |
+| US017 | Complete guest check-in | Bookings | 8 | Flores Rios, Juan Diego |
+| US018 | Complete guest check-out | Bookings | 5 | Flores Rios, Juan Diego |
+| US011 | Monitor operations across properties | Overview | 8 | Flores Rios, Juan Diego |
+| TS004 | Retrieve the operational dashboard through the API | Overview | 5 | Santana Luna, José Antonio |
+| US026 | Adjust inventory stock | Inventory | 5 | Santana Luna, José Antonio |
+| **Total** | **11 historias** | **Cinco bounded contexts** | **70** | |
+
+La mayor parte de las historias del sprint corresponde a Juan Diego Flores porque él
+reorganizó la API por establecimiento y adaptó a ella la Frontend Web Application, ya que
+ambos cambios tocan los mismos contratos. José Santana tomó las historias de las operaciones
+nuevas de la API (panel operativo e inventario), el contexto de mensajes al huésped, la
+documentación de la API y su prueba manual.
+
+
+
+#### 5.2.4.2. Aspect Leaders and Collaborators
+
+En el Sprint 4 cada aspecto corresponde a una parte de la RESTful API, a la integración del
+frontend o a un producto del sprint. La matriz se obtuvo del historial de commits de
+`hostera-platform`, `hostera-frontend`, `landing-page-main` y del informe desde el 15 de
+noviembre de 2026. El líder de cada aspecto es quien concentra sus commits o tiene asignada su
+tarea principal, y un colaborador es quien también hizo commits o tareas en él.
+
+En la matriz Leadership-and-Collaboration (LACX), `L` representa al líder del aspecto,
+`C` a un colaborador y `N/A` indica que el integrante no participó en ese aspecto.
+
+| Team Member | GitHub Username | API by Property and Organization Scope | Stay Lifecycle and Payments | Access Control | Overview | Inventory Transfers | Guest Messages | API Documentation and Testing | Frontend Integration | Landing Page | Project Report |
+| --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Cuba Vega, Darnell Yadir | `darnell1910` | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | **[completar]** | **[completar]** |
+| Flores Rios, Juan Diego | `YopoFlores` | L | L | L | C | N/A | N/A | C | L | N/A | **[completar]** |
+| Leon Naupari, Jorge Mateo | `mateool10` | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | **[completar]** |
+| Rudas Chavarria, Jose Gabriel | `josegabriel1604` | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | **[completar]** |
+| Santana Luna, José Antonio | `JhosBY2005` | C | N/A | N/A | L | L | L | L | N/A | N/A | L |
+
+Juan Diego Flores lideró la reorganización de la RESTful API por establecimiento: los
+perfiles de usuario y el alcance por organización, las rutas de Rooms con el calendario de
+disponibilidad, el ciclo de la reserva con check-in, check-out y pagos idempotentes, y la
+emisión, revocación y reemplazo de credenciales RFID. También adaptó la Frontend Web
+Application a esas rutas y corrigió los dos errores que encontró la prueba manual. José
+Santana lideró el panel operativo, las transferencias de inventario y los mensajes al
+huésped en la API, la documentación de la API y su prueba manual, y el informe del sprint.
+
+
+
+#### 5.2.4.3. Sprint Backlog 4
+
+El Sprint Backlog 4 descompone las 11 historias del Sprint Planning 4 (sección 5.2.4.1) en
+tareas de cuatro a ocho horas, y agrega las tareas del sprint que no tienen una historia en el
+Product Backlog. El responsable de cada tarea es el integrante que hizo los commits que la
+implementan, según el historial de `hostera-platform`, `hostera-frontend`, `landing-page-main`
+y el informe, revisado el 29/11/2026 a las 12:00. Las horas son una estimación.
+
+<table>
+  <thead>
+    <tr>
+      <th>Sprint #</th>
+      <td colspan="7">Sprint 4</td>
+    </tr>
+    <tr>
+      <th colspan="2">User Story</th>
+      <th colspan="6">Work-Item / Task</th>
+    </tr>
+    <tr>
+      <th>Story Id</th>
+      <th>Story Title</th>
+      <th>Task Id</th>
+      <th>Task Title</th>
+      <th>Task Description</th>
+      <th>Estimation (Hours)</th>
+      <th>Assigned To</th>
+      <th>Status<br>(To-do / In-Process / To-Review / Done)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>TS003</td><td>Enforce property-scoped authorization</td><td>TS003.1</td><td>Add user profiles</td><td>Full name, role and organization of each user; sign-in and sign-up at /api/v1/authentication return the profile with the token.</td><td>6</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>TS003</td><td>Enforce property-scoped authorization</td><td>TS003.2</td><td>Limit requests to the organization</td><td>Interceptor and scope resolvers per context; resources of another organization answer 404.</td><td>8</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>TS003</td><td>Enforce property-scoped authorization</td><td>TS003.3</td><td>Answer 401 without a token</td><td>AuthenticationRequired problem detail with WWW-Authenticate, and JSON on the health check.</td><td>4</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>TS010</td><td>Retrieve room availability through the API</td><td>TS010.1</td><td>Move the rooms routes under the property</td><td>Rooms, room types, rate plans, daily rates and status periods under /api/v1/properties/{propertyId}.</td><td>6</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>TS010</td><td>Retrieve room availability through the API</td><td>TS010.2</td><td>Build the availability calendar</td><td>Seven days per room from the bookings and the status periods, and status over a range of days.</td><td>8</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>TS007</td><td>Transition booking status through the API</td><td>TS007.1</td><td>Add booking transitions</td><td>POST /bookings/{id}/transitions to confirm, cancel, mark a no-show or restore, with ETag and If-Match.</td><td>8</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>TS009</td><td>Complete check-in and check-out through the API</td><td>TS009.1</td><td>Check in a booking</td><td>Identity verification and issue of the key cards of the stay through the access control facade.</td><td>8</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>TS009</td><td>Complete check-in and check-out through the API</td><td>TS009.2</td><td>Check out and take safe payments</td><td>Check-out with the balance paid; payments never exceed the balance and repeat safely with Idempotency-Key.</td><td>8</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>US029</td><td>Encode or replace an RFID key card</td><td>US029.1</td><td>Encode, revoke and replace credentials in the API</td><td>Guest key cards and staff credentials under the property, never edited, with their history.</td><td>8</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>US029</td><td>Encode or replace an RFID key card</td><td>US029.2</td><td>Encode, revoke and replace credentials in the frontend</td><td>Access control views connected to the new credential operations of the platform.</td><td>6</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>US015</td><td>Manage the booking lifecycle</td><td>US015.1</td><td>Run the booking transitions from the frontend</td><td>Confirm, cancel, no-show and restore with the allowed statuses that the API returns.</td><td>6</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>US017</td><td>Complete guest check-in</td><td>US017.1</td><td>Check in from the frontend</td><td>Identity document, key cards and arrival payment against the check-in operation of the API.</td><td>6</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>US018</td><td>Complete guest check-out</td><td>US018.1</td><td>Check out from the frontend</td><td>Room condition and departure note against the check-out operation of the API.</td><td>4</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>US011</td><td>Monitor operations across properties</td><td>US011.1</td><td>Read the portfolio through the property routes</td><td>Overview of the frontend reading rooms and bookings through the property routes.</td><td>4</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>US011</td><td>Monitor operations across properties</td><td>US011.2</td><td>Show the overview endpoint in the frontend</td><td>Revenue per room, occupancy, arrivals and rooms by status from GET /properties/{propertyId}/overview.</td><td>6</td><td>Juan Diego Flores</td><td>In-Process</td></tr>
+    <tr><td>TS004</td><td>Retrieve the operational dashboard through the API</td><td>TS004.1</td><td>Add the overview context</td><td>Read-only context that computes revenue per room, occupancy per day, arrivals and rooms by status in America/Lima.</td><td>8</td><td>José Santana</td><td>Done</td></tr>
+    <tr><td>TS004</td><td>Retrieve the operational dashboard through the API</td><td>TS004.2</td><td>Test the overview</td><td>Unit tests of the domain service, the query service and the controller.</td><td>4</td><td>José Santana</td><td>Done</td></tr>
+    <tr><td>US026</td><td>Adjust inventory stock</td><td>US026.1</td><td>Record the opening quantity</td><td>A new item starts with its opening stock at the primary location as an opening-stock adjustment.</td><td>4</td><td>José Santana</td><td>Done</td></tr>
+    <tr><td>US026</td><td>Adjust inventory stock</td><td>US026.2</td><td>Transfer stock between storage locations</td><td>POST and GET /properties/{propertyId}/stock-transfers with one adjustment out and one in; never negative stock.</td><td>8</td><td>José Santana</td><td>Done</td></tr>
+    <tr><td>US026</td><td>Adjust inventory stock</td><td>US026.3</td><td>Transfer stock from the frontend</td><td>Inventory view connected to the stock transfers of the API.</td><td>6</td><td>Juan Diego Flores</td><td>In-Process</td></tr>
+    <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.1</td><td>Record guest messages</td><td>Communications context with confirmation and arrival reminder templates in English and Spanish, recorded without sending emails.</td><td>8</td><td>José Santana</td><td>Done</td></tr>
+    <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.2</td><td>Move the demo seed to the current day</td><td>Demonstration dates relative to the day the API starts.</td><td>4</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.3</td><td>Document the API</td><td>README and CHANGELOG with the endpoints per context, demo accounts, organization scope, headers and errors.</td><td>5</td><td>José Santana</td><td>Done</td></tr>
+    <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.4</td><td>Test the API manually</td><td>Booking flow, errors in two languages and organization scope in docs/api-manual-test.md, with the retest of the fixes.</td><td>6</td><td>José Santana</td><td>Done</td></tr>
+    <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.5</td><td>Release and deploy the final versions</td><td>Releases of the API and the frontend to main and deployment on Render and GitHub Pages.</td><td>6</td><td><b>[completar]</b></td><td>To-do</td></tr>
+    <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.6</td><td>Publish the final Landing Page</td><td>Responsive layout, product screenshots and the call to action toward the deployed application.</td><td>6</td><td><b>[completar]</b></td><td>To-do</td></tr>
+    <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.7</td><td>Write the final report</td><td>Sprint 4, collaboration insights, student outcome, conclusions and version control of TB2.</td><td>8</td><td>José Santana</td><td>In-Process</td></tr>
+  </tbody>
+</table>
+
+**[Actualizar al cerrar el sprint: estados de US011.2, US026.3 y S4.5 a S4.7, y el total de horas por integrante.]**
+
+
+
+#### 5.2.4.4. Development Evidence for Sprint Review
+
+La siguiente tabla reúne los commits del Sprint 4, desde el 15 de noviembre de 2026, en los
+repositorios de la RESTful API, la Frontend Web Application, la Landing Page y el informe. La
+tabla se obtuvo del historial de cada repositorio con `git log --all --since="2026-11-15"`, sin
+escribir ningún commit a mano. La rama de cada commit es aquella en la que se escribió, según
+`git name-rev`; los merges y las releases figuran en `develop` o `main`.
+
+En total son 49 commits hasta el momento de generar la tabla. En `hostera-platform`, cada
+funcionalidad se escribió en su rama `feature/*`, `fix/*` o `docs/*` y se integró a `develop` con
+un merge sin fast-forward, después de pasar `mvn test`.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on |
+| --- | --- | --- | --- | --- | --- |
+| `hostera-platform` | `feature/shared-api-conventions` | `1715117` | feat(shared): answer errors as problem details with stable codes in English or Spanish | — | 28/11/2026 18:16 |
+| `hostera-platform` | `develop` | `12f3385` | merge(develop): shared api conventions | — | 28/11/2026 18:16 |
+| `hostera-platform` | `feature/iam-profiles-and-organization-scope` | `279623c` | feat(iam): add user profiles and limit requests to the organization | Users now have a full name, a role (OperationsManager or Operator) and an organization. Signing up starts a new organization, and the new /api/v1/authentication/sign-in and /sign-up endpoints return the profile with... | 28/11/2026 18:25 |
+| `hostera-platform` | `develop` | `b85d0ec` | Merge branch 'feature/iam-profiles-and-organization-scope' into develop | — | 28/11/2026 18:26 |
+| `hostera-platform` | `feature/rooms-availability-and-rates` | `2ee02c5` | feat(rooms): add property routes, availability and range operations | Rooms, room types, rate plans, status periods and daily rates now live under /api/v1/properties/{propertyId}/..., with GET/PUT on each resource by id. A room no longer keeps a status: the 7-day availability calendar... | 28/11/2026 18:37 |
+| `hostera-platform` | `develop` | `3e214ef` | Merge branch 'feature/rooms-availability-and-rates' into develop | — | 28/11/2026 18:43 |
+| `hostera-platform` | `feature/access-control-key-cards` | `54bc911` | feat(access-control): encode, revoke and replace RFID credentials | Credentials now live under /api/v1/properties/{propertyId}/rfid-credentials with POST encode/guest-key-cards and encode/staff-credential, and are never edited: POST /rfid-credentials/{id}/revoke and /replace keep the... | 28/11/2026 18:49 |
+| `hostera-platform` | `feature/bookings-stays-and-payments` | `e3af2ca` | feat(bookings): add transitions, check-in, check-out and safe payments | Bookings live under /api/v1/properties/{propertyId}/bookings, with status, room, date and text filters, paging and the X-Total-Count header. Each booking has a version sent as its ETag; PUT, transitions, check-in,... | 28/11/2026 18:59 |
+| `hostera-platform` | `develop` | `2dd68d6` | Merge branch 'feature/bookings-stays-and-payments' into develop | — | 28/11/2026 19:02 |
+| `hostera-platform` | `develop` | `02a8c3b` | Merge branch 'feature/access-control-key-cards' into develop | — | 28/11/2026 19:02 |
+| `hostera-platform` | `develop` | `81f2ff5` | merge(develop): document the property-scoped API and its manual test | — | 28/11/2026 20:12 |
+| `hostera-platform` | `docs/api-update` | `a686163` | docs(api): add the manual test report of the API | Booking flow with demo.hostera from sign-in to check-out, errors in both languages and the organization scope with demo.arequipa. Two bugs are described: requests without a token answer 500 and /health answers 500 to... | 28/11/2026 20:12 |
+| `hostera-platform` | `docs/api-update` | `fc11e10` | docs(changelog): list the unreleased API changes | — | 28/11/2026 20:12 |
+| `hostera-platform` | `docs/api-update` | `a80e4ec` | docs(readme): document the property-scoped API | Describe the endpoints of each bounded context, the demo accounts, the organization scope, the ETag, If-Match, Idempotency-Key and X-Total-Count headers and the problem details in English or Spanish. | 28/11/2026 20:12 |
+| `hostera-platform` | `fix/unauthorized-and-health` | `4aea386` | fix(api): answer 401 without a token and accept JSON on the health check | A request without a bearer token failed with 500 because the problem detail of AuthenticationRequired has no type; it now answers 401 with type about:blank. GET /health also answers to clients that only accept JSON,... | 28/11/2026 20:48 |
+| `hostera-platform` | `develop` | `955d486` | Merge branch 'fix/unauthorized-and-health' into develop | — | 28/11/2026 20:53 |
+| `hostera-platform` | `develop` | `b196f0e` | merge(develop): record the retest of the authentication and health fixes | — | 28/11/2026 20:59 |
+| `hostera-platform` | `docs/api-retest` | `b1be1c4` | docs(api): record the retest of the authentication and health fixes | Requests without a token now answer 401 with WWW-Authenticate and /health answers 200 to JSON clients and 406 to formats it does not offer. The booking flow and the organization scope still pass. | 28/11/2026 20:59 |
+| `hostera-platform` | `feature/relative-demo-seed` | `bec9ef3` | feat(shared): move the demo seed dates to the current day | The seed files were written as if today were 6 October 2026. A seed calendar now moves every date of the demo bookings, payments, RFID credentials and access events by the days between that day and today in the time... | 28/11/2026 23:04 |
+| `hostera-platform` | `develop` | `f4ad541` | Merge branch 'feature/relative-demo-seed' into develop | — | 28/11/2026 23:14 |
+| `hostera-platform` | `develop` | `5d3125b` | merge(develop): add the opening quantity and internal stock transfers | — | 29/11/2026 11:01 |
+| `hostera-platform` | `feature/inventory-opening-and-transfers` | `f2a1294` | feat(inventory): add the opening quantity and internal stock transfers | A new inventory item can start with an opening quantity at its primary location, recorded as one opening-stock adjustment. | 29/11/2026 11:01 |
+| `hostera-platform` | `develop` | `508a12b` | merge(develop): add the read-only overview of a property | — | 29/11/2026 11:20 |
+| `hostera-platform` | `feature/overview-endpoints` | `83a6eda` | feat(overview): add the read-only overview of a property | GET /api/v1/properties/{propertyId}/overview?from=&to= returns the revenue per room (payments received in the period), the occupancy (room nights sold over room nights available, in total and per day), the arrivals... | 29/11/2026 11:20 |
+| `hostera-platform` | `feature/communications` | `38684f7` | feat(communications): record template messages to the guest of a booking | POST /api/v1/bookings/{bookingId}/messages writes the booking-confirmation or arrival-reminder template in English or Spanish with the data of the booking, its property and its room, and records it; no email is sent.... | 29/11/2026 11:30 |
+| `hostera-platform` | `docs/inventory-overview-communications` | `0bf1a34` | docs(readme): document the inventory transfers, the overview and the guest messages | List the new endpoints of the inventory, overview and communications contexts with their rules and errors, and add them to the unreleased section of the changelog. | 29/11/2026 11:31 |
+| `hostera-platform` | `develop` | `4c4087d` | merge(develop): record template messages to the guest of a booking | — | 29/11/2026 11:31 |
+| `hostera-platform` | `develop` | `9f49f6e` | merge(develop): document the inventory transfers, the overview and the guest messages | — | 29/11/2026 11:42 |
+| `hostera-frontend` | `feature/iam-session-profile` | `71eebb2` | feat(iam): sign in with the authentication API and show the user profile | The workspace signs in and up through /api/v1/authentication and keeps the full name, role and organization of the user, which the account menu shows. A session saved before profiles existed asks to sign in again.... | 28/11/2026 22:36 |
+| `hostera-frontend` | `feature/rooms-property-api` | `556d904` | feat(rooms): use the property routes and the range operations of the API | The rooms workspace reads and creates room types, rooms, rate plans, status periods and daily rates under /properties/{propertyId}, and changes each one by id. Setting the status of a room or the daily rates of a... | 28/11/2026 22:37 |
+| `hostera-frontend` | `feature/bookings-operations-api` | `746dba2` | feat(bookings): run the booking operations on the platform | Creating and editing a booking, its status changes, the check-in with its key cards, the check-out and the payments are now operations of the API under /properties/{propertyId}/bookings and /bookings/{id}. The... | 28/11/2026 22:39 |
+| `hostera-frontend` | `develop` | `28523af` | Merge branch 'chore/ci-feature-branches' into develop | — | 28/11/2026 22:40 |
+| `hostera-frontend` | `develop` | `81da663` | Merge branch 'feature/overview-property-routes' into develop | — | 28/11/2026 22:40 |
+| `hostera-frontend` | `develop` | `b80f1fa` | Merge branch 'feature/access-control-operations-api' into develop | — | 28/11/2026 22:40 |
+| `hostera-frontend` | `chore/ci-feature-branches` | `a28d59a` | ci: build the workspace on the work branches | A new workflow checks the format and builds the workspace on develop and on the feature, fix and chore branches, and on pull requests to develop and main, so a broken build is found before it is merged. | 28/11/2026 22:40 |
+| `hostera-frontend` | `develop` | `e3dd5fe` | Merge branch 'feature/bookings-operations-api' into develop | — | 28/11/2026 22:40 |
+| `hostera-frontend` | `develop` | `f766dbd` | Merge branch 'feature/rooms-property-api' into develop | — | 28/11/2026 22:40 |
+| `hostera-frontend` | `develop` | `4f76b0a` | Merge branch 'feature/iam-session-profile' into develop | — | 28/11/2026 22:40 |
+| `hostera-frontend` | `feature/overview-property-routes` | `34a048d` | fix(overview): read the portfolio through the property routes | The rooms, bookings and status periods now live under each property, so the overview reads them for every property of the organization of the signed-in user and joins them. | 28/11/2026 22:40 |
+| `hostera-frontend` | `feature/access-control-operations-api` | `1f7eee6` | feat(access-control): encode, revoke and replace credentials on the platform | The credentials of a property are read from /properties/{propertyId}/ rfid-credentials, and staff credentials are encoded, revoked and replaced through their own operations instead of being edited. Guest key cards... | 28/11/2026 22:40 |
+| `hostera-frontend` | `fix/session-specs` | `eaf5822` | test(iam): start the spec sessions with the full profile | The session now carries the full name, the role and the organization of the user, so the session store and bearer token specs start it with them. | 28/11/2026 22:46 |
+| `hostera-frontend` | `develop` | `1d22b78` | Merge branch 'fix/session-specs' into develop | — | 28/11/2026 22:46 |
+| `hostera-frontend` | `fix/session-specs` | `35c3ef0` | test(iam): provide the locale to the bearer token spec | The interceptor reads the locale of the I18nService to send the Accept-Language header, so the spec provides a stub of that service. | 28/11/2026 22:55 |
+| `hostera-frontend` | `develop` | `b4d5957` | Merge branch 'fix/session-specs' into develop | — | 28/11/2026 22:55 |
+| `hostera-frontend` | `docs/platform-api-adaptation` | `1406dd1` | docs: describe the adaptation to the Hostera Platform RESTful API | The changelog lists, under Unreleased, the changes that read and change IAM, Rooms, Bookings, Access control and the overview through the API, and the README describes the environments that point to it. | 28/11/2026 23:04 |
+| `hostera-frontend` | `develop` | `0e1ffe9` | Merge branch 'docs/platform-api-adaptation' into develop | — | 28/11/2026 23:04 |
+| `hostera-frontend` | `develop` | `40eeb85` | Merge branch 'style/prettier-format' into develop | — | 28/11/2026 23:16 |
+| `hostera-frontend` | `style/prettier-format` | `7fc28d2` | style: format the API adaptation with Prettier | The services, stores and assemblers changed to read the RESTful API are formatted with the Prettier rules of the project, so the format check of the CI passes. | 28/11/2026 23:16 |
+| `Hostera-Project-Report-v2` | `feature/tb2-sprint-4` | `4d82b69` | docs(sprint-4): add the sprint planning, aspect leaders and sprint backlog | Sprint 4 covers the API organized by property with the organization scope, the stay lifecycle, the overview, the inventory transfers and the guest messages, taken from the commits of hostera-platform and... | 29/11/2026 11:52 |
+
+
+
+#### 5.2.4.5. Execution Evidence for Sprint Review
+
+La evidencia de ejecución del Sprint 4 es el recorrido completo de una estadía y de las
+operaciones nuevas, ejecutado el 29/11/2026 contra la RESTful API de `develop` (commit `9f49f6e`),
+levantada con la imagen Docker del repositorio, el perfil `prod` con seguridad activa y una base
+PostgreSQL 17 vacía que llena la semilla de demostración. Las llamadas se hicieron con la cuenta
+`demo.hostera` sobre la propiedad Cartagena 04 y, al final, con `demo.arequipa`, de otra
+organización. La prueba manual anterior, con los errores que encontró y su corrección, está en
+`docs/api-manual-test.md` del repositorio `hostera-platform`.
+
+| # | Paso | Petición | Estado | Resultado |
+| --- | --- | --- | :---: | --- |
+| 1 | Inicio de sesión | POST `/api/v1/authentication/sign-in` | 200 | — |
+| 2 | Panel operativo (últimos 7 días) | GET `/api/v1/properties/1/overview` | 200 | — |
+| 3 | Habitaciones | GET `/api/v1/properties/1/rooms` | 200 | — |
+| 4 | Planes tarifarios | GET `/api/v1/properties/1/rate-plans` | 200 | — |
+| 5 | Personal | GET `/api/v1/properties/1/staff-members` | 200 | — |
+| 6 | Crear reserva | POST `/api/v1/properties/1/bookings` | 201 | `ETag: "1"` |
+| 7 | Confirmar reserva | POST `/api/v1/bookings/23/transitions` | 200 | `ETag: "2"` |
+| 8 | Mensaje de confirmación (es) | POST `/api/v1/bookings/23/messages` | 201 | «Tu reserva BKG-1071 en Cartagena 04 está confirmada» |
+| 9 | Recordatorio de llegada (en) | POST `/api/v1/bookings/23/messages` | 201 | «Reminder: your stay at Cartagena 04 starts on November 29, 2026» |
+| 10 | Check-in con tarjeta B2C3 | POST `/api/v1/bookings/23/check-in` | 200 | `ETag: "3"` |
+| 11 | Leer reserva | GET `/api/v1/bookings/23` | 200 | `ETag: "3"` |
+| 12 | Registrar pago | POST `/api/v1/bookings/23/payments` | 201 | `ETag: "4"` |
+| 13 | Check-out | POST `/api/v1/bookings/23/check-out` | 200 | `ETag: "5"` |
+| 14 | Mensajes de la reserva | GET `/api/v1/bookings/23/messages` | 200 | — |
+| 15 | Insumos | GET `/api/v1/inventory-items?propertyId=1` | 200 | — |
+| 16 | Almacenes | GET `/api/v1/storage-locations?propertyId=1` | 200 | — |
+| 17 | Transferir stock | POST `/api/v1/properties/1/stock-transfers` | 201 | 2 unidades de Housekeeping a Main storage |
+| 18 | Transferencia mayor al stock | POST `/api/v1/properties/1/stock-transfers` | 422 | `InsufficientStock` |
+| 19 | Lista de transferencias | GET `/api/v1/properties/1/stock-transfers` | 200 | — |
+| 20 | Insumo con cantidad inicial | POST `/api/v1/inventory-items` | 201 | — |
+| 21 | Panel operativo después del recorrido | GET `/api/v1/properties/1/overview` | 200 | ingresos 6661.0, ocupación 20.2 %, 1 llegada(s) hoy |
+| 22 | Inicio de sesión demo.arequipa | POST `/api/v1/authentication/sign-in` | 200 | — |
+| 23 | Otra organización pide el panel | GET `/api/v1/properties/1/overview` | 404 | `PropertyNotFound` |
+| 24 | Otra organización pide los mensajes | GET `/api/v1/bookings/23/messages` | 404 | `BookingNotFound` |
+
+Las 24 llamadas respondieron como se esperaba. El recorrido confirma el objetivo del sprint: la
+reserva pasó de `pending` a `confirmed`, `checked-in` y `checked-out` con su versión en el `ETag`, el
+huésped recibió los mensajes de confirmación y de recordatorio, el pago saldó la reserva antes del
+check-out, la transferencia de stock rechazó una cantidad mayor a la disponible y la otra
+organización no pudo leer el panel ni los mensajes de la reserva.
+
+**[Agregar las capturas de la Frontend Web Application con el mismo recorrido cuando esté desplegada.]**
+
+
+
+#### 5.2.4.6. Services Documentation Evidence for Sprint Review
+
+En el Sprint 4 la documentación OpenAPI de la RESTful API se rehízo para las rutas por
+establecimiento y se amplió con los bounded contexts Overview y Communications. Como en el Sprint 3,
+springdoc-openapi la genera a partir de las anotaciones de cada controlador y recurso, y Swagger UI
+la publica junto a la API. Además, el `README.md` de `hostera-platform` describe los endpoints por
+contexto, las cuentas de demostración, el alcance por organización, los encabezados `ETag`,
+`If-Match`, `Idempotency-Key`, `Idempotent-Replayed` y `X-Total-Count`, y los errores como Problem
+Details con un código estable en el `title` y el detalle en inglés o español según
+`Accept-Language`.
+
+<img src="assets/chapter-5/sprint-4-swagger-new-endpoints.png" alt="Swagger UI de la RESTful API con los endpoints de Overview, Guest messages y Stock transfers" style="display:block; width:80%; height:auto; margin:0 auto;"/>
+
+*Figura 5.X. Swagger UI con los endpoints nuevos del Sprint 4: Overview, Guest messages y Stock transfers.*
+
+La tabla de endpoints se obtuvo del documento OpenAPI (`/v3/api-docs`) de la API de `develop` el
+29/11/2026: 71 operaciones en 46 rutas. Las rutas de un recurso de un establecimiento
+cuelgan de `/api/v1/properties/{propertyId}`, y un recurso individual se lee o se cambia por su
+propio identificador. Todas exigen el token JWT, salvo las de autenticación y `/health`.
+
+| Contexto | Verbo | Ruta | Parámetros | Respuesta exitosa | Requiere token |
+| --- | --- | --- | --- | --- | :---: |
+| Access events | POST | `/api/v1/access-events` | cuerpo `RecordAccessEvent` | 201 | Sí |
+| Access events | GET | `/api/v1/access-events/{accessEventId}` | `accessEventId` (ruta) | 200 | Sí |
+| Authentication | POST | `/api/v1/authentication/sign-in` | cuerpo `SignInRequest` | 200 | No |
+| Authentication | POST | `/api/v1/authentication/sign-up` | cuerpo `SignUpRequest` | 201 | No |
+| Bookings | GET | `/api/v1/bookings/{bookingId}` | `bookingId` (ruta) | 200 | Sí |
+| Bookings | PUT | `/api/v1/bookings/{bookingId}` | `bookingId` (ruta), `If-Match` (cabecera), cuerpo `UpdateBooking` | 200 | Sí |
+| Bookings | POST | `/api/v1/bookings/{bookingId}/check-in` | `bookingId` (ruta), `If-Match` (cabecera), cuerpo `CheckInBooking` | 200 | Sí |
+| Bookings | POST | `/api/v1/bookings/{bookingId}/check-out` | `bookingId` (ruta), `If-Match` (cabecera), cuerpo `CheckOutBooking` | 200 | Sí |
+| Guest messages | GET | `/api/v1/bookings/{bookingId}/messages` | `bookingId` (ruta) | 200 | Sí |
+| Guest messages | POST | `/api/v1/bookings/{bookingId}/messages` | `bookingId` (ruta), cuerpo `RecordGuestMessageRequest` | 201 | Sí |
+| Payments | GET | `/api/v1/bookings/{bookingId}/payments` | `bookingId` (ruta) | 200 | Sí |
+| Payments | POST | `/api/v1/bookings/{bookingId}/payments` | `bookingId` (ruta), `Idempotency-Key` (cabecera), `If-Match` (cabecera), cuerpo `RecordPayment` | 200, 201 | Sí |
+| Bookings | POST | `/api/v1/bookings/{bookingId}/transitions` | `bookingId` (ruta), `If-Match` (cabecera), cuerpo `TransitionBooking` | 200 | Sí |
+| Inventory Items | GET | `/api/v1/inventory-items` | `propertyId` (query), `category` (query) | 200 | Sí |
+| Inventory Items | POST | `/api/v1/inventory-items` | cuerpo `SaveInventoryItemRequest` | 201 | Sí |
+| Inventory Items | GET | `/api/v1/inventory-items/{inventoryItemId}` | `inventoryItemId` (ruta) | 200 | Sí |
+| Inventory Items | PUT | `/api/v1/inventory-items/{inventoryItemId}` | `inventoryItemId` (ruta), cuerpo `SaveInventoryItemRequest` | 200 | Sí |
+| Inventory Items | DELETE | `/api/v1/inventory-items/{inventoryItemId}` | `inventoryItemId` (ruta) | 200 | Sí |
+| Properties | GET | `/api/v1/properties` | `organizationId` (query) | 200 | Sí |
+| Properties | POST | `/api/v1/properties` | cuerpo `SavePropertyRequest` | 201 | Sí |
+| Properties | GET | `/api/v1/properties/{propertyId}` | `propertyId` (ruta) | 200 | Sí |
+| Properties | PUT | `/api/v1/properties/{propertyId}` | `propertyId` (ruta), cuerpo `SavePropertyRequest` | 200 | Sí |
+| Properties | DELETE | `/api/v1/properties/{propertyId}` | `propertyId` (ruta) | 200 | Sí |
+| Access events | GET | `/api/v1/properties/{propertyId}/access-events` | `propertyId` (ruta), `from` (query), `to` (query), `result` (query), `holderName` (query), `credentialId` (query), `cardId` (query), `accessPoint` (query), `roomId` (query), `page` (query), `pageSize` (query) | 200 | Sí |
+| Bookings | GET | `/api/v1/properties/{propertyId}/bookings` | `propertyId` (ruta), `status` (query), `roomId` (query), `from` (query), `to` (query), `search` (query), `page` (query), `pageSize` (query) | 200 | Sí |
+| Bookings | POST | `/api/v1/properties/{propertyId}/bookings` | `propertyId` (ruta), cuerpo `CreateBooking` | 201 | Sí |
+| Rate plans | GET | `/api/v1/properties/{propertyId}/daily-rates` | `propertyId` (ruta), `startDate` (query), `endDate` (query) | 200 | Sí |
+| Overview | GET | `/api/v1/properties/{propertyId}/overview` | `propertyId` (ruta), `from` (query), `to` (query) | 200 | Sí |
+| Payments | GET | `/api/v1/properties/{propertyId}/payments` | `propertyId` (ruta) | 200 | Sí |
+| Rate plans | GET | `/api/v1/properties/{propertyId}/rate-plans` | `propertyId` (ruta) | 200 | Sí |
+| Rate plans | POST | `/api/v1/properties/{propertyId}/rate-plans` | `propertyId` (ruta), cuerpo `CreateRatePlan` | 201 | Sí |
+| RFID credentials | GET | `/api/v1/properties/{propertyId}/rfid-credentials` | `propertyId` (ruta) | 200 | Sí |
+| RFID credentials | POST | `/api/v1/properties/{propertyId}/rfid-credentials/encode/guest-key-cards` | `propertyId` (ruta), cuerpo `IssueGuestKeyCards` | 201 | Sí |
+| RFID credentials | POST | `/api/v1/properties/{propertyId}/rfid-credentials/encode/staff-credential` | `propertyId` (ruta), cuerpo `IssueStaffCredential` | 201 | Sí |
+| Rooms | GET | `/api/v1/properties/{propertyId}/room-availability` | `propertyId` (ruta), `startDate` (query), `status` (query) | 200 | Sí |
+| Room types | GET | `/api/v1/properties/{propertyId}/room-types` | `propertyId` (ruta) | 200 | Sí |
+| Room types | POST | `/api/v1/properties/{propertyId}/room-types` | `propertyId` (ruta), cuerpo `CreateRoomType` | 201 | Sí |
+| Rooms | GET | `/api/v1/properties/{propertyId}/rooms` | `propertyId` (ruta) | 200 | Sí |
+| Rooms | POST | `/api/v1/properties/{propertyId}/rooms` | `propertyId` (ruta), cuerpo `CreateRoom` | 201 | Sí |
+| Staff members | GET | `/api/v1/properties/{propertyId}/staff-members` | `propertyId` (ruta) | 200 | Sí |
+| Rooms | GET | `/api/v1/properties/{propertyId}/status-periods` | `propertyId` (ruta), `from` (query), `to` (query) | 200 | Sí |
+| Stock transfers | GET | `/api/v1/properties/{propertyId}/stock-transfers` | `propertyId` (ruta), `inventoryItemId` (query) | 200 | Sí |
+| Stock transfers | POST | `/api/v1/properties/{propertyId}/stock-transfers` | `propertyId` (ruta), cuerpo `TransferStockRequest` | 201 | Sí |
+| Rate plans | GET | `/api/v1/rate-plans/{ratePlanId}` | `ratePlanId` (ruta) | 200 | Sí |
+| Rate plans | PUT | `/api/v1/rate-plans/{ratePlanId}` | `ratePlanId` (ruta), cuerpo `UpdateRatePlan` | 200 | Sí |
+| Rate plans | PUT | `/api/v1/rate-plans/{ratePlanId}/daily-rates` | `ratePlanId` (ruta), cuerpo `SetDailyRates` | 200 | Sí |
+| RFID credentials | GET | `/api/v1/rfid-credentials/{credentialId}` | `credentialId` (ruta) | 200 | Sí |
+| RFID credentials | POST | `/api/v1/rfid-credentials/{credentialId}/replace` | `credentialId` (ruta), cuerpo `ReplaceCredential` | 201 | Sí |
+| RFID credentials | POST | `/api/v1/rfid-credentials/{credentialId}/revoke` | `credentialId` (ruta), cuerpo `RevokeCredential` | 200 | Sí |
+| Roles | GET | `/api/v1/roles` | — | 200 | Sí |
+| Room types | GET | `/api/v1/room-types/{roomTypeId}` | `roomTypeId` (ruta) | 200 | Sí |
+| Room types | PUT | `/api/v1/room-types/{roomTypeId}` | `roomTypeId` (ruta), cuerpo `UpdateRoomType` | 200 | Sí |
+| Room types | DELETE | `/api/v1/room-types/{roomTypeId}` | `roomTypeId` (ruta) | 204 | Sí |
+| Rooms | GET | `/api/v1/rooms/{roomId}` | `roomId` (ruta) | 200 | Sí |
+| Rooms | PUT | `/api/v1/rooms/{roomId}` | `roomId` (ruta), cuerpo `UpdateRoom` | 200 | Sí |
+| Rooms | PUT | `/api/v1/rooms/{roomId}/status` | `roomId` (ruta), cuerpo `SetRoomStatus` | 200 | Sí |
+| Staff Members | GET | `/api/v1/staff-members` | `propertyId` (query) | 200 | Sí |
+| Staff Members | POST | `/api/v1/staff-members` | cuerpo `SaveStaffMemberRequest` | 201 | Sí |
+| Staff Members | GET | `/api/v1/staff-members/{staffMemberId}` | `staffMemberId` (ruta) | 200 | Sí |
+| Staff Members | PUT | `/api/v1/staff-members/{staffMemberId}` | `staffMemberId` (ruta), cuerpo `SaveStaffMemberRequest` | 200 | Sí |
+| Staff Members | DELETE | `/api/v1/staff-members/{staffMemberId}` | `staffMemberId` (ruta) | 200 | Sí |
+| Storage Locations | GET | `/api/v1/storage-locations` | `propertyId` (query), `type` (query) | 200 | Sí |
+| Storage Locations | POST | `/api/v1/storage-locations` | cuerpo `SaveStorageLocationRequest` | 201 | Sí |
+| Storage Locations | GET | `/api/v1/storage-locations/{storageLocationId}` | `storageLocationId` (ruta) | 200 | Sí |
+| Storage Locations | PUT | `/api/v1/storage-locations/{storageLocationId}` | `storageLocationId` (ruta), cuerpo `SaveStorageLocationRequest` | 200 | Sí |
+| Storage Locations | DELETE | `/api/v1/storage-locations/{storageLocationId}` | `storageLocationId` (ruta) | 200 | Sí |
+| Authentication | POST | `/api/v1/tokens` | cuerpo `SignInRequest` | 200 | No |
+| Users | GET | `/api/v1/users` | — | 200 | Sí |
+| Users | POST | `/api/v1/users` | cuerpo `SignUpRequest` | 200 | No |
+| Users | GET | `/api/v1/users/{userId}` | `userId` (ruta) | 200 | Sí |
+| Health | GET | `/health` | — | 200 | No |
+
+
+
+#### 5.2.4.7. Software Deployment Evidence for Sprint Review
+
+Al cierre de esta versión del informe, los cambios del Sprint 4 están integrados en la rama
+`develop` de `hostera-platform` y `hostera-frontend`, con sus pruebas automatizadas en verde
+(139 pruebas en la API), pero todavía no tienen release en `main`. El despliegue de la API en Render
+se hace automáticamente desde `main`. La consulta a `https://hostera-platform-api.onrender.com/health`
+del 29/11/2026 no respondió en 90 segundos.
+
+**[Completar al desplegar: releases de la API y del frontend con su tag, deploy en Render y en GitHub Pages, y capturas del servicio en línea.]**
+
+
+
+#### 5.2.4.8. Team Collaboration Insights during Sprint
+
+Los analíticos de colaboración del Sprint 4 se tomaron de los repositorios de la RESTful API, de
+la Frontend Web Application y de la Landing Page, con el mismo criterio de los sprints
+anteriores: el historial de todas las ramas desde el 15 de noviembre de 2026, sin commits de
+merge, porque el analítico de contribuidores de GitHub solo cuenta la rama `main`.
+
+<img src="assets/chapter-5/sprint-4-commits-by-member.svg" alt="Commits por integrante en la RESTful API, el frontend y la Landing Page durante el Sprint 4" style="display:block; width:80%; height:auto; margin:0 auto;"/>
+
+*Figura 5.X. Commits por integrante durante el Sprint 4.*
+
+| Integrante | `hostera-platform` | `hostera-frontend` | `landing-page-main` | Aporte principal en el sprint |
+| --- | :---: | :---: | :---: | --- |
+| Flores Rios, Juan Diego (`YopoFlores`) | 7 | 10 | 0 | API por establecimiento con alcance por organización, ciclo de la estadía, pagos idempotentes y credenciales RFID; adaptación de la Frontend Web Application a la nueva API. |
+| Santana Luna, José Antonio (`JhosBY2005`) | 8 | 0 | 0 | Panel operativo, transferencias de inventario y mensajes al huésped en la API, con sus pruebas; documentación y prueba manual de la API; informe del sprint. |
+| Cuba Vega, Darnell Yadir (`darnell1910`) | 0 | 0 | 0 | **[completar]** |
+| Leon Naupari, Jorge Mateo (`mateool10`) | 0 | 0 | 0 | **[completar]** |
+| Rudas Chavarria, Jose Gabriel (`josegabriel1604`) | 0 | 0 | 0 | **[completar]** |
+
+En el Sprint 4 el trabajo de código se concentró en dos integrantes: Juan Diego Flores lideró la
+reorganización de la API y del frontend, y José Santana las operaciones nuevas de la API, su
+documentación y su prueba manual. Los cambios de los dos se integraron en `develop` por ramas
+separadas, sin conflictos, porque cada uno tocó bounded contexts distintos y José Santana agregó
+sus operaciones sobre las rutas por establecimiento que dejó Juan Diego Flores.
+**[Actualizar al cierre: commits de la Landing Page y del informe, y aporte de Darnell Cuba, Jorge Mateo Leon y Jose Gabriel Rudas.]**
 
 
 
