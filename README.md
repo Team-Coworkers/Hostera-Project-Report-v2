@@ -5289,9 +5289,19 @@ generar la tabla.
 
 #### 5.2.3.5. Execution Evidence for Sprint Review
 
-<!-- AV2 · Responsable: Juan Diego Flores (YopoFlores) -->
+En el Sprint 3 la Frontend Web Application `v0.6.0` se ejecutó contra la RESTful API `v0.3.2`
+desplegada en Render, sin los datos de demostración del Sprint 2. La evidencia de esa ejecución
+está repartida en tres secciones de este capítulo:
 
-*Sección en elaboración para AV2.*
+- La documentación de Swagger publicada con la API respondió en línea con todos sus endpoints
+  (sección 5.2.3.6).
+- La API y su base de datos PostgreSQL quedaron en ejecución en Render (sección 5.2.3.7).
+- En las sesiones de validación (sección 5.3.2), usuarios de los segmentos objetivo usaron la
+  aplicación publicada: crearon su cuenta, iniciaron sesión y registraron operaciones sobre la API.
+
+Esas sesiones también mostraron los problemas de la ejecución que se corrigieron después: cuando la
+API de Render estaba dormida, el inicio de sesión se quedaba cargando sin mensaje (sección 5.3.3).
+El Sprint 4 agregó una ejecución completa de la estadía contra la API (sección 5.2.4.5).
 
 
 
@@ -6113,7 +6123,7 @@ El video está incrustado en la sección de videos de la Landing Page desde la v
 
 ## Conclusiones y recomendaciones
 
-Esta sección recoge lo que dejó el proyecto desde su inicio hasta el cierre de AV2.
+Esta sección recoge lo que dejó el proyecto desde su inicio hasta su cierre en TB2.
 Se organiza por etapas del ciclo de vida del producto, desde la investigación con
 usuarios hasta el despliegue, e incluye lo que se corrigió en cada una.
 
@@ -6176,10 +6186,20 @@ Juan Diego Flores registran commits en la API. La Frontend Web Application `v0.6
 los datos de demostración y lee la API, y la Landing Page llegó a `v0.6.2` con los videos
 About-the-Team y About-the-Product.
 
-### Estado de las hipótesis al cierre de AV2
+En el Sprint 4 la RESTful API pasó de rutas planas por recurso a rutas por establecimiento, y
+cada usuario quedó limitado a los establecimientos de su organización. El ciclo de la estadía tiene
+ahora una operación para cada paso (confirmación, check-in con identidad y tarjetas llave, pago
+idempotente y check-out con saldo pagado), y la API agregó el panel operativo, las transferencias
+de stock entre almacenes y los mensajes al huésped. La prueba manual de punta a punta encontró dos
+errores: una petición sin token respondía 500 en lugar de 401, y `/health` fallaba con
+`Accept: application/json`. El equipo los corrigió y volvió a probar antes del cierre. El código del
+Sprint 4 se concentró en dos integrantes, Juan Diego Flores y José Santana (sección 5.2.4.8).
+
+### Estado de las hipótesis al cierre de TB2
 
 Ninguno de los resultados de negocio puede medirse todavía, porque Hostera aún no tiene
-clientes. La evidencia sigue viniendo de las entrevistas de needfinding. Desde AV2 se
+clientes. Desde TB2 la API ya calcula el panel de la propiedad (ingresos por habitación,
+ocupación, llegadas y habitaciones por estado), que es lo que la hipótesis 1 propone medir. La evidencia sigue viniendo de las entrevistas de needfinding. Desde AV2 se
 suma la de validación (sección 5.3.2): un supervisor de hotel usaría la aplicación si
 varios recepcionistas pudieran compartir la cuenta de la empresa.
 
@@ -6199,15 +6219,16 @@ varios recepcionistas pudieran compartir la cuenta de la empresa.
 |---:|---|---|
 | 1 | Registrar la tercera entrevista del segmento 1 con el mismo protocolo. | Cumplir el mínimo del enunciado y revisar las conclusiones de ese segmento. |
 | 2 | Permitir varios usuarios por cuenta de empresa, con un acceso propio para cada recepcionista, y mostrar un mensaje claro cuando la API tarda en responder o la cuenta no existe. | Atender lo observado en la validación (secciones 5.3.2 y 5.3.3). |
-| 3 | Conectar el registro y el inicio de sesión a los endpoints de IAM (`TS001` a `TS003`). | Proteger la información de cada propiedad antes de exponerla. |
-| 4 | Completar los reportes operativos (`US031`, `US032`). | Probar la hipótesis 4 con responsables de cadenas pequeñas. |
+| 3 | Enviar de verdad los mensajes al huésped que hoy solo se registran, y medir cuántas llegadas se confirman con el recordatorio. | Reducir las llegadas sin aviso que se resuelven por llamadas. |
+| 4 | Completar los reportes operativos y su exportación (`US031`, `US032`, `TS016`) sobre el panel del Sprint 4. | Probar la hipótesis 4 con responsables de cadenas pequeñas. |
 | 5 | Llevar la aplicación publicada a administradores de hotel y medir cuánto tardan en conocer el estado de su propiedad. | Probar la hipótesis 1, la de mayor riesgo. |
 | 6 | Mantener Git Flow, Conventional Commits, releases con notas y el workflow de pruebas. | Conservar la trazabilidad de cada cambio. |
 
-Al cierre de AV2, Hostera tiene una Landing Page, una Frontend Web Application y una
-RESTful API con PostgreSQL publicadas y conectadas entre sí, y la validación ya probó la
-aplicación con usuarios. Las hipótesis de negocio siguen sin medirse. La siguiente entrega
-debe atender los problemas de la sección 5.3.3 y medir con administradores de hotel lo que
+Al cierre de TB2, Hostera tiene una Landing Page, una Frontend Web Application y una RESTful API
+con PostgreSQL que cubren el ciclo completo de una estadía, separan los datos por organización y
+calculan el panel de cada establecimiento. La validación probó la aplicación con usuarios, y la
+prueba manual de la API dejó sus errores corregidos. Las hipótesis de negocio siguen sin medirse:
+el siguiente paso del producto es llevarlo a administradores de hotel y medir con el panel lo que
 hasta ahora solo se conoce por las entrevistas.
 
 ## Video About-the-Team
@@ -6332,6 +6353,7 @@ World Wide Web Consortium. (2024). _Web Content Accessibility Guidelines (WCAG) 
 
 - **AV1 – Sprint Review – Semana 4.** Exposición del informe y revisión del Sprint 1. [Enlace al video de exposición](https://1drv.ms/f/c/8d4ae682dbad6a14/IgCXbQYBxh5ZQLSHCeblDgTkAbiAPQvF9cBxkcFff5XFl_A?e=BxNv39).
 - **TB1 – Stage Review – Semana 7.** Exposición del informe y revisión del Sprint 2. [Enlace al video de exposición en Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202410105_upc_edu_pe/IQCf_A-bmHVzQLgC1gFw_3ZtASawXnM9W0O59ElEluO2WR8?e=IeJaVi).
+- **TB2 – Release Review – Semana 15.** Exposición del informe final y revisión del Sprint 4. **[completar: enlace al video de exposición en Microsoft Stream]**
 
 <div style="page-break-before: always;"></div>
 
