@@ -276,6 +276,11 @@ repositorio del informe desde el 13 de noviembre de 2026, sin commits de merge.
         - [5.2.4.1. Sprint Planning 4](#5241-sprint-planning-4)
         - [5.2.4.2. Aspect Leaders and Collaborators](#5242-aspect-leaders-and-collaborators)
         - [5.2.4.3. Sprint Backlog 4](#5243-sprint-backlog-4)
+        - [5.2.4.4. Development Evidence for Sprint Review](#5244-development-evidence-for-sprint-review)
+        - [5.2.4.5. Execution Evidence for Sprint Review](#5245-execution-evidence-for-sprint-review)
+        - [5.2.4.6. Services Documentation Evidence for Sprint Review](#5246-services-documentation-evidence-for-sprint-review)
+        - [5.2.4.7. Software Deployment Evidence for Sprint Review](#5247-software-deployment-evidence-for-sprint-review)
+        - [5.2.4.8. Team Collaboration Insights during Sprint](#5248-team-collaboration-insights-during-sprint)
 - [5.3. Validation Interviews](#53-validation-interviews)
     - [5.3.1. Diseño de Entrevistas](#531-diseño-de-entrevistas)
     - [5.3.2. Registro de Entrevistas](#532-registro-de-entrevistas)
@@ -5653,6 +5658,255 @@ y el informe, revisado el 29/11/2026 a las 12:00. Las horas son una estimación.
 </table>
 
 **[Actualizar al cerrar el sprint: estados de US011.2, US026.3 y S4.5 a S4.7, y el total de horas por integrante.]**
+
+
+
+#### 5.2.4.4. Development Evidence for Sprint Review
+
+La siguiente tabla reúne los commits del Sprint 4, desde el 15 de noviembre de 2026, en los
+repositorios de la RESTful API, la Frontend Web Application, la Landing Page y el informe. La
+tabla se obtuvo del historial de cada repositorio con `git log --all --since="2026-11-15"`, sin
+escribir ningún commit a mano. La rama de cada commit es aquella en la que se escribió, según
+`git name-rev`; los merges y las releases figuran en `develop` o `main`.
+
+En total son 49 commits hasta el momento de generar la tabla. En `hostera-platform`, cada
+funcionalidad se escribió en su rama `feature/*`, `fix/*` o `docs/*` y se integró a `develop` con
+un merge sin fast-forward, después de pasar `mvn test`.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on |
+| --- | --- | --- | --- | --- | --- |
+| `hostera-platform` | `feature/shared-api-conventions` | `1715117` | feat(shared): answer errors as problem details with stable codes in English or Spanish | — | 28/11/2026 18:16 |
+| `hostera-platform` | `develop` | `12f3385` | merge(develop): shared api conventions | — | 28/11/2026 18:16 |
+| `hostera-platform` | `feature/iam-profiles-and-organization-scope` | `279623c` | feat(iam): add user profiles and limit requests to the organization | Users now have a full name, a role (OperationsManager or Operator) and an organization. Signing up starts a new organization, and the new /api/v1/authentication/sign-in and /sign-up endpoints return the profile with... | 28/11/2026 18:25 |
+| `hostera-platform` | `develop` | `b85d0ec` | Merge branch 'feature/iam-profiles-and-organization-scope' into develop | — | 28/11/2026 18:26 |
+| `hostera-platform` | `feature/rooms-availability-and-rates` | `2ee02c5` | feat(rooms): add property routes, availability and range operations | Rooms, room types, rate plans, status periods and daily rates now live under /api/v1/properties/{propertyId}/..., with GET/PUT on each resource by id. A room no longer keeps a status: the 7-day availability calendar... | 28/11/2026 18:37 |
+| `hostera-platform` | `develop` | `3e214ef` | Merge branch 'feature/rooms-availability-and-rates' into develop | — | 28/11/2026 18:43 |
+| `hostera-platform` | `feature/access-control-key-cards` | `54bc911` | feat(access-control): encode, revoke and replace RFID credentials | Credentials now live under /api/v1/properties/{propertyId}/rfid-credentials with POST encode/guest-key-cards and encode/staff-credential, and are never edited: POST /rfid-credentials/{id}/revoke and /replace keep the... | 28/11/2026 18:49 |
+| `hostera-platform` | `feature/bookings-stays-and-payments` | `e3af2ca` | feat(bookings): add transitions, check-in, check-out and safe payments | Bookings live under /api/v1/properties/{propertyId}/bookings, with status, room, date and text filters, paging and the X-Total-Count header. Each booking has a version sent as its ETag; PUT, transitions, check-in,... | 28/11/2026 18:59 |
+| `hostera-platform` | `develop` | `2dd68d6` | Merge branch 'feature/bookings-stays-and-payments' into develop | — | 28/11/2026 19:02 |
+| `hostera-platform` | `develop` | `02a8c3b` | Merge branch 'feature/access-control-key-cards' into develop | — | 28/11/2026 19:02 |
+| `hostera-platform` | `develop` | `81f2ff5` | merge(develop): document the property-scoped API and its manual test | — | 28/11/2026 20:12 |
+| `hostera-platform` | `docs/api-update` | `a686163` | docs(api): add the manual test report of the API | Booking flow with demo.hostera from sign-in to check-out, errors in both languages and the organization scope with demo.arequipa. Two bugs are described: requests without a token answer 500 and /health answers 500 to... | 28/11/2026 20:12 |
+| `hostera-platform` | `docs/api-update` | `fc11e10` | docs(changelog): list the unreleased API changes | — | 28/11/2026 20:12 |
+| `hostera-platform` | `docs/api-update` | `a80e4ec` | docs(readme): document the property-scoped API | Describe the endpoints of each bounded context, the demo accounts, the organization scope, the ETag, If-Match, Idempotency-Key and X-Total-Count headers and the problem details in English or Spanish. | 28/11/2026 20:12 |
+| `hostera-platform` | `fix/unauthorized-and-health` | `4aea386` | fix(api): answer 401 without a token and accept JSON on the health check | A request without a bearer token failed with 500 because the problem detail of AuthenticationRequired has no type; it now answers 401 with type about:blank. GET /health also answers to clients that only accept JSON,... | 28/11/2026 20:48 |
+| `hostera-platform` | `develop` | `955d486` | Merge branch 'fix/unauthorized-and-health' into develop | — | 28/11/2026 20:53 |
+| `hostera-platform` | `develop` | `b196f0e` | merge(develop): record the retest of the authentication and health fixes | — | 28/11/2026 20:59 |
+| `hostera-platform` | `docs/api-retest` | `b1be1c4` | docs(api): record the retest of the authentication and health fixes | Requests without a token now answer 401 with WWW-Authenticate and /health answers 200 to JSON clients and 406 to formats it does not offer. The booking flow and the organization scope still pass. | 28/11/2026 20:59 |
+| `hostera-platform` | `feature/relative-demo-seed` | `bec9ef3` | feat(shared): move the demo seed dates to the current day | The seed files were written as if today were 6 October 2026. A seed calendar now moves every date of the demo bookings, payments, RFID credentials and access events by the days between that day and today in the time... | 28/11/2026 23:04 |
+| `hostera-platform` | `develop` | `f4ad541` | Merge branch 'feature/relative-demo-seed' into develop | — | 28/11/2026 23:14 |
+| `hostera-platform` | `develop` | `5d3125b` | merge(develop): add the opening quantity and internal stock transfers | — | 29/11/2026 11:01 |
+| `hostera-platform` | `feature/inventory-opening-and-transfers` | `f2a1294` | feat(inventory): add the opening quantity and internal stock transfers | A new inventory item can start with an opening quantity at its primary location, recorded as one opening-stock adjustment. | 29/11/2026 11:01 |
+| `hostera-platform` | `develop` | `508a12b` | merge(develop): add the read-only overview of a property | — | 29/11/2026 11:20 |
+| `hostera-platform` | `feature/overview-endpoints` | `83a6eda` | feat(overview): add the read-only overview of a property | GET /api/v1/properties/{propertyId}/overview?from=&to= returns the revenue per room (payments received in the period), the occupancy (room nights sold over room nights available, in total and per day), the arrivals... | 29/11/2026 11:20 |
+| `hostera-platform` | `feature/communications` | `38684f7` | feat(communications): record template messages to the guest of a booking | POST /api/v1/bookings/{bookingId}/messages writes the booking-confirmation or arrival-reminder template in English or Spanish with the data of the booking, its property and its room, and records it; no email is sent.... | 29/11/2026 11:30 |
+| `hostera-platform` | `docs/inventory-overview-communications` | `0bf1a34` | docs(readme): document the inventory transfers, the overview and the guest messages | List the new endpoints of the inventory, overview and communications contexts with their rules and errors, and add them to the unreleased section of the changelog. | 29/11/2026 11:31 |
+| `hostera-platform` | `develop` | `4c4087d` | merge(develop): record template messages to the guest of a booking | — | 29/11/2026 11:31 |
+| `hostera-platform` | `develop` | `9f49f6e` | merge(develop): document the inventory transfers, the overview and the guest messages | — | 29/11/2026 11:42 |
+| `hostera-frontend` | `feature/iam-session-profile` | `71eebb2` | feat(iam): sign in with the authentication API and show the user profile | The workspace signs in and up through /api/v1/authentication and keeps the full name, role and organization of the user, which the account menu shows. A session saved before profiles existed asks to sign in again.... | 28/11/2026 22:36 |
+| `hostera-frontend` | `feature/rooms-property-api` | `556d904` | feat(rooms): use the property routes and the range operations of the API | The rooms workspace reads and creates room types, rooms, rate plans, status periods and daily rates under /properties/{propertyId}, and changes each one by id. Setting the status of a room or the daily rates of a... | 28/11/2026 22:37 |
+| `hostera-frontend` | `feature/bookings-operations-api` | `746dba2` | feat(bookings): run the booking operations on the platform | Creating and editing a booking, its status changes, the check-in with its key cards, the check-out and the payments are now operations of the API under /properties/{propertyId}/bookings and /bookings/{id}. The... | 28/11/2026 22:39 |
+| `hostera-frontend` | `develop` | `28523af` | Merge branch 'chore/ci-feature-branches' into develop | — | 28/11/2026 22:40 |
+| `hostera-frontend` | `develop` | `81da663` | Merge branch 'feature/overview-property-routes' into develop | — | 28/11/2026 22:40 |
+| `hostera-frontend` | `develop` | `b80f1fa` | Merge branch 'feature/access-control-operations-api' into develop | — | 28/11/2026 22:40 |
+| `hostera-frontend` | `chore/ci-feature-branches` | `a28d59a` | ci: build the workspace on the work branches | A new workflow checks the format and builds the workspace on develop and on the feature, fix and chore branches, and on pull requests to develop and main, so a broken build is found before it is merged. | 28/11/2026 22:40 |
+| `hostera-frontend` | `develop` | `e3dd5fe` | Merge branch 'feature/bookings-operations-api' into develop | — | 28/11/2026 22:40 |
+| `hostera-frontend` | `develop` | `f766dbd` | Merge branch 'feature/rooms-property-api' into develop | — | 28/11/2026 22:40 |
+| `hostera-frontend` | `develop` | `4f76b0a` | Merge branch 'feature/iam-session-profile' into develop | — | 28/11/2026 22:40 |
+| `hostera-frontend` | `feature/overview-property-routes` | `34a048d` | fix(overview): read the portfolio through the property routes | The rooms, bookings and status periods now live under each property, so the overview reads them for every property of the organization of the signed-in user and joins them. | 28/11/2026 22:40 |
+| `hostera-frontend` | `feature/access-control-operations-api` | `1f7eee6` | feat(access-control): encode, revoke and replace credentials on the platform | The credentials of a property are read from /properties/{propertyId}/ rfid-credentials, and staff credentials are encoded, revoked and replaced through their own operations instead of being edited. Guest key cards... | 28/11/2026 22:40 |
+| `hostera-frontend` | `fix/session-specs` | `eaf5822` | test(iam): start the spec sessions with the full profile | The session now carries the full name, the role and the organization of the user, so the session store and bearer token specs start it with them. | 28/11/2026 22:46 |
+| `hostera-frontend` | `develop` | `1d22b78` | Merge branch 'fix/session-specs' into develop | — | 28/11/2026 22:46 |
+| `hostera-frontend` | `fix/session-specs` | `35c3ef0` | test(iam): provide the locale to the bearer token spec | The interceptor reads the locale of the I18nService to send the Accept-Language header, so the spec provides a stub of that service. | 28/11/2026 22:55 |
+| `hostera-frontend` | `develop` | `b4d5957` | Merge branch 'fix/session-specs' into develop | — | 28/11/2026 22:55 |
+| `hostera-frontend` | `docs/platform-api-adaptation` | `1406dd1` | docs: describe the adaptation to the Hostera Platform RESTful API | The changelog lists, under Unreleased, the changes that read and change IAM, Rooms, Bookings, Access control and the overview through the API, and the README describes the environments that point to it. | 28/11/2026 23:04 |
+| `hostera-frontend` | `develop` | `0e1ffe9` | Merge branch 'docs/platform-api-adaptation' into develop | — | 28/11/2026 23:04 |
+| `hostera-frontend` | `develop` | `40eeb85` | Merge branch 'style/prettier-format' into develop | — | 28/11/2026 23:16 |
+| `hostera-frontend` | `style/prettier-format` | `7fc28d2` | style: format the API adaptation with Prettier | The services, stores and assemblers changed to read the RESTful API are formatted with the Prettier rules of the project, so the format check of the CI passes. | 28/11/2026 23:16 |
+| `Hostera-Project-Report-v2` | `feature/tb2-sprint-4` | `4d82b69` | docs(sprint-4): add the sprint planning, aspect leaders and sprint backlog | Sprint 4 covers the API organized by property with the organization scope, the stay lifecycle, the overview, the inventory transfers and the guest messages, taken from the commits of hostera-platform and... | 29/11/2026 11:52 |
+
+
+
+#### 5.2.4.5. Execution Evidence for Sprint Review
+
+La evidencia de ejecución del Sprint 4 es el recorrido completo de una estadía y de las
+operaciones nuevas, ejecutado el 29/11/2026 contra la RESTful API de `develop` (commit `9f49f6e`),
+levantada con la imagen Docker del repositorio, el perfil `prod` con seguridad activa y una base
+PostgreSQL 17 vacía que llena la semilla de demostración. Las llamadas se hicieron con la cuenta
+`demo.hostera` sobre la propiedad Cartagena 04 y, al final, con `demo.arequipa`, de otra
+organización. La prueba manual anterior, con los errores que encontró y su corrección, está en
+`docs/api-manual-test.md` del repositorio `hostera-platform`.
+
+| # | Paso | Petición | Estado | Resultado |
+| --- | --- | --- | :---: | --- |
+| 1 | Inicio de sesión | POST `/api/v1/authentication/sign-in` | 200 | — |
+| 2 | Panel operativo (últimos 7 días) | GET `/api/v1/properties/1/overview` | 200 | — |
+| 3 | Habitaciones | GET `/api/v1/properties/1/rooms` | 200 | — |
+| 4 | Planes tarifarios | GET `/api/v1/properties/1/rate-plans` | 200 | — |
+| 5 | Personal | GET `/api/v1/properties/1/staff-members` | 200 | — |
+| 6 | Crear reserva | POST `/api/v1/properties/1/bookings` | 201 | `ETag: "1"` |
+| 7 | Confirmar reserva | POST `/api/v1/bookings/23/transitions` | 200 | `ETag: "2"` |
+| 8 | Mensaje de confirmación (es) | POST `/api/v1/bookings/23/messages` | 201 | «Tu reserva BKG-1071 en Cartagena 04 está confirmada» |
+| 9 | Recordatorio de llegada (en) | POST `/api/v1/bookings/23/messages` | 201 | «Reminder: your stay at Cartagena 04 starts on November 29, 2026» |
+| 10 | Check-in con tarjeta B2C3 | POST `/api/v1/bookings/23/check-in` | 200 | `ETag: "3"` |
+| 11 | Leer reserva | GET `/api/v1/bookings/23` | 200 | `ETag: "3"` |
+| 12 | Registrar pago | POST `/api/v1/bookings/23/payments` | 201 | `ETag: "4"` |
+| 13 | Check-out | POST `/api/v1/bookings/23/check-out` | 200 | `ETag: "5"` |
+| 14 | Mensajes de la reserva | GET `/api/v1/bookings/23/messages` | 200 | — |
+| 15 | Insumos | GET `/api/v1/inventory-items?propertyId=1` | 200 | — |
+| 16 | Almacenes | GET `/api/v1/storage-locations?propertyId=1` | 200 | — |
+| 17 | Transferir stock | POST `/api/v1/properties/1/stock-transfers` | 201 | 2 unidades de Housekeeping a Main storage |
+| 18 | Transferencia mayor al stock | POST `/api/v1/properties/1/stock-transfers` | 422 | `InsufficientStock` |
+| 19 | Lista de transferencias | GET `/api/v1/properties/1/stock-transfers` | 200 | — |
+| 20 | Insumo con cantidad inicial | POST `/api/v1/inventory-items` | 201 | — |
+| 21 | Panel operativo después del recorrido | GET `/api/v1/properties/1/overview` | 200 | ingresos 6661.0, ocupación 20.2 %, 1 llegada(s) hoy |
+| 22 | Inicio de sesión demo.arequipa | POST `/api/v1/authentication/sign-in` | 200 | — |
+| 23 | Otra organización pide el panel | GET `/api/v1/properties/1/overview` | 404 | `PropertyNotFound` |
+| 24 | Otra organización pide los mensajes | GET `/api/v1/bookings/23/messages` | 404 | `BookingNotFound` |
+
+Las 24 llamadas respondieron como se esperaba. El recorrido confirma el objetivo del sprint: la
+reserva pasó de `pending` a `confirmed`, `checked-in` y `checked-out` con su versión en el `ETag`, el
+huésped recibió los mensajes de confirmación y de recordatorio, el pago saldó la reserva antes del
+check-out, la transferencia de stock rechazó una cantidad mayor a la disponible y la otra
+organización no pudo leer el panel ni los mensajes de la reserva.
+
+**[Agregar las capturas de la Frontend Web Application con el mismo recorrido cuando esté desplegada.]**
+
+
+
+#### 5.2.4.6. Services Documentation Evidence for Sprint Review
+
+En el Sprint 4 la documentación OpenAPI de la RESTful API se rehízo para las rutas por
+establecimiento y se amplió con los bounded contexts Overview y Communications. Como en el Sprint 3,
+springdoc-openapi la genera a partir de las anotaciones de cada controlador y recurso, y Swagger UI
+la publica junto a la API. Además, el `README.md` de `hostera-platform` describe los endpoints por
+contexto, las cuentas de demostración, el alcance por organización, los encabezados `ETag`,
+`If-Match`, `Idempotency-Key`, `Idempotent-Replayed` y `X-Total-Count`, y los errores como Problem
+Details con un código estable en el `title` y el detalle en inglés o español según
+`Accept-Language`.
+
+<img src="assets/chapter-5/sprint-4-swagger-new-endpoints.png" alt="Swagger UI de la RESTful API con los endpoints de Overview, Guest messages y Stock transfers" style="display:block; width:80%; height:auto; margin:0 auto;"/>
+
+*Figura 5.X. Swagger UI con los endpoints nuevos del Sprint 4: Overview, Guest messages y Stock transfers.*
+
+La tabla de endpoints se obtuvo del documento OpenAPI (`/v3/api-docs`) de la API de `develop` el
+29/11/2026: 71 operaciones en 46 rutas. Las rutas de un recurso de un establecimiento
+cuelgan de `/api/v1/properties/{propertyId}`, y un recurso individual se lee o se cambia por su
+propio identificador. Todas exigen el token JWT, salvo las de autenticación y `/health`.
+
+| Contexto | Verbo | Ruta | Parámetros | Respuesta exitosa | Requiere token |
+| --- | --- | --- | --- | --- | :---: |
+| Access events | POST | `/api/v1/access-events` | cuerpo `RecordAccessEvent` | 201 | Sí |
+| Access events | GET | `/api/v1/access-events/{accessEventId}` | `accessEventId` (ruta) | 200 | Sí |
+| Authentication | POST | `/api/v1/authentication/sign-in` | cuerpo `SignInRequest` | 200 | No |
+| Authentication | POST | `/api/v1/authentication/sign-up` | cuerpo `SignUpRequest` | 201 | No |
+| Bookings | GET | `/api/v1/bookings/{bookingId}` | `bookingId` (ruta) | 200 | Sí |
+| Bookings | PUT | `/api/v1/bookings/{bookingId}` | `bookingId` (ruta), `If-Match` (cabecera), cuerpo `UpdateBooking` | 200 | Sí |
+| Bookings | POST | `/api/v1/bookings/{bookingId}/check-in` | `bookingId` (ruta), `If-Match` (cabecera), cuerpo `CheckInBooking` | 200 | Sí |
+| Bookings | POST | `/api/v1/bookings/{bookingId}/check-out` | `bookingId` (ruta), `If-Match` (cabecera), cuerpo `CheckOutBooking` | 200 | Sí |
+| Guest messages | GET | `/api/v1/bookings/{bookingId}/messages` | `bookingId` (ruta) | 200 | Sí |
+| Guest messages | POST | `/api/v1/bookings/{bookingId}/messages` | `bookingId` (ruta), cuerpo `RecordGuestMessageRequest` | 201 | Sí |
+| Payments | GET | `/api/v1/bookings/{bookingId}/payments` | `bookingId` (ruta) | 200 | Sí |
+| Payments | POST | `/api/v1/bookings/{bookingId}/payments` | `bookingId` (ruta), `Idempotency-Key` (cabecera), `If-Match` (cabecera), cuerpo `RecordPayment` | 200, 201 | Sí |
+| Bookings | POST | `/api/v1/bookings/{bookingId}/transitions` | `bookingId` (ruta), `If-Match` (cabecera), cuerpo `TransitionBooking` | 200 | Sí |
+| Inventory Items | GET | `/api/v1/inventory-items` | `propertyId` (query), `category` (query) | 200 | Sí |
+| Inventory Items | POST | `/api/v1/inventory-items` | cuerpo `SaveInventoryItemRequest` | 201 | Sí |
+| Inventory Items | GET | `/api/v1/inventory-items/{inventoryItemId}` | `inventoryItemId` (ruta) | 200 | Sí |
+| Inventory Items | PUT | `/api/v1/inventory-items/{inventoryItemId}` | `inventoryItemId` (ruta), cuerpo `SaveInventoryItemRequest` | 200 | Sí |
+| Inventory Items | DELETE | `/api/v1/inventory-items/{inventoryItemId}` | `inventoryItemId` (ruta) | 200 | Sí |
+| Properties | GET | `/api/v1/properties` | `organizationId` (query) | 200 | Sí |
+| Properties | POST | `/api/v1/properties` | cuerpo `SavePropertyRequest` | 201 | Sí |
+| Properties | GET | `/api/v1/properties/{propertyId}` | `propertyId` (ruta) | 200 | Sí |
+| Properties | PUT | `/api/v1/properties/{propertyId}` | `propertyId` (ruta), cuerpo `SavePropertyRequest` | 200 | Sí |
+| Properties | DELETE | `/api/v1/properties/{propertyId}` | `propertyId` (ruta) | 200 | Sí |
+| Access events | GET | `/api/v1/properties/{propertyId}/access-events` | `propertyId` (ruta), `from` (query), `to` (query), `result` (query), `holderName` (query), `credentialId` (query), `cardId` (query), `accessPoint` (query), `roomId` (query), `page` (query), `pageSize` (query) | 200 | Sí |
+| Bookings | GET | `/api/v1/properties/{propertyId}/bookings` | `propertyId` (ruta), `status` (query), `roomId` (query), `from` (query), `to` (query), `search` (query), `page` (query), `pageSize` (query) | 200 | Sí |
+| Bookings | POST | `/api/v1/properties/{propertyId}/bookings` | `propertyId` (ruta), cuerpo `CreateBooking` | 201 | Sí |
+| Rate plans | GET | `/api/v1/properties/{propertyId}/daily-rates` | `propertyId` (ruta), `startDate` (query), `endDate` (query) | 200 | Sí |
+| Overview | GET | `/api/v1/properties/{propertyId}/overview` | `propertyId` (ruta), `from` (query), `to` (query) | 200 | Sí |
+| Payments | GET | `/api/v1/properties/{propertyId}/payments` | `propertyId` (ruta) | 200 | Sí |
+| Rate plans | GET | `/api/v1/properties/{propertyId}/rate-plans` | `propertyId` (ruta) | 200 | Sí |
+| Rate plans | POST | `/api/v1/properties/{propertyId}/rate-plans` | `propertyId` (ruta), cuerpo `CreateRatePlan` | 201 | Sí |
+| RFID credentials | GET | `/api/v1/properties/{propertyId}/rfid-credentials` | `propertyId` (ruta) | 200 | Sí |
+| RFID credentials | POST | `/api/v1/properties/{propertyId}/rfid-credentials/encode/guest-key-cards` | `propertyId` (ruta), cuerpo `IssueGuestKeyCards` | 201 | Sí |
+| RFID credentials | POST | `/api/v1/properties/{propertyId}/rfid-credentials/encode/staff-credential` | `propertyId` (ruta), cuerpo `IssueStaffCredential` | 201 | Sí |
+| Rooms | GET | `/api/v1/properties/{propertyId}/room-availability` | `propertyId` (ruta), `startDate` (query), `status` (query) | 200 | Sí |
+| Room types | GET | `/api/v1/properties/{propertyId}/room-types` | `propertyId` (ruta) | 200 | Sí |
+| Room types | POST | `/api/v1/properties/{propertyId}/room-types` | `propertyId` (ruta), cuerpo `CreateRoomType` | 201 | Sí |
+| Rooms | GET | `/api/v1/properties/{propertyId}/rooms` | `propertyId` (ruta) | 200 | Sí |
+| Rooms | POST | `/api/v1/properties/{propertyId}/rooms` | `propertyId` (ruta), cuerpo `CreateRoom` | 201 | Sí |
+| Staff members | GET | `/api/v1/properties/{propertyId}/staff-members` | `propertyId` (ruta) | 200 | Sí |
+| Rooms | GET | `/api/v1/properties/{propertyId}/status-periods` | `propertyId` (ruta), `from` (query), `to` (query) | 200 | Sí |
+| Stock transfers | GET | `/api/v1/properties/{propertyId}/stock-transfers` | `propertyId` (ruta), `inventoryItemId` (query) | 200 | Sí |
+| Stock transfers | POST | `/api/v1/properties/{propertyId}/stock-transfers` | `propertyId` (ruta), cuerpo `TransferStockRequest` | 201 | Sí |
+| Rate plans | GET | `/api/v1/rate-plans/{ratePlanId}` | `ratePlanId` (ruta) | 200 | Sí |
+| Rate plans | PUT | `/api/v1/rate-plans/{ratePlanId}` | `ratePlanId` (ruta), cuerpo `UpdateRatePlan` | 200 | Sí |
+| Rate plans | PUT | `/api/v1/rate-plans/{ratePlanId}/daily-rates` | `ratePlanId` (ruta), cuerpo `SetDailyRates` | 200 | Sí |
+| RFID credentials | GET | `/api/v1/rfid-credentials/{credentialId}` | `credentialId` (ruta) | 200 | Sí |
+| RFID credentials | POST | `/api/v1/rfid-credentials/{credentialId}/replace` | `credentialId` (ruta), cuerpo `ReplaceCredential` | 201 | Sí |
+| RFID credentials | POST | `/api/v1/rfid-credentials/{credentialId}/revoke` | `credentialId` (ruta), cuerpo `RevokeCredential` | 200 | Sí |
+| Roles | GET | `/api/v1/roles` | — | 200 | Sí |
+| Room types | GET | `/api/v1/room-types/{roomTypeId}` | `roomTypeId` (ruta) | 200 | Sí |
+| Room types | PUT | `/api/v1/room-types/{roomTypeId}` | `roomTypeId` (ruta), cuerpo `UpdateRoomType` | 200 | Sí |
+| Room types | DELETE | `/api/v1/room-types/{roomTypeId}` | `roomTypeId` (ruta) | 204 | Sí |
+| Rooms | GET | `/api/v1/rooms/{roomId}` | `roomId` (ruta) | 200 | Sí |
+| Rooms | PUT | `/api/v1/rooms/{roomId}` | `roomId` (ruta), cuerpo `UpdateRoom` | 200 | Sí |
+| Rooms | PUT | `/api/v1/rooms/{roomId}/status` | `roomId` (ruta), cuerpo `SetRoomStatus` | 200 | Sí |
+| Staff Members | GET | `/api/v1/staff-members` | `propertyId` (query) | 200 | Sí |
+| Staff Members | POST | `/api/v1/staff-members` | cuerpo `SaveStaffMemberRequest` | 201 | Sí |
+| Staff Members | GET | `/api/v1/staff-members/{staffMemberId}` | `staffMemberId` (ruta) | 200 | Sí |
+| Staff Members | PUT | `/api/v1/staff-members/{staffMemberId}` | `staffMemberId` (ruta), cuerpo `SaveStaffMemberRequest` | 200 | Sí |
+| Staff Members | DELETE | `/api/v1/staff-members/{staffMemberId}` | `staffMemberId` (ruta) | 200 | Sí |
+| Storage Locations | GET | `/api/v1/storage-locations` | `propertyId` (query), `type` (query) | 200 | Sí |
+| Storage Locations | POST | `/api/v1/storage-locations` | cuerpo `SaveStorageLocationRequest` | 201 | Sí |
+| Storage Locations | GET | `/api/v1/storage-locations/{storageLocationId}` | `storageLocationId` (ruta) | 200 | Sí |
+| Storage Locations | PUT | `/api/v1/storage-locations/{storageLocationId}` | `storageLocationId` (ruta), cuerpo `SaveStorageLocationRequest` | 200 | Sí |
+| Storage Locations | DELETE | `/api/v1/storage-locations/{storageLocationId}` | `storageLocationId` (ruta) | 200 | Sí |
+| Authentication | POST | `/api/v1/tokens` | cuerpo `SignInRequest` | 200 | No |
+| Users | GET | `/api/v1/users` | — | 200 | Sí |
+| Users | POST | `/api/v1/users` | cuerpo `SignUpRequest` | 200 | No |
+| Users | GET | `/api/v1/users/{userId}` | `userId` (ruta) | 200 | Sí |
+| Health | GET | `/health` | — | 200 | No |
+
+
+
+#### 5.2.4.7. Software Deployment Evidence for Sprint Review
+
+Al cierre de esta versión del informe, los cambios del Sprint 4 están integrados en la rama
+`develop` de `hostera-platform` y `hostera-frontend`, con sus pruebas automatizadas en verde
+(139 pruebas en la API), pero todavía no tienen release en `main`. El despliegue de la API en Render
+se hace automáticamente desde `main`. La consulta a `https://hostera-platform-api.onrender.com/health`
+del 29/11/2026 no respondió en 90 segundos.
+
+**[Completar al desplegar: releases de la API y del frontend con su tag, deploy en Render y en GitHub Pages, y capturas del servicio en línea.]**
+
+
+
+#### 5.2.4.8. Team Collaboration Insights during Sprint
+
+Los analíticos de colaboración del Sprint 4 se tomaron de los repositorios de la RESTful API, de
+la Frontend Web Application y de la Landing Page, con el mismo criterio de los sprints
+anteriores: el historial de todas las ramas desde el 15 de noviembre de 2026, sin commits de
+merge, porque el analítico de contribuidores de GitHub solo cuenta la rama `main`.
+
+<img src="assets/chapter-5/sprint-4-commits-by-member.svg" alt="Commits por integrante en la RESTful API, el frontend y la Landing Page durante el Sprint 4" style="display:block; width:80%; height:auto; margin:0 auto;"/>
+
+*Figura 5.X. Commits por integrante durante el Sprint 4.*
+
+| Integrante | `hostera-platform` | `hostera-frontend` | `landing-page-main` | Aporte principal en el sprint |
+| --- | :---: | :---: | :---: | --- |
+| Flores Rios, Juan Diego (`YopoFlores`) | 7 | 10 | 0 | API por establecimiento con alcance por organización, ciclo de la estadía, pagos idempotentes y credenciales RFID; adaptación de la Frontend Web Application a la nueva API. |
+| Santana Luna, José Antonio (`JhosBY2005`) | 8 | 0 | 0 | Panel operativo, transferencias de inventario y mensajes al huésped en la API, con sus pruebas; documentación y prueba manual de la API; informe del sprint. |
+| Cuba Vega, Darnell Yadir (`darnell1910`) | 0 | 0 | 0 | **[completar]** |
+| Leon Naupari, Jorge Mateo (`mateool10`) | 0 | 0 | 0 | **[completar]** |
+| Rudas Chavarria, Jose Gabriel (`josegabriel1604`) | 0 | 0 | 0 | **[completar]** |
+
+En el Sprint 4 el trabajo de código se concentró en dos integrantes: Juan Diego Flores lideró la
+reorganización de la API y del frontend, y José Santana las operaciones nuevas de la API, su
+documentación y su prueba manual. Los cambios de los dos se integraron en `develop` por ramas
+separadas, sin conflictos, porque cada uno tocó bounded contexts distintos y José Santana agregó
+sus operaciones sobre las rutas por establecimiento que dejó Juan Diego Flores.
+**[Actualizar al cierre: commits de la Landing Page y del informe, y aporte de Darnell Cuba, Jorge Mateo Leon y Jose Gabriel Rudas.]**
 
 
 
