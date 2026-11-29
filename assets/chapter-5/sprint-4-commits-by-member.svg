@@ -16,10 +16,10 @@
 <rect x="200" y="118" width="1.5" height="18" rx="3" fill="#A8D5BF"/>
 <text x="209.5" y="132" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#1B2420">0</text>
 <text x="188" y="215.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="end" fill="#1B2420">Juan Diego Flores</text>
-<rect x="200" y="172" width="315.0" height="18" rx="3" fill="#14523E"/>
-<text x="523.0" y="186" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#1B2420">9</text>
+<rect x="200" y="172" width="280.0" height="18" rx="3" fill="#14523E"/>
+<text x="488.0" y="186" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#1B2420">9</text>
 <rect x="200" y="198" width="560.0" height="18" rx="3" fill="#4E9C7A"/>
-<text x="768.0" y="212" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#1B2420">16</text>
+<text x="768.0" y="212" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#1B2420">18</text>
 <rect x="200" y="224" width="1.5" height="18" rx="3" fill="#A8D5BF"/>
 <text x="209.5" y="238" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#1B2420">0</text>
 <rect x="10" y="268" width="860" height="96" fill="#F4F7F5"/>
@@ -39,8 +39,8 @@
 <text x="209.5" y="450" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#1B2420">0</text>
 <rect x="10" y="480" width="860" height="96" fill="#F4F7F5"/>
 <text x="188" y="533.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="end" fill="#1B2420">José Santana</text>
-<rect x="200" y="490" width="280.0" height="18" rx="3" fill="#14523E"/>
-<text x="488.0" y="504" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#1B2420">8</text>
+<rect x="200" y="490" width="248.9" height="18" rx="3" fill="#14523E"/>
+<text x="456.9" y="504" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#1B2420">8</text>
 <rect x="200" y="516" width="1.5" height="18" rx="3" fill="#4E9C7A"/>
 <text x="209.5" y="530" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#1B2420">0</text>
 <rect x="200" y="542" width="1.5" height="18" rx="3" fill="#A8D5BF"/>

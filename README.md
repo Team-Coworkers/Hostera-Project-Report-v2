@@ -5610,7 +5610,7 @@ En la matriz Leadership-and-Collaboration (LACX), `L` representa al líder del a
 | Team Member | GitHub Username | API by Property, Stay and Access Control | Overview | Inventory and Guest Messages | API Documentation and Testing | Frontend Integration | Landing Page | Project Report |
 | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Cuba Vega, Darnell Yadir | `darnell1910` | N/A | N/A | N/A | N/A | N/A | **[completar]** | **[completar]** |
-| Flores Rios, Juan Diego | `YopoFlores` | L | C | N/A | C | L | N/A | **[completar]** |
+| Flores Rios, Juan Diego | `YopoFlores` | L | C | C | C | L | N/A | C |
 | Leon Naupari, Jorge Mateo | `mateool10` | N/A | N/A | N/A | N/A | N/A | N/A | **[completar]** |
 | Rudas Chavarria, Jose Gabriel | `josegabriel1604` | N/A | N/A | N/A | N/A | N/A | N/A | **[completar]** |
 | Santana Luna, José Antonio | `JhosBY2005` | C | L | L | L | N/A | N/A | L |
@@ -5669,23 +5669,30 @@ y el informe, revisado el 29/11/2026 a las 12:00. Las horas son una estimación.
     <tr><td>US017</td><td>Complete guest check-in</td><td>US017.1</td><td>Check in from the frontend</td><td>Identity document, key cards and arrival payment against the check-in operation of the API.</td><td>6</td><td>Juan Diego Flores</td><td>Done</td></tr>
     <tr><td>US018</td><td>Complete guest check-out</td><td>US018.1</td><td>Check out from the frontend</td><td>Room condition and departure note against the check-out operation of the API.</td><td>4</td><td>Juan Diego Flores</td><td>Done</td></tr>
     <tr><td>US011</td><td>Monitor operations across properties</td><td>US011.1</td><td>Read the portfolio through the property routes</td><td>Overview of the frontend reading rooms and bookings through the property routes.</td><td>4</td><td>Juan Diego Flores</td><td>Done</td></tr>
-    <tr><td>US011</td><td>Monitor operations across properties</td><td>US011.2</td><td>Show the overview endpoint in the frontend</td><td>Revenue per room, occupancy, arrivals and rooms by status from GET /properties/{propertyId}/overview.</td><td>6</td><td>Juan Diego Flores</td><td>In-Process</td></tr>
+    <tr><td>US011</td><td>Monitor operations across properties</td><td>US011.2</td><td>Show the overview endpoint in the frontend</td><td>Revenue per room, occupancy, arrivals and rooms by status from GET /properties/{propertyId}/overview.</td><td>6</td><td>Juan Diego Flores</td><td>To-do</td></tr>
     <tr><td>TS004</td><td>Retrieve the operational dashboard through the API</td><td>TS004.1</td><td>Add the overview context</td><td>Read-only context that computes revenue per room, occupancy per day, arrivals and rooms by status in America/Lima.</td><td>8</td><td>José Santana</td><td>Done</td></tr>
     <tr><td>TS004</td><td>Retrieve the operational dashboard through the API</td><td>TS004.2</td><td>Test the overview</td><td>Unit tests of the domain service, the query service and the controller.</td><td>4</td><td>José Santana</td><td>Done</td></tr>
     <tr><td>US026</td><td>Adjust inventory stock</td><td>US026.1</td><td>Record the opening quantity</td><td>A new item starts with its opening stock at the primary location as an opening-stock adjustment.</td><td>4</td><td>José Santana</td><td>Done</td></tr>
     <tr><td>US026</td><td>Adjust inventory stock</td><td>US026.2</td><td>Transfer stock between storage locations</td><td>POST and GET /properties/{propertyId}/stock-transfers with one adjustment out and one in; never negative stock.</td><td>8</td><td>José Santana</td><td>Done</td></tr>
-    <tr><td>US026</td><td>Adjust inventory stock</td><td>US026.3</td><td>Transfer stock from the frontend</td><td>Inventory view connected to the stock transfers of the API.</td><td>6</td><td>Juan Diego Flores</td><td>In-Process</td></tr>
+    <tr><td>US026</td><td>Adjust inventory stock</td><td>US026.3</td><td>Transfer stock from the frontend</td><td>Inventory view connected to the stock transfers of the API.</td><td>6</td><td>Juan Diego Flores</td><td>Done</td></tr>
     <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.1</td><td>Record guest messages</td><td>Communications context with confirmation and arrival reminder templates in English and Spanish, recorded without sending emails.</td><td>8</td><td>José Santana</td><td>Done</td></tr>
     <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.2</td><td>Move the demo seed to the current day</td><td>Demonstration dates relative to the day the API starts.</td><td>4</td><td>Juan Diego Flores</td><td>Done</td></tr>
     <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.3</td><td>Document the API</td><td>README and CHANGELOG with the endpoints per context, demo accounts, organization scope, headers and errors.</td><td>5</td><td>José Santana</td><td>Done</td></tr>
     <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.4</td><td>Test the API manually</td><td>Booking flow, errors in two languages and organization scope in docs/api-manual-test.md, with the retest of the fixes.</td><td>6</td><td>José Santana</td><td>Done</td></tr>
-    <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.5</td><td>Release and deploy the final versions</td><td>Releases of the API and the frontend to main and deployment on Render and GitHub Pages.</td><td>6</td><td><b>[completar]</b></td><td>To-do</td></tr>
-    <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.6</td><td>Publish the final Landing Page</td><td>Responsive layout, product screenshots and the call to action toward the deployed application.</td><td>6</td><td><b>[completar]</b></td><td>To-do</td></tr>
+    <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.5</td><td>Release and deploy the final versions</td><td>Releases of the API and the frontend to main and deployment on Render and GitHub Pages.</td><td>6</td><td>Juan Diego Flores</td><td>Done</td></tr>
+    <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.6</td><td>Publish the final Landing Page</td><td>Responsive layout, product screenshots and the call to action toward the deployed application.</td><td>6</td><td>Darnell Cuba</td><td>To-do</td></tr>
     <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.7</td><td>Write the final report</td><td>Sprint 4, collaboration insights, student outcome, conclusions and version control of TB2.</td><td>8</td><td>José Santana</td><td>In-Process</td></tr>
   </tbody>
 </table>
 
-**[Actualizar al cerrar el sprint: estados de US011.2, US026.3 y S4.5 a S4.7, y el total de horas por integrante.]**
+Al cierre del sprint, el frontend usa las transferencias de stock de la API (`US026.3`) y las
+releases quedaron publicadas (`S4.5`). `US011.2` pasa al siguiente sprint: el panel del
+frontend sigue calculando los ingresos, la ocupación y las llegadas a partir de las reservas y
+habitaciones de cada establecimiento, y conectarlo al endpoint `overview` de la API no cambia
+lo que ve el usuario. La estimación del sprint suma 112 horas de Juan Diego Flores, 51 de
+José Santana y 6 de Darnell Cuba.
+
+**[Actualizar al cierre: estados de S4.6 y S4.7, y las horas de Darnell Cuba, Jorge Mateo Leon y Jose Gabriel Rudas.]**
 
 
 
@@ -5697,7 +5704,7 @@ tabla se obtuvo del historial de cada repositorio con `git log --all --since="20
 escribir ningún commit a mano. La rama de cada commit es aquella en la que se escribió, según
 `git name-rev`; los merges y las releases figuran en `develop` o `main`.
 
-En total son 67 commits hasta el cierre del Sprint 4, el 29 de noviembre de 2026. En `hostera-platform`, cada
+En total son 72 commits hasta el cierre del Sprint 4, el 29 de noviembre de 2026. En `hostera-platform`, cada
 funcionalidad se escribió en su rama `feature/*`, `fix/*` o `docs/*` y se integró a `develop` con
 un merge sin fast-forward, después de pasar `mvn test`.
 
@@ -5769,6 +5776,11 @@ un merge sin fast-forward, después de pasar `mvn test`.
 | `hostera-frontend` | `release/0.7.0` | `df15b92` | chore(release): prepare 0.7.0 | — | 29/11/2026 14:26 |
 | `hostera-frontend` | `main` | `f3b9b04` | merge(main): release 0.7.0 | — | 29/11/2026 14:26 |
 | `hostera-frontend` | `develop` | `6e0ce92` | merge(develop): back-merge release 0.7.0 | — | 29/11/2026 14:26 |
+| `hostera-frontend` | `fix/sign-in-waking-server` | `43a31d4` | fix(iam): explain the wait while the hosted API wakes up | The free hosting of the API sleeps when idle, and the first sign-in after a while took more than a minute with no feedback, so the page looked stuck. | 29/11/2026 16:37 |
+| `hostera-frontend` | `develop` | `6db4865` | Merge branch 'fix/sign-in-waking-server' into develop | — | 29/11/2026 16:37 |
+| `hostera-frontend` | `release/0.7.1` | `50ef9a2` | chore(release): prepare 0.7.1 | — | 29/11/2026 16:37 |
+| `hostera-frontend` | `main` | `0489dbe` | merge(main): release 0.7.1 | — | 29/11/2026 16:37 |
+| `hostera-frontend` | `develop` | `68924d7` | merge(develop): back-merge release 0.7.1 | — | 29/11/2026 16:37 |
 | `Hostera-Project-Report-v2` | `feature/tb2-sprint-4` | `4d82b69` | docs(sprint-4): add the sprint planning, aspect leaders and sprint backlog | Sprint 4 covers the API organized by property with the organization scope, the stay lifecycle, the overview, the inventory transfers and the guest messages, taken from the commits of hostera-platform and... | 29/11/2026 11:52 |
 
 
@@ -5928,6 +5940,7 @@ vuelta a `develop`.
 | --- | --- | --- | --- | --- |
 | RESTful API (`hostera-platform`) | [`v0.4.0`](https://github.com/Team-Coworkers/hostera-platform/releases/tag/v0.4.0) | `a477f63` | Render despliega `main` automáticamente en el servicio `hostera-platform-api`, después de que el workflow *Tests* pasa en `main`. | <https://hostera-platform-api.onrender.com/health> responde `Healthy`, y `{"status": "Healthy"}` cuando se pide JSON. El documento OpenAPI de <https://hostera-platform-api.onrender.com/swagger-ui/index.html> informa la versión `0.4.0`. |
 | Frontend Web Application (`hostera-frontend`) | [`v0.7.0`](https://github.com/Team-Coworkers/hostera-frontend/releases/tag/v0.7.0) | `f3b9b04` | El workflow *Deploy to GitHub Pages* publica `main` en <https://team-coworkers.github.io/hostera-frontend/>. | El inicio de sesión con la cuenta de demostración `demo.hostera` abre el panel del establecimiento con el nombre y el rol del usuario. |
+| Frontend Web Application (`hostera-frontend`) | [`v0.7.1`](https://github.com/Team-Coworkers/hostera-frontend/releases/tag/v0.7.1) | `0489dbe` | El mismo workflow publica la corrección del inicio de sesión. | Con la API detenida, el inicio de sesión avisa después de cuatro segundos que el servidor se está despertando. |
 
 Después del despliegue se recorrieron en la aplicación publicada las operaciones nuevas del
 Sprint 4 contra la API en línea:
@@ -5949,7 +5962,18 @@ minutos. Los datos de demostración se cargan solo cuando la base de datos está
 `v0.4.0` sus fechas se mueven al día en que arranca la API, para que el panel muestre llegadas,
 estadías y salidas alrededor del día actual.
 
-**[Completar tras reiniciar la base de datos de Render: fecha del reinicio y llegadas del día que muestra el panel.]**
+El 29/11/2026 se reinició la base de datos de la demostración en Render para que cargara con
+las fechas del día: el servicio arrancó una vez con `DDL_AUTO=create`, Hibernate recreó las
+tablas y la API cargó 22 reservas, 11 pagos, 20 credenciales RFID, 77 eventos de acceso, 8
+insumos y 5 almacenes, con sus fechas movidas 54 días. Después se volvió a `DDL_AUTO=update`,
+para que los reinicios del servicio no borren los datos. Con la cuenta `demo.hostera`, el panel
+publicado mostró una llegada del día (`BKG-1044`) y una ocupación de 19,3 %.
+
+Como el plan gratuito de Render detiene la API cuando no recibe tráfico, el primer inicio de
+sesión después de un rato tardó unos 75 segundos sin ninguna señal en la pantalla. La
+Frontend Web Application `v0.7.1` corrige esa espera: después de cuatro segundos, el inicio de
+sesión avisa que el servidor se está despertando y que puede tardar hasta dos minutos, y un
+error de conexión ya no se muestra como una contraseña incorrecta.
 
 
 
@@ -5966,7 +5990,7 @@ merge, porque el analítico de contribuidores de GitHub solo cuenta la rama `mai
 
 | Integrante | `hostera-platform` | `hostera-frontend` | `landing-page-main` | Aporte principal en el sprint |
 | --- | :---: | :---: | :---: | --- |
-| Flores Rios, Juan Diego (`YopoFlores`) | 9 | 16 | 0 | API por establecimiento con alcance por organización, ciclo de la estadía, pagos idempotentes y credenciales RFID; demo con fechas del día y releases `v0.4.0` de la API y `v0.7.0` del frontend; adaptación de la Frontend Web Application a la nueva API, con las transferencias de inventario y los mensajes al huésped. |
+| Flores Rios, Juan Diego (`YopoFlores`) | 9 | 18 | 0 | API por establecimiento con alcance por organización, ciclo de la estadía, pagos idempotentes y credenciales RFID; demo con fechas del día y releases `v0.4.0` de la API y `v0.7.0` y `v0.7.1` del frontend; adaptación de la Frontend Web Application a la nueva API, con las transferencias de inventario y los mensajes al huésped. |
 | Santana Luna, José Antonio (`JhosBY2005`) | 8 | 0 | 0 | Panel operativo, transferencias de inventario y mensajes al huésped en la API, con sus pruebas; documentación y prueba manual de la API; informe del sprint. |
 | Cuba Vega, Darnell Yadir (`darnell1910`) | 0 | 0 | 0 | **[completar]** |
 | Leon Naupari, Jorge Mateo (`mateool10`) | 0 | 0 | 0 | **[completar]** |
