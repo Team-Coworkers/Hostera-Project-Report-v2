@@ -5681,7 +5681,7 @@ y el informe, revisado el 29/11/2026 a las 12:00. Las horas son una estimación.
     <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.4</td><td>Test the API manually</td><td>Booking flow, errors in two languages and organization scope in docs/api-manual-test.md, with the retest of the fixes.</td><td>6</td><td>José Santana</td><td>Done</td></tr>
     <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.5</td><td>Release and deploy the final versions</td><td>Releases of the API and the frontend to main and deployment on Render and GitHub Pages.</td><td>6</td><td>Juan Diego Flores</td><td>Done</td></tr>
     <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.6</td><td>Publish the final Landing Page</td><td>Responsive layout, product screenshots and the call to action toward the deployed application.</td><td>6</td><td>Darnell Cuba</td><td>Done</td></tr>
-    <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.7</td><td>Write the final report</td><td>Sprint 4, collaboration insights, student outcome, conclusions and version control of TB2.</td><td>8</td><td>José Santana</td><td>In-Process</td></tr>
+    <tr><td>—</td><td>Sprint task (no Product Backlog story)</td><td>S4.7</td><td>Write the final report</td><td>Sprint 4, collaboration insights, student outcome, conclusions and version control of TB2.</td><td>8</td><td>José Santana</td><td>Done</td></tr>
   </tbody>
 </table>
 
@@ -5692,9 +5692,10 @@ habitaciones de cada establecimiento, y conectarlo al endpoint `overview` de la 
 lo que ve el usuario. La Landing Page final quedó publicada en GitHub Pages con la release
 `v0.7.0` (`S4.6`): seis capturas nuevas de la aplicación `v0.7.1` y todos sus enlaces hacia la
 aplicación publicada en GitHub Pages, revisada en celular. La estimación del sprint suma 112
-horas de Juan Diego Flores, 51 de José Santana y 6 de Darnell Cuba.
-
-**[Actualizar al cierre: estado de S4.7 y las horas de Jorge Mateo Leon y Jose Gabriel Rudas.]**
+horas de Juan Diego Flores, 51 de José Santana y 6 de Darnell Cuba. El informe final (`S4.7`)
+se cerró con la release de su versión 0.9.0. Fuera de las tareas del backlog, Jorge Mateo Leon
+dedicó unas 8 horas a las entrevistas de validación del segundo segmento y al Keynote del TB2, y
+Jose Gabriel Rudas unas 4 horas a la planificación del Sprint 4 y a la revisión del informe.
 
 
 
@@ -6013,9 +6014,9 @@ documentación y su prueba manual. Los cambios de los dos se integraron en `deve
 separadas, sin conflictos, porque cada uno tocó bounded contexts distintos y José Santana agregó
 sus operaciones sobre las rutas por establecimiento que dejó Juan Diego Flores.
 Al cierre del sprint, Darnell Cuba publicó la versión final de la Landing Page con las
-pantallas de la aplicación `v0.7.1` y los enlaces hacia la aplicación publicada.
-
-**[Actualizar al cierre: aporte de Jorge Mateo Leon y Jose Gabriel Rudas.]**
+pantallas de la aplicación `v0.7.1` y los enlaces hacia la aplicación publicada. Jorge Mateo
+Leon y Jose Gabriel Rudas no tienen commits en los repositorios del producto durante el Sprint 4:
+su aporte está en las entrevistas de validación, el Keynote y el informe.
 
 
 
