@@ -6479,7 +6479,7 @@ World Wide Web Consortium. (2024). _Web Content Accessibility Guidelines (WCAG) 
 - **AV1 – Sprint Review – Semana 4.** Exposición del informe y revisión del Sprint 1. [Enlace al video de exposición](https://1drv.ms/f/c/8d4ae682dbad6a14/IgCXbQYBxh5ZQLSHCeblDgTkAbiAPQvF9cBxkcFff5XFl_A?e=BxNv39).
 - **TB1 – Stage Review – Semana 7.** Exposición del informe y revisión del Sprint 2. [Enlace al video de exposición en Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202410105_upc_edu_pe/IQCf_A-bmHVzQLgC1gFw_3ZtASawXnM9W0O59ElEluO2WR8?e=IeJaVi).
 - **AV2 – Sprint Review – Semana 12.** Exposición del informe y revisión del Sprint 3. [Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202422549_upc_edu_pe/IQCFz4H6wDiiTp44_zQ3kNQnARHV9bruVZyajmSi9cvy3d0)
-- **TB2 – Release Review – Semana 15.** Exposición del informe final y revisión del Sprint 4. [Microsoft Stream](PEGA_AQUI_EL_LINK)
+- **TB2 – Release Review – Semana 15.** Exposición del informe final y revisión del Sprint 4. [Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202422549_upc_edu_pe/IQB1wS849dwATqpxq2f_2_b2AQO3yqtqclBpoUmRGxHXP0M)
 
 <div style="page-break-before: always;"></div>
 
