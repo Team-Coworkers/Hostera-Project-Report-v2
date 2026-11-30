@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.0] - 2026-11-29
+
+Report version 0.9.0, delivered for TB2.
+
+### Added
+
+- Sprint 4 (section 5.2.4): planning with its goal and metric, aspect leaders, Sprint Backlog 4, development, execution, API documentation, deployment and collaboration evidence, with the releases `v0.4.0` of the RESTful API, `v0.7.0` and `v0.7.1` of the Frontend Web Application and `v0.7.0` of the Landing Page.
+- Validation interviews of the published product for both target segments.
+- TB2 sections of Project Report Collaboration Insights and Student Outcome, with the chart of report commits per member.
+- Links to the exposition videos of AV2 and TB2.
+
 ## [0.22.0] - 2026-10-08
 
 Report version 0.7.0, delivered for TB1.
