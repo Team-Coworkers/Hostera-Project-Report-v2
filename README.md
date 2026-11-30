@@ -6154,6 +6154,50 @@ propio acceso. Hoy, en la Frontend Web Application, cada cuenta se crea por pers
 
 
 
+#### Entrevista de validación 3: Odar Quispe
+
+| Dato | Detalle |
+| --- | --- |
+| Entrevistado | Odar Fernando Quispe Salazar |
+| Cargo | Gerente de operaciones de una cadena hotelera boutique |
+| Entrevistador | Jorge Mateo Leon (`mateool10`) |
+| Fecha | 14/11/2026 |
+| Segmento | Segmento 2: cadena pequeña de 3 sedes y 68 habitaciones |
+| Grabación | [Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202412124_upc_edu_pe/IQDBmFyf0Up-Q7mNVZpMYJiDAdTAq6qEFUDX59cf11mYNS4) |
+| Autorización | Autorizó aparecer con su nombre, su cargo y su opinión en el informe. |
+
+**Resumen.** Se le pidieron siete tareas sobre la Landing Page y la Frontend Web Application publicadas: elegir el plan que le corresponde, iniciar sesión, cambiar de sede, comparar la ocupación entre sus establecimientos, bloquear una habitación por mantenimiento, cambiar la tarifa de un tipo de habitación y revisar los accesos de una habitación. Llegó por su cuenta al plan Professional a partir del número de sedes y de habitaciones de su cadena.
+
+De las operaciones, la que valoró como más útil fue la transferencia de stock entre almacenes, porque hoy coordina el movimiento de insumos entre sedes por mensajería y no queda registro, lo que produce diferencias entre el stock del sistema y el real. La dificultad principal apareció en la comparación entre sedes: debió entrar y salir de cada establecimiento para contrastar la ocupación, y señaló que ese es exactamente el trabajo manual que hoy realiza en una hoja de cálculo.
+
+> «Si voy a seguir entrando sede por sede, no me resuelve el problema.» (Odar Quispe)
+
+Su requerimiento prioritario es un panel que muestre las sedes de forma consolidada y accesible desde un dispositivo móvil.
+
+#### Entrevista de validación 4: Gerson Ramírez
+
+| Dato | Detalle |
+| --- | --- |
+| Entrevistado | Gerson Alexis Ramírez Torres |
+| Cargo | Administrador general de una cadena hotelera |
+| Entrevistador | Jorge Mateo Leon (`mateool10`) |
+| Fecha | 14/11/2026 |
+| Segmento | Segmento 2: cadena pequeña de 2 sedes y 34 habitaciones |
+| Grabación | [Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202412124_upc_edu_pe/IQBsMb_hITBPTJuDtFXalefQAatEQhVrRVWf0LJ9ZRJ6C5g) |
+| Autorización | Autorizó aparecer con su nombre, su cargo y su opinión en el informe. |
+
+**Resumen.** Realizó las mismas siete tareas que el participante anterior, con una habitación, un tipo de tarifa y un artículo de inventario distintos, de modo que las dos sesiones fueran comparables. También identificó por su cuenta el plan Professional como el que corresponde a su cadena.
+
+Valoró que el movimiento de inventario quede registrado en el sistema, ya que actualmente lo anota en un cuaderno físico y el stock documentado no coincide con el existente. En la tarea de inventario su primera reacción fue seleccionar una salida de stock en lugar de una transferencia, lo que refleja la práctica que sigue hoy. Su observación principal no fue sobre una operación sino sobre el control: indicó que necesita saber qué usuario realizó cada cambio y contar con permisos diferenciados por rol, porque en su operación actual cualquier persona con acceso al archivo compartido puede modificarlo sin dejar rastro.
+
+> «Hoy cualquiera con el enlace borra lo que quiere y nadie responde.» (Gerson Ramírez)
+
+Como mejora adicional solicitó alertas automáticas cuando un insumo esté por agotarse.
+
+#### Hallazgo común a las entrevistas 3 y 4
+
+Ambos participantes, en sesiones independientes, interpretaron que la pantalla de eventos de acceso no contenía información, cuando en realidad se encontraba filtrada por la fecha del día. Este hallazgo se registra en la evaluación heurística de la sección 5.3.3.
+
 ### 5.3.3. Evaluaciones según heurísticas
 
 <!-- AV2 · Responsable: Juan Diego Flores (YopoFlores) -->
@@ -6435,8 +6479,8 @@ World Wide Web Consortium. (2024). _Web Content Accessibility Guidelines (WCAG) 
 
 - **AV1 – Sprint Review – Semana 4.** Exposición del informe y revisión del Sprint 1. [Enlace al video de exposición](https://1drv.ms/f/c/8d4ae682dbad6a14/IgCXbQYBxh5ZQLSHCeblDgTkAbiAPQvF9cBxkcFff5XFl_A?e=BxNv39).
 - **TB1 – Stage Review – Semana 7.** Exposición del informe y revisión del Sprint 2. [Enlace al video de exposición en Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202410105_upc_edu_pe/IQCf_A-bmHVzQLgC1gFw_3ZtASawXnM9W0O59ElEluO2WR8?e=IeJaVi).
-- **AV2 – Sprint Review – Semana 12.** Exposición del informe y revisión del Sprint 3. **[completar: enlace al video de exposición de AV2]**
-- **TB2 – Release Review – Semana 15.** Exposición del informe final y revisión del Sprint 4. **[completar: enlace al video de exposición en Microsoft Stream]**
+- **AV2 – Sprint Review – Semana 12.** Exposición del informe y revisión del Sprint 3. [Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202422549_upc_edu_pe/IQCFz4H6wDiiTp44_zQ3kNQnARHV9bruVZyajmSi9cvy3d0)
+- **TB2 – Release Review – Semana 15.** Exposición del informe final y revisión del Sprint 4. [Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202422549_upc_edu_pe/IQB1wS849dwATqpxq2f_2_b2AQO3yqtqclBpoUmRGxHXP0M)
 
 <div style="page-break-before: always;"></div>
 
