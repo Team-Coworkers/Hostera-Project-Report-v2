@@ -175,7 +175,13 @@ secciones trabajó cada integrante.
 | Jose Gabriel Rudas (`josegabriel1604`) |  Actualización de la sección Sprint Planning 4, registro de su participación en la matriz Aspect Leaders y en los analíticos de colaboración del Sprint 4, y documentación y organización de sus aportes en el informe del proyecto. |
 | José Santana (`JhosBY2005`) | Sprint 4 completo (planificación, aspect leaders, sprint backlog y evidencias de desarrollo, ejecución, documentación, despliegue y colaboración), sección TB2 de Collaboration Insights y Student Outcome, y registro de la versión 0.9.0. |
 
-**[Al cerrar TB2: agregar el gráfico de commits por integrante en el informe desde el 15/11/2026, como la Evidencia 5 de AV2.]**
+Igual que en AV2, el gráfico se construyó a partir del historial de todas las ramas del
+repositorio del informe desde el 15 de noviembre de 2026 hasta el cierre de TB2, sin commits de
+merge.
+
+<img src="assets/project-report-collaboration-insights/tb2-commits-by-member.svg" alt="Commits por integrante en el repositorio del informe durante TB2" style="width:85%; height:auto; display:block; margin:0 auto;"/>
+
+*Evidencia 6. Commits por integrante en el repositorio del Project Report durante TB2.*
 
 <div style="page-break-before: always;"></div>
 
